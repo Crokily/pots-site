@@ -14,6 +14,8 @@ node build.mjs --release  # the build to deploy
 - `static/`: the home page, styles, scripts and assets.
 - `content/`: the text of the comparison pages, `/alternatives` and `/agents` (format in `content/SCHEMA.md`), the Markdown home page and `llms.txt`.
 - `build.mjs`: writes every page and its Markdown twin to `dist/`.
+- `.github/workflows/indexnow.yml`: after each deploy, sends the pages that changed to IndexNow (Bing and other engines).
+- Keep the search engines' verification: `static/BingSiteAuth.xml`, the IndexNow key `static/<key>.txt` and the `google-site-verification` tag in `static/index.html`.
 
 Cloudflare Pages builds it with `node build.mjs --release` and serves `dist/`.
 
