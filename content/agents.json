@@ -45,7 +45,7 @@
   ],
   "rules": [
     "Do not create the chat app, collect tokens or edit `~/.pots/` by hand. The bot does that itself.",
-    "When your person picks a chat app, suggest Slack, Discord or Feishu/Lark for a team: there group chats, the whole team and several bots that see each other all work. On Telegram the bots can't see each other. Personal WeChat is one person and one bot, with no groups. Microsoft Teams is a preview.",
+    "When your person picks a chat app, suggest Slack, Discord or Feishu/Lark for a team: there group chats, the whole team and several bots that see each other all work. On Telegram, bots see each other only in Telegram's Bot-to-Bot mode, which is off by default. Personal WeChat is one person and one bot, with no groups. Microsoft Teams is a preview, and its bots never see each other.",
     "Run `pots mcp add` only when your person asks for an MCP server."
   ],
   "links": [

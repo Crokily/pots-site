@@ -397,7 +397,7 @@
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in the channels and threads it can see.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in the server can talk to it.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own Discord application, and they see each other&#x27;s messages.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own Discord application, and they see each other&#x27;s messages. Not yet tried with two bots.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Discord&#x27;s own buttons, menus and forms.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on what came while it was off.</dd></div>
         </dl>
@@ -410,20 +410,21 @@
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in its groups and topics.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Your admin chooses who can use it.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own app, and they see each other&#x27;s messages in a group.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own app, and they see each other&#x27;s messages in a group. Not yet tried with two bots.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Cards with buttons and forms.</dd></div>
-          <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on its groups, DMs and recent topics.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on its groups and DMs, plus up to the 20 most recent topics in each group.</dd></div>
         </dl>
         <p class="chp-p"><b>Setup</b> You open a link, sign in and press Create. Your tenant&#x27;s admin approves it; on your own tenant, that is you.</p>
+        <p class="chp-p"><b>Good to know</b> On Feishu&#x27;s free plan, a tenant has a monthly limit on API calls (10,000, as Feishu last said).</p>
         <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
       </div>
       <div class="chp" id="ch-telegram" popover role="dialog" aria-labelledby="ch-telegram-h">
         <div class="chp-h"><i class="ch-i ch-i--telegram" aria-hidden="true"></i><h3 id="ch-telegram-h">Telegram</h3><button class="chp-x" type="button" popovertarget="ch-telegram" popovertargetaction="hide" aria-label="Close">×</button></div>
-        <p class="chp-sum">Good for a group. Its bots can&#x27;t see each other.</p>
+        <p class="chp-sum">Good for a group. Its bots see each other only in Telegram&#x27;s Bot-to-Bot mode.</p>
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message once its group privacy is off, one setting in @BotFather.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in the group. Before it can DM someone, they press Start.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--p">partly</span> You can add several, but Telegram doesn&#x27;t show a bot what other bots write, so they can&#x27;t work together in one group.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--p">partly</span> You can add several. They see each other&#x27;s messages only once Telegram&#x27;s Bot-to-Bot mode is on. It is off by default, and the bot can turn it on. Not yet tried.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--p">partly</span> Buttons under a message. No forms.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--p">partly</span> Only from the last 24 hours.</dd></div>
         </dl>
@@ -448,9 +449,9 @@
         <div class="chp-h"><i class="ch-i ch-i--teams" aria-hidden="true"></i><h3 id="ch-teams-h">Microsoft Teams</h3><em class="ch-tag ch-tag--pre">preview</em><button class="chp-x" type="button" popovertarget="ch-teams" popovertargetaction="hide" aria-label="Close">×</button></div>
         <p class="chp-sum">A preview: it works in Microsoft&#x27;s test tools, not yet in a real company.</p>
         <dl class="chp-rows">
-          <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in channels and group chats if whoever adds it allows that. Otherwise only @mentions.</dd></div>
+          <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in channels and group chats only if the person who adds it allows that, and the company lets them. Otherwise only @mentions.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in your organisation.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--p">partly</span> You can add several, but Teams never shows a bot what other bots write.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--n">no</span> You can add several, but Teams never shows a bot what other bots write, so they can&#x27;t work together.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Adaptive Cards with buttons and inputs.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--p">partly</span> It catches up in channels and group chats, not in DMs.</dd></div>
         </dl>
