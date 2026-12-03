@@ -22,7 +22,7 @@
       { "label": "Source code", "pots": "Open, MIT", "rival": "Closed" },
       { "label": "Where it runs", "pots": "Any machine you choose", "rival": "The maker's cloud" },
       { "label": "Model", "pots": "Any: your subscription, 40+ providers, or a local model", "rival": "Meta's Muse Spark" },
-      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, and more)", "rival": "Its own app, WhatsApp" },
+      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)", "rival": "Its own app, WhatsApp" },
       { "label": "Your data", "pots": "On your machine, in each bot's folder", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Connectors" },
       { "label": "Availability", "pots": "Anyone, from npm", "rival": "US, Canada and Singapore; in limited testing" },

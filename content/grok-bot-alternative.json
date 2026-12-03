@@ -10,20 +10,21 @@
   "claim": "An AI coworker that acts on its own and does the work on its own computer.",
   "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. Grok Bot is SpaceXSI's closed service of always-on AI teammates on the maker's cloud. The difference: Pots runs on any machine you choose, with any model, and its code is yours.",
   "rivalIs": {
-    "text": "Grok Bot, from SpaceXSI (formerly xAI), is a team of always-on AI teammates. A user's Bots share one cloud computer, sign in to your tools, and come back to you when they need approval. You use them in desktop and mobile apps and on X; team Bots also work in Slack.",
+    "text": "Grok Bot, from SpaceXSI (formerly xAI), is a team of always-on AI teammates. A user's Bots share one cloud computer, sign in to your tools, and come back to you when they need approval. You use them in desktop and mobile apps and on X; team Bots also work in Slack and Teams.",
     "sources": [
       { "label": "Introducing Grok Bot", "url": "https://x.ai/news/introducing-grok-bot" },
       { "label": "How Grok Bot works", "url": "https://docs.x.ai/grok-bot/how-grok-bot-works" },
-      { "label": "Grok Bot FAQ", "url": "https://docs.x.ai/grok-bot/faq" }
+      { "label": "Grok Bot FAQ", "url": "https://docs.x.ai/grok-bot/faq" },
+      { "label": "Grok Bot product page", "url": "https://grok.com/product/bot" }
     ]
   },
   "table": {
-    "note": "Grok Bot cells: SpaceXSI's public pages, checked 2026-11-10. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "Grok Bot cells: SpaceXSI's public pages, checked 2026-11-10; where you talk to it, 2026-12-04. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
     "rows": [
       { "label": "Source code", "pots": "Open, MIT", "rival": "Closed" },
       { "label": "Where it runs", "pots": "Any machine you choose", "rival": "The maker's cloud (Cursor account)" },
       { "label": "Model", "pots": "Any: your subscription, 40+ providers, or a local model", "rival": "The maker picks per task; no model picker" },
-      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, and more)", "rival": "Desktop and mobile apps, X; Slack for team bots" },
+      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)", "rival": "Desktop and mobile apps, X; Slack and Teams for team bots" },
       { "label": "Your data", "pots": "On your machine, in each bot's folder", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Plugins, MCP servers and settings" },
       { "label": "Messages that do not mention it", "pots": "Yes. It decides if they are its job", "rival": "Not stated. Slack docs describe mentions" },
@@ -41,7 +42,7 @@
     "You want the code, and to change the agent itself.",
     "You want it on a machine you choose.",
     "You want any model, including a local one.",
-    "You want it in any channel (Slack, Discord, Telegram, Feishu/Lark, and more)."
+    "You want it in any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)."
   ],
   "peers": {
     "intro": "Open-source projects whose GitHub description names Grok Bot, found on 2026-11-10. We have not tested them.",

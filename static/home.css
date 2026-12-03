@@ -919,3 +919,99 @@ html.pinned .stage.is-swap .step--decide .step-prop{transition:none}
 .nocoin-acc a{font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(20,34,54,.35)}
 .nocoin-acc a:hover{text-decoration-color:currentColor}
 @media (min-width:900px){.nocoin{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}}
+
+/* ══════════ channels: the chat apps it joins. Each app opens a card with what works there ══════════ */
+.ch-i{display:inline-block;width:26px;height:26px;flex:none;background:var(--ink);-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
+.ch-i--slack{--i:url(/assets/apps/slack.svg)}
+.ch-i--discord{--i:url(/assets/apps/discord.svg)}
+.ch-i--telegram{--i:url(/assets/apps/telegram.svg)}
+.ch-i--lark{--i:url(/assets/apps/lark.png)}
+.ch-i--wechat{--i:url(/assets/apps/wechat.svg)}
+.ch-i--teams{--i:url(/assets/apps/teams.svg)}
+.ch-i--whatsapp{--i:url(/assets/apps/whatsapp.svg)}
+.ch-i--qq{--i:url(/assets/apps/qq.svg)}
+.chip[data-k="lark"] b{background:rgba(110,220,200,.28)}
+.chip[data-k="teams"] b{background:rgba(127,168,255,.22)}
+.chip[data-k="wechat"] b{background:rgba(130,225,140,.3)}
+.eg a{color:inherit;text-underline-offset:3px}
+
+.ch-best{margin-top:26px;font:500 13px/1.5 var(--mono);color:var(--ink)}
+.ch-best span{display:block;color:var(--muted)}
+.ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.ch{position:relative;display:flex;min-height:104px;border-radius:20px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),var(--lift-s);transition:transform .35s var(--spring)}
+.ch-open,.ch--next,.ch--ask{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;padding:16px 16px 14px;text-align:left}
+.ch-open{font:inherit;color:inherit;background:none;border:0;border-radius:inherit;cursor:pointer}
+.ch-open:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.ch:has(.ch-open):hover{transform:translateY(-4px)}
+.ch b{margin-top:auto;font:600 clamp(17px,1.5vw,21px)/1.1 var(--display);letter-spacing:-.03em}
+.ch-tag{position:absolute;top:14px;right:12px;font:500 11px/1 var(--mono);font-style:normal;padding:6px 8px;border-radius:999px;background:rgba(20,34,54,.07);white-space:nowrap}
+.ch-tag--best{background:rgba(255,211,184,.8)}
+.ch-tag--pre{background:rgba(201,198,255,.6)}
+.ch-go{position:absolute;right:12px;bottom:12px;width:22px;height:22px;border-radius:50%;background:rgba(20,34,54,.07)}
+.ch-go::before{content:"";position:absolute;left:7px;top:7px;width:6px;height:6px;border-top:1.5px solid var(--ink);border-right:1.5px solid var(--ink);rotate:45deg;translate:-1px 1px}
+.ch--best{background:linear-gradient(165deg,rgba(255,226,206,.62),rgba(255,255,255,.6) 70%)}
+.ch--next{background:var(--glass-lo);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.ch--next .ch-i,.ch--next b{opacity:.45}
+.ch--next .ch-tag{background:transparent;box-shadow:inset 0 0 0 1px rgba(20,34,54,.18);color:var(--muted)}
+.ch--ask{background:transparent;box-shadow:none;border:1.5px dashed rgba(20,34,54,.3)}
+.ch-plus{font:400 30px/26px var(--display);opacity:.6;height:26px}
+.ch--ask a{font:500 12px/1 var(--mono);color:var(--muted);text-underline-offset:3px;margin-top:-4px}
+.ch-sit{display:grid;place-items:center}
+.ch-sit .pots{width:min(70%,104px);rotate:-5deg}
+.ch-sit .pots-pose{font-size:104px}
+.ch-foot{margin-top:26px;font-size:15px;color:var(--muted)}
+.ch-foot a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+@media (min-width:700px){
+  .ch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ch-sit{display:none}
+}
+@media (min-width:1080px){
+  .ch-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .ch{min-height:150px;border-radius:24px}
+  .ch-open,.ch--next,.ch--ask{padding:20px 20px 18px;gap:14px}
+  .ch .ch-i{width:30px;height:30px}
+  .ch-tag{top:18px;right:16px;font-size:11.5px}
+  .ch-sit{display:grid}
+}
+
+/* the card an app opens: centred glass on a computer, a sheet from the bottom on a phone */
+.ch-cards{display:contents}
+.chp{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-height:88svh;overflow:auto;padding:22px 20px 26px;border:0;border-radius:26px 26px 0 0;color:var(--ink);
+  background:rgba(250,249,246,.94);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--edge),0 -20px 60px -20px rgba(24,40,90,.45)}
+.chp::backdrop{background:rgba(20,34,54,.28);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.chp:popover-open{animation:chp-up .32s var(--out)}
+@keyframes chp-up{from{transform:translateY(24px);opacity:0}}
+.chp-h{display:flex;align-items:center;gap:12px;padding-right:44px;position:relative}
+.chp-h .ch-i{width:30px;height:30px}
+.chp-h h3{font:600 24px/1.1 var(--display);letter-spacing:-.035em}
+.chp-h .ch-tag{position:static}
+.chp-x{position:absolute;right:-4px;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;border:0;background:rgba(20,34,54,.07);font:400 22px/1 var(--sans);color:var(--ink);cursor:pointer}
+.chp-sum{margin-top:14px;font-size:17px;line-height:1.45}
+.chp-rows{margin-top:16px;display:grid}
+.chp-rows > div{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--hair)}
+.chp-rows dt{font:500 12.5px/1.5 var(--mono);padding-top:2px}
+.chp-rows dd{font-size:15px;line-height:1.5;color:var(--muted)}
+.mk{display:inline-block;font:500 11px/1 var(--mono);padding:4px 7px;border-radius:999px;margin-right:4px;vertical-align:1px;color:var(--ink)}
+.mk--y{background:rgba(150,220,170,.55)}
+.mk--p{background:rgba(255,211,184,.85)}
+.mk--n{background:rgba(20,34,54,.1)}
+.chp-p{margin-top:12px;font-size:15px;line-height:1.5;color:var(--muted)}
+.chp-p b{display:block;font:500 12.5px/1.5 var(--mono);color:var(--ink)}
+.chp-more{display:inline-block;margin-top:16px;font:500 13px/1 var(--mono);color:var(--ink);text-underline-offset:3px}
+@media (min-width:700px){
+  .chp{inset:0;margin:auto;width:min(560px,calc(100% - 48px));height:fit-content;max-height:86vh;border-radius:28px;padding:26px 28px 28px}
+  .chp:popover-open{animation-name:chp-in}
+  @keyframes chp-in{from{transform:scale(.97);opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.chp:popover-open{animation:none}}
+/* a browser without popovers shows the cards below the tiles, open */
+@supports not selector(:popover-open){
+  .ch-cards{display:grid;gap:12px;margin-top:16px}
+  .chp{position:static;border-radius:24px;box-shadow:var(--edge)}
+  .chp-x{display:none}
+}
+@media (max-width:699px){
+  .chp-rows > div{grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 0}
+  .chp-sum{font-size:16.5px}
+}
+.ch-open b{padding-right:28px}

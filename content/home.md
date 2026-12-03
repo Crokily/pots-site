@@ -16,7 +16,7 @@ Setting up with Claude Code, Codex or Cursor? Point it to [/agents](https://pots
 
 ## Every channel. One inbox.
 
-Slack, Discord, Telegram, Feishu/Lark, email, calendar. Every message lands in its inbox, also the ones that never mention it.
+Slack, Discord, Telegram, Feishu/Lark, WeChat, email, calendar. Every message lands in its inbox, also the ones that never mention it.
 
 ## Nobody tagged it. It decides what is its job.
 
@@ -46,9 +46,28 @@ Kill it mid-task and it continues after restart, without sending the same messag
 One machine runs several bots, each with its own name, persona, responsibilities and memory.
 
 - **Any model.** Your subscription, 40+ providers, or a local model.
-- **Any channel.** Slack, Discord, Telegram, Feishu/Lark, and more.
+- **Any channel.** Slack, Discord, Telegram, Feishu/Lark, WeChat, and more.
 - **Any machine.** A laptop, a server or a VM.
 - **MIT.** The agent itself is yours: read it, fork it, change it.
+
+## No new app. It joins the chat you already use.
+
+Tell it which one, and it does the setup. What it learns in Slack, it still knows in WeChat.
+
+Best for a team: Slack, Discord and Feishu/Lark. There, group chats, your whole team and several bots that see each other all work.
+
+| App | Group chats | Your team | Several bots | Buttons and forms | Missed messages |
+|---|---|---|---|---|---|
+| Slack | yes | yes | yes, and they see each other | yes | caught up |
+| Discord | yes | yes | yes, and they see each other | yes | caught up |
+| Feishu / Lark | yes | yes, people your admin chooses | yes, and they see each other | yes (cards) | caught up |
+| Telegram | yes, once group privacy is off | yes | yes, but they can't see each other | buttons, no forms | only the last 24 hours |
+| WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up |
+| Microsoft Teams (preview) | yes, if whoever adds it allows that | yes | yes, but they can't see each other | yes (Adaptive Cards) | channels and group chats, not DMs |
+
+Next: WhatsApp, then QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).
+
+On WeChat, after each of your messages it can send only a few replies (8 in a test), and after a long silence WeChat may not take its messages, so a reminder it sets for later may not arrive. Microsoft Teams works in Microsoft's test tools, not yet in a real company. Every app side by side: [the channel table](https://github.com/Crokily/pi-durable-bot#channels).
 
 ## Like Grok Bot. Open source.
 
@@ -57,10 +76,10 @@ One machine runs several bots, each with its own name, persona, responsibilities
 | Source code | Open, MIT | Closed |
 | Where it runs | Any machine you choose | The maker's cloud (Cursor account) |
 | Model | Any: your subscription, 40+ providers, or a local model | The maker picks per task; no model picker |
-| Where you talk to it | Any channel (Slack, Discord, Telegram, Feishu/Lark, and more) | Desktop and mobile apps, X; Slack for team bots |
+| Where you talk to it | Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more) | Desktop and mobile apps, X; Slack and Teams for team bots |
 | Your data | On your machine, in each bot's folder | On the maker's cloud |
 
-Grok Bot as SpaceXSI describes it in public, checked 2026-11-10. Sources and the full comparison: [Pots vs Grok Bot](https://pots.sh/grok-bot-alternative.md).
+Grok Bot as SpaceXSI describes it in public, checked 2026-11-10; where you talk to it, 2026-12-04. Sources and the full comparison: [Pots vs Grok Bot](https://pots.sh/grok-bot-alternative.md).
 
 More comparisons: [OpenAI dots](https://pots.sh/openai-dots-alternative.md) · [Claude Duet](https://pots.sh/claude-duet-alternative.md) · [Claude Tag](https://pots.sh/claude-tag-alternative.md) · [Meta Muse](https://pots.sh/meta-muse-alternative.md) · [all alternatives](https://pots.sh/alternatives.md)
 

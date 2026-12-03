@@ -45,12 +45,17 @@
   ],
   "rules": [
     "Do not create the chat app, collect tokens or edit `~/.pots/` by hand. The bot does that itself.",
+    "When your person picks a chat app, suggest Slack, Discord or Feishu/Lark for a team: there group chats, the whole team and several bots that see each other all work. On Telegram the bots can't see each other. Personal WeChat is one person and one bot, with no groups. Microsoft Teams is a preview.",
     "Run `pots mcp add` only when your person asks for an MCP server."
   ],
   "links": [
     {
       "label": "for-agents.md on GitHub",
       "url": "https://github.com/Crokily/pi-durable-bot/blob/main/docs/for-agents.md"
+    },
+    {
+      "label": "Channels: what works in each app",
+      "url": "https://github.com/Crokily/pi-durable-bot#channels"
     },
     {
       "label": "README",

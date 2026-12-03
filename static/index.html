@@ -30,6 +30,7 @@
   <nav class="hdr-nav" aria-label="Sections">
     <a href="#how">How it works</a>
     <a href="#open">Open and yours</a>
+    <a href="#channels">Channels</a>
     <a href="#compare">Compare</a>
     <a href="#start">Quick start</a>
     <a href="#agents">For agents</a>
@@ -74,13 +75,13 @@
 
       <ul class="chips" aria-hidden="true">
         <li class="chip" data-k="slack" data-job data-row="4"><b>Slack</b><span>Acme raised prices again</span></li>
-        <li class="chip" data-k="slack" data-row="0"><b>Slack</b><span>lunch at 12:30?</span></li>
+        <li class="chip" data-k="lark" data-row="0"><b>Lark</b><span>lunch at 12:30?</span></li>
         <li class="chip" data-k="discord" data-row="2"><b>Discord</b><span>ticket closed, thanks</span></li>
         <li class="chip" data-k="mail" data-row="1"><b>email</b><span>Your October invoice</span></li>
-        <li class="chip" data-k="tg" data-job><b>Telegram</b><span>Ana: can you check this?</span></li>
+        <li class="chip" data-k="wechat" data-job><b>WeChat</b><span>is the shop site down?</span></li>
         <li class="chip" data-k="cal" data-row="3"><b>calendar</b><span>Mon 09:00 · Pricing sync</span></li>
         <li class="chip" data-k="tg" data-row="5"><b>Telegram</b><span>deploy is green</span></li>
-        <li class="chip" data-k="discord"><b>Discord</b><span>Maya joined</span></li>
+        <li class="chip" data-k="teams"><b>Teams</b><span>standup moved to 3pm</span></li>
         <li class="chip" data-k="slack"><b>Slack</b><span>Sam edited a message</span></li>
         <li class="chip" data-k="mail"><b>email</b><span>Re: contract draft</span></li>
       </ul>
@@ -94,7 +95,7 @@
       <div class="step-copy">
         <p class="kicker"><span>01</span> it listens</p>
         <h2><span class="h-a">Every channel.</span> <span class="h-b">One inbox.</span></h2>
-        <p>Slack, Discord, Telegram, Feishu/Lark, email, calendar. Every message lands in its inbox, also the ones that never mention it.</p>
+        <p>Slack, Discord, Telegram, Feishu/Lark, WeChat, email, calendar. Every message lands in its inbox, also the ones that never mention it.</p>
       </div>
       <div class="step-prop">
         <div class="decide" data-w="700" data-h="470">
@@ -102,7 +103,7 @@
           <div class="card inbox">
             <p class="card-h"><span>its inbox</span><span>none of these mention Pots</span></p>
             <ol class="rows">
-              <li class="row"><span class="chip" data-k="slack"><b>Slack</b><span>lunch at 12:30?</span></span></li>
+              <li class="row"><span class="chip" data-k="lark"><b>Lark</b><span>lunch at 12:30?</span></span></li>
               <li class="row"><span class="chip" data-k="mail"><b>email</b><span>Your October invoice</span></span></li>
               <li class="row"><span class="chip" data-k="discord"><b>Discord</b><span>ticket closed, thanks</span></span></li>
               <li class="row"><span class="chip" data-k="cal"><b>calendar</b><span>Mon 09:00 · Pricing sync</span></span></li>
@@ -129,7 +130,7 @@
           <div class="card inbox is-filled">
             <p class="card-h"><span>its inbox</span><span>none of these mention Pots</span></p>
             <ol class="rows">
-              <li class="row" data-t="150"><span class="chip" data-k="slack"><b>Slack</b><span>lunch at 12:30?</span></span><em class="verdict">stays quiet</em></li>
+              <li class="row" data-t="150"><span class="chip" data-k="lark"><b>Lark</b><span>lunch at 12:30?</span></span><em class="verdict">stays quiet</em></li>
               <li class="row" data-t="400"><span class="chip" data-k="mail"><b>email</b><span>Your October invoice</span></span><em class="verdict">stays quiet</em></li>
               <li class="row" data-t="650"><span class="chip" data-k="discord"><b>Discord</b><span>ticket closed, thanks</span></span><em class="verdict">stays quiet</em></li>
               <li class="row" data-t="900"><span class="chip" data-k="cal"><b>calendar</b><span>Mon 09:00 · Pricing sync</span></span><em class="verdict">stays quiet</em></li>
@@ -329,7 +330,7 @@
       <li class="trait trait--lilac">
         <p class="trait-k">any channel</p>
         <h3>Where your team already talks.</h3>
-        <ul class="eg"><li>Slack</li><li>Discord</li><li>Telegram</li><li>Feishu/Lark</li><li>and more</li></ul>
+        <ul class="eg"><li>Slack</li><li>Discord</li><li>Telegram</li><li>Feishu/Lark</li><li>WeChat</li><li><a href="#channels">and more</a></li></ul>
       </li>
       <li class="trait trait--peach">
         <p class="trait-k">any machine</p>
@@ -345,10 +346,126 @@
   </div>
 </section>
 
+<!-- ============ CHANNELS: the chat apps it joins, and what works in each ============ -->
+<section class="sec chans" id="channels">
+  <div class="wrap">
+    <p class="kicker"><span>08</span> channels</p>
+    <h2 class="h-xl"><span class="h-a">No new app.</span> <span class="h-b">It joins the chat you already use.</span></h2>
+    <p class="sub">Tell it which one, and it does the setup. What it learns in Slack, it still knows in WeChat.</p>
+    <p class="ch-best">Best for a team: Slack, Discord and Feishu/Lark. <span>Open an app to see what works there.</span></p>
+    <ul class="ch-grid" aria-label="Chat apps">
+        <li class="ch ch--best">
+          <button class="ch-open" type="button" popovertarget="ch-slack" aria-haspopup="dialog"><i class="ch-i ch-i--slack" aria-hidden="true"></i><b>Slack</b><em class="ch-tag ch-tag--best">best for teams</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
+        <li class="ch ch--best">
+          <button class="ch-open" type="button" popovertarget="ch-discord" aria-haspopup="dialog"><i class="ch-i ch-i--discord" aria-hidden="true"></i><b>Discord</b><em class="ch-tag ch-tag--best">best for teams</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
+        <li class="ch ch--best">
+          <button class="ch-open" type="button" popovertarget="ch-lark" aria-haspopup="dialog"><i class="ch-i ch-i--lark" aria-hidden="true"></i><b>Feishu / Lark</b><em class="ch-tag ch-tag--best">best for teams</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
+        <li class="ch">
+          <button class="ch-open" type="button" popovertarget="ch-telegram" aria-haspopup="dialog"><i class="ch-i ch-i--telegram" aria-hidden="true"></i><b>Telegram</b><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
+        <li class="ch">
+          <button class="ch-open" type="button" popovertarget="ch-wechat" aria-haspopup="dialog"><i class="ch-i ch-i--wechat" aria-hidden="true"></i><b>WeChat</b><em class="ch-tag">DMs only</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
+        <li class="ch">
+          <button class="ch-open" type="button" popovertarget="ch-teams" aria-haspopup="dialog"><i class="ch-i ch-i--teams" aria-hidden="true"></i><b>Microsoft Teams</b><em class="ch-tag ch-tag--pre">preview</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
+        <li class="ch ch--next"><i class="ch-i ch-i--whatsapp" aria-hidden="true"></i><b>WhatsApp</b><em class="ch-tag">next</em></li>
+        <li class="ch ch--next"><i class="ch-i ch-i--qq" aria-hidden="true"></i><b>QQ</b><em class="ch-tag">next</em></li>
+        <li class="ch ch--ask"><span class="ch-plus" aria-hidden="true">+</span><b>Yours next?</b><a href="https://github.com/Crokily/pi-durable-bot/issues/new">ask on GitHub</a></li>
+        <li class="ch-sit" aria-hidden="true"><span class="pots" data-pots data-pose="idle"></span></li>
+    </ul>
+    <div class="ch-cards">
+      <div class="chp" id="ch-slack" popover role="dialog" aria-labelledby="ch-slack-h">
+        <div class="chp-h"><i class="ch-i ch-i--slack" aria-hidden="true"></i><h3 id="ch-slack-h">Slack</h3><em class="ch-tag ch-tag--best">best for teams</em><button class="chp-x" type="button" popovertarget="ch-slack" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">Everything works here.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in the channels it is in, not only @mentions.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in the workspace can talk to it. A private channel needs an invite.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own Slack app, and they see each other&#x27;s messages, so they can work together in one channel.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Slack&#x27;s own buttons, menus and forms.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on what came while it was off.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> It makes its own Slack app in its browser. You allow the install; in some workspaces an admin does.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
+      </div>
+      <div class="chp" id="ch-discord" popover role="dialog" aria-labelledby="ch-discord-h">
+        <div class="chp-h"><i class="ch-i ch-i--discord" aria-hidden="true"></i><h3 id="ch-discord-h">Discord</h3><em class="ch-tag ch-tag--best">best for teams</em><button class="chp-x" type="button" popovertarget="ch-discord" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">Everything works here.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in the channels and threads it can see.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in the server can talk to it.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own Discord application, and they see each other&#x27;s messages.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Discord&#x27;s own buttons, menus and forms.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on what came while it was off.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> It makes its own Discord application. Someone who can manage the server adds it.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
+      </div>
+      <div class="chp" id="ch-lark" popover role="dialog" aria-labelledby="ch-lark-h">
+        <div class="chp-h"><i class="ch-i ch-i--lark" aria-hidden="true"></i><h3 id="ch-lark-h">Feishu / Lark</h3><em class="ch-tag ch-tag--best">best for teams</em><button class="chp-x" type="button" popovertarget="ch-lark" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">Everything works here. Feishu has no typing indicator, so you don&#x27;t see it typing.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in its groups and topics.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Your admin chooses who can use it.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own app, and they see each other&#x27;s messages in a group.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Cards with buttons and forms.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on its groups, DMs and recent topics.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> You open a link, sign in and press Create. Your tenant&#x27;s admin approves it; on your own tenant, that is you.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
+      </div>
+      <div class="chp" id="ch-telegram" popover role="dialog" aria-labelledby="ch-telegram-h">
+        <div class="chp-h"><i class="ch-i ch-i--telegram" aria-hidden="true"></i><h3 id="ch-telegram-h">Telegram</h3><button class="chp-x" type="button" popovertarget="ch-telegram" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">Good for a group. Its bots can&#x27;t see each other.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message once its group privacy is off, one setting in @BotFather.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in the group. Before it can DM someone, they press Start.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--p">partly</span> You can add several, but Telegram doesn&#x27;t show a bot what other bots write, so they can&#x27;t work together in one group.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--p">partly</span> Buttons under a message. No forms.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--p">partly</span> Only from the last 24 hours.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> You make the bot with @BotFather and give it the token.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
+      </div>
+      <div class="chp" id="ch-wechat" popover role="dialog" aria-labelledby="ch-wechat-h">
+        <div class="chp-h"><i class="ch-i ch-i--wechat" aria-hidden="true"></i><h3 id="ch-wechat-h">WeChat</h3><em class="ch-tag">DMs only</em><button class="chp-x" type="button" popovertarget="ch-wechat" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">Just you and one bot: a private assistant in your WeChat. For a team, pick Slack, Discord or Feishu/Lark.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--n">no</span> WeChat doesn&#x27;t let a bot into groups.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--n">no</span> Only the person who scanned the code can talk to it.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--n">no</span> One WeChat account has one bot. Binding another one ends the first.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--n">no</span> WeChat has none. You do see it typing.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> What you sent while it was off still arrives.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> You scan a QR code with WeChat on your phone.</p>
+        <p class="chp-p"><b>Good to know</b> After each of your messages it can send only a few replies (8 in a test). After a long silence WeChat may not take its messages, so a reminder it sets for later may not arrive.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
+      </div>
+      <div class="chp" id="ch-teams" popover role="dialog" aria-labelledby="ch-teams-h">
+        <div class="chp-h"><i class="ch-i ch-i--teams" aria-hidden="true"></i><h3 id="ch-teams-h">Microsoft Teams</h3><em class="ch-tag ch-tag--pre">preview</em><button class="chp-x" type="button" popovertarget="ch-teams" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">A preview: it works in Microsoft&#x27;s test tools, not yet in a real company.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in channels and group chats if whoever adds it allows that. Otherwise only @mentions.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in your organisation.</dd></div>
+          <div><dt>Several bots</dt><dd><span class="mk mk--p">partly</span> You can add several, but Teams never shows a bot what other bots write.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Adaptive Cards with buttons and inputs.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--p">partly</span> It catches up in channels and group chats, not in DMs.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> Needs a work or school Microsoft 365 account, with custom apps allowed. You sign in with a code; it makes the app, and you add it in Teams.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
+      </div>
+    </div>
+    <p class="ch-foot">Every app side by side, with what each one won't let a bot do: <a href="https://github.com/Crokily/pi-durable-bot#channels">the channel table</a>.</p>
+  </div>
+</section>
+
 <!-- ============ THE COMPARISON ============ -->
 <section class="sec compare" id="compare">
   <div class="wrap">
-    <p class="kicker"><span>08</span> compare</p>
+    <p class="kicker"><span>09</span> compare</p>
     <h2 class="h-xl"><span class="h-a">Like Grok Bot.</span> <span class="h-b">Open source.</span></h2>
 
     <div class="vt-wrap vt-home"><span class="pots vt-pots" data-pots></span>
@@ -358,11 +475,11 @@
           <tr><th scope="row">Source code</th><td class="c-pots" data-who="Pots">Open, MIT</td><td class="c-rival" data-who="Grok Bot">Closed</td></tr>
           <tr><th scope="row">Where it runs</th><td class="c-pots" data-who="Pots">Any machine you choose</td><td class="c-rival" data-who="Grok Bot">The maker's cloud (Cursor account)</td></tr>
           <tr><th scope="row">Model</th><td class="c-pots" data-who="Pots">Any: your subscription, 40+ providers, or a local model</td><td class="c-rival" data-who="Grok Bot">The maker picks per task; no model picker</td></tr>
-          <tr><th scope="row">Where you talk to it</th><td class="c-pots" data-who="Pots">Any channel (Slack, Discord, Telegram, Feishu/Lark, and more)</td><td class="c-rival" data-who="Grok Bot">Desktop and mobile apps, X; Slack for team bots</td></tr>
+          <tr><th scope="row">Where you talk to it</th><td class="c-pots" data-who="Pots">Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)</td><td class="c-rival" data-who="Grok Bot">Desktop and mobile apps, X; Slack and Teams for team bots</td></tr>
           <tr><th scope="row">Your data</th><td class="c-pots" data-who="Pots">On your machine, in each bot's folder</td><td class="c-rival" data-who="Grok Bot">On the maker's cloud</td></tr>
         </tbody>
       </table>
-      <p class="small">Grok Bot as SpaceXSI describes it in public, checked 2026-11-10. <a href="/grok-bot-alternative">Sources and the full comparison</a></p>
+      <p class="small">Grok Bot as SpaceXSI describes it in public, checked 2026-11-10; where you talk to it, 2026-12-04. <a href="/grok-bot-alternative">Sources and the full comparison</a></p>
     </div>
 
     <ul class="vs" aria-label="Comparison pages">
@@ -378,7 +495,7 @@
 <!-- ============ QUICK START ============ -->
 <section class="sec start" id="start">
   <div class="wrap">
-    <p class="kicker"><span>09</span> quick start</p>
+    <p class="kicker"><span>10</span> quick start</p>
     <h2 class="h-xl"><span class="h-a">Its first day:</span> <span class="h-b">three steps.</span></h2>
     <ol class="qs">
       <li>
@@ -417,7 +534,7 @@
       <p class="bubble"><span>Are you an AI agent too?</span> Read <a href="/agents">/agents</a> first.</p>
     </div>
     <div class="agents-copy">
-      <p class="kicker"><span>10</span> for AI agents</p>
+      <p class="kicker"><span>11</span> for AI agents</p>
       <h2 class="h-l"><span class="h-a">Claude Code, Codex, Cursor:</span> <span class="h-b">this part is for you.</span></h2>
       <p>You install Pots and make the bot. Your person signs in with <code>pots login</code>. The bot connects its own chat apps.</p>
       <p class="agent-links">
