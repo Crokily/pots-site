@@ -59,10 +59,10 @@ Best for a team: Slack, Discord and Feishu/Lark. There, group chats work, your w
 | App | Group chats | Your team | Bots hear each other | Buttons and forms | Missed messages |
 |---|---|---|---|---|---|
 | Slack | yes | yes | yes | yes | caught up |
-| Discord | yes | yes | yes (not yet tried with two bots) | yes | caught up |
-| Feishu / Lark | yes | yes, people your admin chooses | yes (not yet tried with two bots) | yes (cards) | groups, DMs and up to 20 recent topics per group |
-| Telegram | yes, once group privacy is off | yes | only in Telegram's Bot-to-Bot mode (off by default; not yet tried) | buttons, no forms | only the last 24 hours |
-| WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up (tested over a short stop) |
+| Discord | yes | yes | yes | yes | caught up |
+| Feishu / Lark | yes | yes, people your admin chooses | yes | yes (cards) | groups, DMs and up to 20 recent topics per group |
+| Telegram | yes, once group privacy is off | yes | only in Telegram's Bot-to-Bot mode (off by default) | buttons, no forms | only the last 24 hours |
+| WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up |
 | Microsoft Teams (preview) | yes, if the person who adds it allows that and the company lets them; else only @mentions | yes | no, bots only hear people | yes (Adaptive Cards) | channels and group chats, not DMs |
 
 Next: WhatsApp, then QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).

@@ -9,9 +9,9 @@
 - npm: https://www.npmjs.com/package/pi-durable-bot (`npm install -g pi-durable-bot`, then `pots init`)
 - Needs: Node.js 24 or newer on macOS, Linux or Windows, and a model: a subscription the person already pays for, an API key from 40+ providers, or a local model.
 - Runs on any machine you choose, in any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more). Data stays on that machine, in each bot's folder.
-- Chat apps today: Slack, Discord, Feishu/Lark, Telegram and personal WeChat; Microsoft Teams as a preview (not yet tested in a real company); the terminal (`pots chat`). Next: WhatsApp, then QQ. Email and calendar are not chat apps; the bot watches them for the person as sources, with its own tools.
+- Chat apps today: Slack, Discord, Feishu/Lark, Telegram and personal WeChat; Microsoft Teams as a preview; the terminal (`pots chat`). Next: WhatsApp, then QQ. Email and calendar are not chat apps; the bot watches them for the person as sources, with its own tools.
 - Best for a team: Slack, Discord and Feishu/Lark. There the bot reads every message of a group, anyone on the team can talk to it, and one bot hears what another one says in a group, so several bots can work together there.
-- Telegram: groups work once the bot's group privacy is off. Bots hear each other only once Telegram's Bot-to-Bot mode is on (off by default; not yet tried with Pots), and the bot gets what it missed only from the last 24 hours.
+- Telegram: groups work once the bot's group privacy is off. Bots hear each other only once Telegram's Bot-to-Bot mode is on (off by default), and the bot gets what it missed only from the last 24 hours.
 - Personal WeChat: one person and one bot. Only the person who scanned the QR code can talk to it, there are no groups, one WeChat account has one bot, and WeChat takes only a few of the bot's messages after each of the person's (8 in a test), so a reminder for later may not arrive.
 - Microsoft Teams (preview): the bot reads every message of a channel or group chat only if the person who adds it allows that and the company lets them, else only @mentions. bots hear only people, never each other, and DMs sent while the bot was off are lost.
 - The bot gets full control of the computer it runs on, with no approval step. Give it a computer or VM of its own.
