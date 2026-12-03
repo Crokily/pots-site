@@ -23,7 +23,7 @@
       { "label": "Source code", "pots": "Open, MIT", "rival": "Closed" },
       { "label": "Where it runs", "pots": "Any machine you choose", "rival": "The maker's cloud (Cursor account)" },
       { "label": "Model", "pots": "Any: your subscription, 40+ providers, or a local model", "rival": "The maker picks per task; no model picker" },
-      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, and more)", "rival": "Desktop and mobile apps, X; Slack for team bots" },
+      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, and more)", "rival": "Desktop and mobile apps, X; Slack for team bots" },
       { "label": "Your data", "pots": "On your machine, in each bot's folder", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Plugins, MCP servers and settings" },
       { "label": "Messages that do not mention it", "pots": "Yes. It decides if they are its job", "rival": "Not stated. Slack docs describe mentions" },
@@ -41,7 +41,7 @@
     "You want the code, and to change the agent itself.",
     "You want it on a machine you choose.",
     "You want any model, including a local one.",
-    "You want it in any channel (Slack, Discord, Telegram, and more)."
+    "You want it in any channel (Slack, Discord, Telegram, Feishu/Lark, and more)."
   ],
   "peers": {
     "intro": "Open-source projects whose GitHub description names Grok Bot, found on 2026-11-10. We have not tested them.",

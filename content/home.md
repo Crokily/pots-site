@@ -16,7 +16,7 @@ Setting up with Claude Code, Codex or Cursor? Point it to [/agents](https://pots
 
 ## Every channel. One inbox.
 
-Slack, Discord, Telegram, email, calendar. Every message lands in its inbox, also the ones that never mention it.
+Slack, Discord, Telegram, Feishu/Lark, email, calendar. Every message lands in its inbox, also the ones that never mention it.
 
 ## Nobody tagged it. It decides what is its job.
 
@@ -46,7 +46,7 @@ Kill it mid-task and it continues after restart, without sending the same messag
 One machine runs several bots, each with its own name, persona, responsibilities and memory.
 
 - **Any model.** Your subscription, 40+ providers, or a local model.
-- **Any channel.** Slack, Discord, Telegram, and more.
+- **Any channel.** Slack, Discord, Telegram, Feishu/Lark, and more.
 - **Any machine.** A laptop, a server or a VM.
 - **MIT.** The agent itself is yours: read it, fork it, change it.
 
@@ -57,7 +57,7 @@ One machine runs several bots, each with its own name, persona, responsibilities
 | Source code | Open, MIT | Closed |
 | Where it runs | Any machine you choose | The maker's cloud (Cursor account) |
 | Model | Any: your subscription, 40+ providers, or a local model | The maker picks per task; no model picker |
-| Where you talk to it | Any channel (Slack, Discord, Telegram, and more) | Desktop and mobile apps, X; Slack for team bots |
+| Where you talk to it | Any channel (Slack, Discord, Telegram, Feishu/Lark, and more) | Desktop and mobile apps, X; Slack for team bots |
 | Your data | On your machine, in each bot's folder | On the maker's cloud |
 
 Grok Bot as SpaceXSI describes it in public, checked 2026-11-10. Sources and the full comparison: [Pots vs Grok Bot](https://pots.sh/grok-bot-alternative.md).

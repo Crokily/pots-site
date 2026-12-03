@@ -49,7 +49,7 @@
       },
       {
         "label": "Where you talk to it",
-        "pots": "Any channel (Slack, Discord, Telegram, and more)",
+        "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, and more)",
         "rival": "Slack"
       },
       {
