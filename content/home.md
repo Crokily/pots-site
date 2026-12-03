@@ -62,7 +62,7 @@ Best for a team: Slack, Discord and Feishu/Lark. There, group chats, your whole 
 | Discord | yes | yes | yes, and they see each other | yes | caught up |
 | Feishu / Lark | yes | yes, people your admin chooses | yes, and they see each other | yes (cards) | caught up |
 | Telegram | yes, once group privacy is off | yes | yes, but they can't see each other | buttons, no forms | only the last 24 hours |
-| WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up |
+| WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up (tested over a short stop) |
 | Microsoft Teams (preview) | yes, if whoever adds it allows that | yes | yes, but they can't see each other | yes (Adaptive Cards) | channels and group chats, not DMs |
 
 Next: WhatsApp, then QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).
