@@ -384,7 +384,7 @@
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in the channels it is in, not only @mentions.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in the workspace can talk to it. A private channel needs an invite.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own Slack app, and they see each other&#x27;s messages, so they can work together in one channel.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--y">yes</span> One bot can pick up what another one said.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Slack&#x27;s own buttons, menus and forms.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on what came while it was off.</dd></div>
         </dl>
@@ -397,7 +397,7 @@
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in the channels and threads it can see.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in the server can talk to it.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own Discord application, and they see each other&#x27;s messages. Not yet tried with two bots.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--y">yes</span> One bot can pick up what another one said. Not yet tried with two bots.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Discord&#x27;s own buttons, menus and forms.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on what came while it was off.</dd></div>
         </dl>
@@ -410,7 +410,7 @@
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in its groups and topics.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Your admin chooses who can use it.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--y">yes</span> Each bot is its own app, and they see each other&#x27;s messages in a group. Not yet tried with two bots.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--y">yes</span> One bot can pick up what another one said in a group. Not yet tried with two bots.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Cards with buttons and forms.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on its groups and DMs, plus up to the 20 most recent topics in each group.</dd></div>
         </dl>
@@ -420,11 +420,11 @@
       </div>
       <div class="chp" id="ch-telegram" popover role="dialog" aria-labelledby="ch-telegram-h">
         <div class="chp-h"><i class="ch-i ch-i--telegram" aria-hidden="true"></i><h3 id="ch-telegram-h">Telegram</h3><button class="chp-x" type="button" popovertarget="ch-telegram" popovertargetaction="hide" aria-label="Close">×</button></div>
-        <p class="chp-sum">Good for a group. Its bots see each other only in Telegram&#x27;s Bot-to-Bot mode.</p>
+        <p class="chp-sum">Good for a group. Its bots hear each other only in Telegram&#x27;s Bot-to-Bot mode.</p>
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message once its group privacy is off, one setting in @BotFather.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in the group. Before it can DM someone, they press Start.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--p">partly</span> You can add several. They see each other&#x27;s messages only once Telegram&#x27;s Bot-to-Bot mode is on. It is off by default, and the bot can turn it on. Not yet tried.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--p">partly</span> Only once Telegram&#x27;s Bot-to-Bot mode is on. It is off by default, and the bot can turn it on. Not yet tried.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--p">partly</span> Buttons under a message. No forms.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--p">partly</span> Only from the last 24 hours.</dd></div>
         </dl>
@@ -437,7 +437,7 @@
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--n">no</span> WeChat doesn&#x27;t let a bot into groups.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--n">no</span> Only the person who scanned the code can talk to it.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--n">no</span> One WeChat account has one bot. Binding another one ends the first.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--n">no</span> One WeChat account has one bot, so there is no other bot to hear. Binding another one ends the first.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--n">no</span> WeChat has none. You do see it typing.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> What you sent while it was off still arrives. Tested over a short stop.</dd></div>
         </dl>
@@ -451,7 +451,7 @@
         <dl class="chp-rows">
           <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> It reads every message in channels and group chats only if the person who adds it allows that, and the company lets them. Otherwise only @mentions.</dd></div>
           <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone in your organisation.</dd></div>
-          <div><dt>Several bots</dt><dd><span class="mk mk--n">no</span> You can add several, but Teams never shows a bot what other bots write, so they can&#x27;t work together.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--n">no</span> Bots only hear people, never each other.</dd></div>
           <div><dt>Buttons and forms</dt><dd><span class="mk mk--y">yes</span> Adaptive Cards with buttons and inputs.</dd></div>
           <div><dt>Missed messages</dt><dd><span class="mk mk--p">partly</span> It catches up in channels and group chats, not in DMs.</dd></div>
         </dl>

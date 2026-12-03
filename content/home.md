@@ -54,20 +54,20 @@ One machine runs several bots, each with its own name, persona, responsibilities
 
 Tell it which one, and it does the setup. What it learns in Slack, it still knows in WeChat.
 
-Best for a team: Slack, Discord and Feishu/Lark. There, group chats, your whole team and several bots that see each other all work.
+Best for a team: Slack, Discord and Feishu/Lark. There, group chats work, your whole team can use it, and one bot can pick up what another one said.
 
-| App | Group chats | Your team | Several bots | Buttons and forms | Missed messages |
+| App | Group chats | Your team | Bots hear each other | Buttons and forms | Missed messages |
 |---|---|---|---|---|---|
-| Slack | yes | yes | yes, and they see each other | yes | caught up |
-| Discord | yes | yes | yes, and they see each other | yes | caught up |
-| Feishu / Lark | yes | yes, people your admin chooses | yes, and they see each other | yes (cards) | groups, DMs and up to 20 recent topics per group |
-| Telegram | yes, once group privacy is off | yes | yes, but they see each other only in Telegram's Bot-to-Bot mode (off by default) | buttons, no forms | only the last 24 hours |
+| Slack | yes | yes | yes | yes | caught up |
+| Discord | yes | yes | yes (not yet tried with two bots) | yes | caught up |
+| Feishu / Lark | yes | yes, people your admin chooses | yes (not yet tried with two bots) | yes (cards) | groups, DMs and up to 20 recent topics per group |
+| Telegram | yes, once group privacy is off | yes | only in Telegram's Bot-to-Bot mode (off by default; not yet tried) | buttons, no forms | only the last 24 hours |
 | WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up (tested over a short stop) |
-| Microsoft Teams (preview) | yes, if the person who adds it allows that and the company lets them; else only @mentions | yes | no, they can't see each other | yes (Adaptive Cards) | channels and group chats, not DMs |
+| Microsoft Teams (preview) | yes, if the person who adds it allows that and the company lets them; else only @mentions | yes | no, bots only hear people | yes (Adaptive Cards) | channels and group chats, not DMs |
 
 Next: WhatsApp, then QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).
 
-On WeChat, after each of your messages it can send only a few replies (8 in a test), and after a long silence WeChat may not take its messages, so a reminder it sets for later may not arrive. Microsoft Teams works in Microsoft's test tools, not yet in a real company. On Feishu's free plan, a tenant has a monthly limit on API calls (10,000, as Feishu last said). Several bots seeing each other was tried on Slack; on Discord and Feishu/Lark it follows from the code and the platforms' docs. Every app side by side: [the channel table](https://github.com/Crokily/pi-durable-bot#channels).
+On WeChat, after each of your messages it can send only a few replies (8 in a test), and after a long silence WeChat may not take its messages, so a reminder it sets for later may not arrive. Microsoft Teams works in Microsoft's test tools, not yet in a real company. On Feishu's free plan, a tenant has a monthly limit on API calls (10,000, as Feishu last said). Bots hearing each other was tried on Slack; on Discord and Feishu/Lark it follows from the code and the platforms' docs. Every app side by side: [the channel table](https://github.com/Crokily/pi-durable-bot#channels).
 
 ## Like Grok Bot. Open source.
 
