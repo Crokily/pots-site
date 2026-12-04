@@ -42,7 +42,7 @@ const more = (current) => `<nav class="vs" aria-label="More comparisons">${RIVAL
   `<a href="/${slug}"${slug === current ? ' aria-current="page"' : ''}>vs ${esc(name)}</a>`).join('')}<a href="/alternatives"${current === 'alternatives' ? ' aria-current="page"' : ''}>All alternatives</a></nav>`;
 const end = (current) => `<section class="end">
     <span class="pots" data-pots data-greet data-cheer="#end-star"></span>
-    <h2 class="pg-h2"><span class="h-a">Not a bot.</span> <span class="h-b">A coworker.</span></h2>
+    <h2 class="pg-h2"><span class="h-a">Right inside</span> <span class="h-b">your chat.</span></h2>
     ${cta('end-star')}
     ${more(current)}
   </section>`;

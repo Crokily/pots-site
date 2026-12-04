@@ -1,6 +1,6 @@
 # pi-durable-bot (Pots)
 
-> The open-source Grok Bot alternative: an AI coworker that acts on its own. It reads every channel you give it, decides when to act, does the work on its own computer, and speaks up when it should.
+> The open-source Grok Bot, without the app: the full personal agent, right inside the chat apps you already use, on the AI subscription you already pay for. It reads every channel you give it, decides when to act, does the work on its own computer, and speaks up when it should.
 
 ## Key facts
 

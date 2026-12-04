@@ -520,4 +520,39 @@
 
   addEventListener('load', measure);
   if (location.hash === '#how' && pinned) requestAnimationFrame(function () { goTo(1); });
+
+  /* 0.9: a video plays while it is in view, muted; its button pauses it, and the film has a sound button.
+     With reduced motion nothing starts by itself. Without JS the browser's own controls show. */
+  (function () {
+    var vids = $$('video[data-auto]');
+    function sync(v) {
+      var w = v.closest('.vframe'), b = w && $('[data-play] span', w);
+      if (w) w.classList.toggle('is-paused', v.paused);
+      if (b) b.textContent = v.paused ? 'Play' : 'Pause';
+    }
+    function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () { sync(v); }); }
+    vids.forEach(function (v) {
+      var w = v.closest('.vframe'), play = $('[data-play]', w), snd = $('[data-sound]', w);
+      v.muted = true; v._held = false; v.controls = false;
+      v.addEventListener('play', function () { sync(v); });
+      v.addEventListener('pause', function () { sync(v); });
+      if (play) play.addEventListener('click', function () { if (v.paused) { v._held = false; go(v); } else { v._held = true; v.pause(); } });
+      if (snd) snd.addEventListener('click', function () {
+        v.muted = !v.muted;
+        snd.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
+        $('span', snd).textContent = v.muted ? 'Sound on' : 'Sound off';
+        if (!v.muted && v.paused) { v._held = false; go(v); }
+      });
+      sync(v);
+    });
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v._held) go(v); }
+        else if (!v.paused) { v.pause(); }
+      });
+    }, { threshold: 0.35 });
+    vids.forEach(function (v) { vio.observe(v); });
+  })();
 })();

@@ -1,8 +1,6 @@
-Not a bot. A coworker.
+# The open-source Grok Bot, without the app.
 
-# The open-source Grok Bot alternative: an AI coworker that acts on its own.
-
-pi-durable-bot (Pots) reads every channel you give it, works on its own computer, and speaks up when it should.
+The full personal agent, right inside the chat apps you already use, on the AI subscription you already pay for. pi-durable-bot (Pots) reads every channel you give it, works on its own computer, and speaks up when it should.
 
 [Star on GitHub](https://github.com/Crokily/pi-durable-bot)
 
@@ -41,18 +39,26 @@ One memory across every channel, kept as plain files you can read.
 Kill it mid-task and it continues after restart, without sending the same message twice. On Telegram, a crash mid-send can repeat it.
 
 
+## Send it a job. It gets it done.
+
+Ask from your phone. It does the legwork and tells you what it found. A 42-second film redraws real chats of Colin, who builds Pots.
+
+## A step only you can do? Do it from your phone.
+
+It texts you a link to its screen. Do the step, tap Done, and it carries on. Passwords and API keys get a one-time page of their own, so they stay out of the chat.
+
 ## Run a whole team of them. They are yours.
 
-One machine runs several bots, each with its own name, persona, responsibilities and memory.
+Give each bot its own job, and put them all in one chat. One machine runs several bots, each with its own name, persona, responsibilities and memory.
 
 - **Any model.** Your subscription, 40+ providers, or a local model.
 - **Any channel.** Slack, Discord, Telegram, Feishu/Lark, WeChat, and more.
 - **Any machine.** A laptop, a server or a VM.
 - **MIT.** The agent itself is yours: read it, fork it, change it.
 
-## No new app. It joins the chat you already use.
+## Tell it which app. It sets itself up there.
 
-Tell it which one, and it does the setup. What it learns in Slack, it still knows in WeChat.
+What it learns in Slack, it still knows in WeChat.
 
 Best for a team: Slack, Discord and Feishu/Lark. There, group chats work, your whole team can use it, and one bot can pick up what another one said.
 
@@ -69,6 +75,10 @@ Best for a team: Slack, Discord and Feishu/Lark. There, group chats work, your w
 Next: QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).
 
 On WeChat, after each of your messages it can send only a few replies, and after a long silence WeChat may not take its messages, so a reminder it sets for later may not arrive. WhatsApp is for a business whose bot answers its own customers: Meta's terms don't allow a general-purpose AI assistant there, except for users in the European Economic Area, Brazil and Türkiye. It needs a Meta app for a business number and a public address that stays the same, Meta delivers the bot's replies only once it has verified the business, and the bot can reply only within 24 hours of the person's last message. On Feishu's free plan, a tenant has a monthly limit on API calls (10,000, as Feishu last said). Every app side by side: [the channel table](https://github.com/Crokily/pi-durable-bot/blob/main/docs/channels.md).
+
+## Got ChatGPT or Claude? It runs on that.
+
+Sign in with the subscription you have (ChatGPT, Claude, Google AI Pro, GitHub Copilot, Grok, Kimi and more), use an API key from 40+ providers or any OpenAI-compatible endpoint, or run a local model with Ollama, LM Studio or llama.cpp. Sign in once with `pots login`, or from your phone.
 
 ## Like Grok Bot. Open source.
 
@@ -100,7 +110,7 @@ Start at [/agents](https://pots.sh/agents.md). You install Pots and make the bot
 
 Person with an agent? Give it this: "Read https://pots.sh/agents first, then set up Pots for me."
 
-## Not a bot. A coworker.
+## Right inside your chat.
 
 If Pots is useful to you, a star helps other people find it: https://github.com/Crokily/pi-durable-bot
 

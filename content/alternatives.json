@@ -5,7 +5,7 @@
   "description": "pi-durable-bot (Pots) is the open-source alternative to Grok Bot, OpenAI dots, Claude Duet, Claude Tag and Meta Muse. Each comparison lists its sources.",
   "checked": "2026-11-10",
   "h1": ["Five closed products.", "One open-source alternative."],
-  "claim": "The open-source Grok Bot alternative: an AI coworker that acts on its own. Each page puts pi-durable-bot (Pots) next to one product, with sources.",
+  "claim": "The open-source Grok Bot, without the app. Each page puts pi-durable-bot (Pots) next to one product, with sources.",
   "cards": [
     { "slug": "grok-bot-alternative", "rival": "Grok Bot", "maker": "SpaceXSI (formerly xAI)", "line": "AI teammates on the maker's cloud; the maker picks the model." },
     { "slug": "openai-dots-alternative", "rival": "dots", "maker": "OpenAI", "line": "Always-on agents, one per person, in ChatGPT, Slack and Teams." },
