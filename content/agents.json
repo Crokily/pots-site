@@ -45,7 +45,7 @@
   ],
   "rules": [
     "Do not create the chat app, collect tokens or edit `~/.pots/` by hand. The bot does that itself.",
-    "When your person picks a chat app, suggest Slack, Discord or Feishu/Lark for a team: there group chats work, the whole team can use it, and one bot hears what another one says. On Telegram, bots hear each other only in Telegram's Bot-to-Bot mode, which is off by default. Personal WeChat is one person and one bot, with no groups. Microsoft Teams is a preview, and its bots hear only people, never each other.",
+    "When your person picks a chat app, suggest Slack, Discord or Feishu/Lark for a team: there group chats work, the whole team can use it, and one bot hears what another one says. On Telegram, bots hear each other only in Telegram's Bot-to-Bot mode, which is off by default. Personal WeChat is one person and one bot, with no groups. Microsoft Teams is a preview, and its bots hear only people, never each other. WhatsApp is a preview, for a business whose bot answers its own customers: Meta's terms bar general-purpose AI assistants there, except for users in the European Economic Area, Brazil and Türkiye.",
     "Run `pots mcp add` only when your person asks for an MCP server."
   ],
   "links": [

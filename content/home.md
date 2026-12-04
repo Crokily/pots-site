@@ -64,10 +64,11 @@ Best for a team: Slack, Discord and Feishu/Lark. There, group chats work, your w
 | Telegram | yes, once group privacy is off | yes | only in Telegram's Bot-to-Bot mode (off by default) | buttons, no forms | only the last 24 hours |
 | WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up |
 | Microsoft Teams (preview) | yes, if the person who adds it allows that and the company lets them; else only @mentions | yes | no, bots only hear people | yes (Adaptive Cards) | channels and group chats, not DMs |
+| WhatsApp (preview) | no, one DM per person with the business number | yes, anyone who writes to the number | no | up to 3 reply buttons, no forms | what Meta sends again, for up to 7 days |
 
-Next: WhatsApp, then QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).
+Next: QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).
 
-On WeChat, after each of your messages it can send only a few replies (8 in a test), and after a long silence WeChat may not take its messages, so a reminder it sets for later may not arrive. Microsoft Teams works in Microsoft's test tools, not yet in a real company. On Feishu's free plan, a tenant has a monthly limit on API calls (10,000, as Feishu last said). Bots hearing each other was tried on Slack; on Discord and Feishu/Lark it follows from the code and the platforms' docs. Every app side by side: [the channel table](https://github.com/Crokily/pi-durable-bot#channels).
+On WeChat, after each of your messages it can send only a few replies (8 in a test), and after a long silence WeChat may not take its messages, so a reminder it sets for later may not arrive. Microsoft Teams works in Microsoft's test tools, not yet in a real company. WhatsApp is for a business whose bot answers its own customers: Meta's terms don't allow a general-purpose AI assistant there, except for users in the European Economic Area, Brazil and Türkiye. It needs a Meta app for a business number and a public address that stays the same, Meta delivers the bot's replies only once it has verified the business, and the bot can reply only within 24 hours of the person's last message. On Feishu's free plan, a tenant has a monthly limit on API calls (10,000, as Feishu last said). Bots hearing each other was tried on Slack; on Discord and Feishu/Lark it follows from the code and the platforms' docs. Every app side by side: [the channel table](https://github.com/Crokily/pi-durable-bot#channels).
 
 ## Like Grok Bot. Open source.
 

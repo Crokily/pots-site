@@ -372,7 +372,9 @@
         <li class="ch">
           <button class="ch-open" type="button" popovertarget="ch-teams" aria-haspopup="dialog"><i class="ch-i ch-i--teams" aria-hidden="true"></i><b>Microsoft Teams</b><em class="ch-tag ch-tag--pre">preview</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
         </li>
-        <li class="ch ch--next"><i class="ch-i ch-i--whatsapp" aria-hidden="true"></i><b>WhatsApp</b><em class="ch-tag">next</em></li>
+        <li class="ch">
+          <button class="ch-open" type="button" popovertarget="ch-whatsapp" aria-haspopup="dialog"><i class="ch-i ch-i--whatsapp" aria-hidden="true"></i><b>WhatsApp</b><em class="ch-tag ch-tag--pre">preview</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
         <li class="ch ch--next"><i class="ch-i ch-i--qq" aria-hidden="true"></i><b>QQ</b><em class="ch-tag">next</em></li>
         <li class="ch ch--ask"><span class="ch-plus" aria-hidden="true">+</span><b>Yours next?</b><a href="https://github.com/Crokily/pi-durable-bot/issues/new">ask on GitHub</a></li>
         <li class="ch-sit" aria-hidden="true"><span class="pots" data-pots data-pose="idle"></span></li>
@@ -456,6 +458,20 @@
           <div><dt>Missed messages</dt><dd><span class="mk mk--p">partly</span> It catches up in channels and group chats, not in DMs.</dd></div>
         </dl>
         <p class="chp-p"><b>Setup</b> Needs a work or school Microsoft 365 account, with custom apps allowed. You sign in with a code; it makes the app, and you add it in Teams.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
+      </div>
+      <div class="chp" id="ch-whatsapp" popover role="dialog" aria-labelledby="ch-whatsapp-h">
+        <div class="chp-h"><i class="ch-i ch-i--whatsapp" aria-hidden="true"></i><h3 id="ch-whatsapp-h">WhatsApp</h3><em class="ch-tag ch-tag--pre">preview</em><button class="chp-x" type="button" popovertarget="ch-whatsapp" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">A preview, for a business whose bot answers its own customers. Meta&#x27;s terms don&#x27;t allow a general-purpose AI assistant on WhatsApp, except for users in the European Economic Area, Brazil and Türkiye.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--n">no</span> Each person has one DM with the business number. No groups.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Anyone who writes to the number can talk to it.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--n">no</span> With no groups, each bot hears only the people who write to it.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--p">partly</span> Up to 3 reply buttons on a message. No forms.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--p">partly</span> What came while it was off arrives when Meta sends it again, for up to 7 days.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> You make a Meta app for a business number that isn&#x27;t in the WhatsApp app, and give the bot its tokens. Meta sends each message to the bot&#x27;s public address, so its computer needs one that stays the same. Meta delivers the bot&#x27;s replies only once it has verified your business.</p>
+        <p class="chp-p"><b>Good to know</b> It can reply only within 24 hours of the person&#x27;s last message. The first 1,000 replies a month are free; Meta charges for the rest.</p>
         <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot#channels">Every app side by side</a>
       </div>
     </div>

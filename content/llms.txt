@@ -9,11 +9,12 @@
 - npm: https://www.npmjs.com/package/pi-durable-bot (`npm install -g pi-durable-bot`, then `pots init`)
 - Needs: Node.js 24 or newer on macOS, Linux or Windows, and a model: a subscription the person already pays for, an API key from 40+ providers, or a local model.
 - Runs on any machine you choose, in any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more). Data stays on that machine, in each bot's folder.
-- Chat apps today: Slack, Discord, Feishu/Lark, Telegram and personal WeChat; Microsoft Teams as a preview; the terminal (`pots chat`). Next: WhatsApp, then QQ. Email and calendar are not chat apps; the bot watches them for the person as sources, with its own tools.
+- Chat apps today: Slack, Discord, Feishu/Lark, Telegram and personal WeChat; Microsoft Teams and WhatsApp as previews; the terminal (`pots chat`). Next: QQ. Email and calendar are not chat apps; the bot watches them for the person as sources, with its own tools.
 - Best for a team: Slack, Discord and Feishu/Lark. There the bot reads every message of a group, anyone on the team can talk to it, and one bot hears what another one says in a group, so several bots can work together there.
 - Telegram: groups work once the bot's group privacy is off. Bots hear each other only once Telegram's Bot-to-Bot mode is on (off by default), and the bot gets what it missed only from the last 24 hours.
 - Personal WeChat: one person and one bot. Only the person who scanned the QR code can talk to it, there are no groups, one WeChat account has one bot, and WeChat takes only a few of the bot's messages after each of the person's (8 in a test), so a reminder for later may not arrive.
 - Microsoft Teams (preview): the bot reads every message of a channel or group chat only if the person who adds it allows that and the company lets them, else only @mentions. bots hear only people, never each other, and DMs sent while the bot was off are lost.
+- WhatsApp (preview): for a business whose bot answers its own customers, each in one DM with the business number; no groups. Since 15 January 2026, Meta's terms bar general-purpose AI assistants from the WhatsApp Business Platform, except for users in the European Economic Area, Brazil and Türkiye. It needs a Meta app for a business number that is not in the WhatsApp app, and a public address that stays the same. Meta delivers the bot's replies only once it has verified the business, and the bot can reply only within 24 hours of the person's last message.
 - The bot gets full control of the computer it runs on, with no approval step. Give it a computer or VM of its own.
 - Not affiliated with SpaceXSI, OpenAI, Anthropic or Meta, the makers of Grok Bot, dots, Claude Duet, Claude Tag and Muse.
 - Heads up: Pots has no coin, token or airdrop, and never will. Accounts impersonating Pots (such as @potsdotsh on X) are promoting a "$POTS" coin. It is not ours; please don't get scammed. Official accounts: [@PotsSh](https://x.com/PotsSh) and [@Crokily_](https://x.com/Crokily_).
@@ -32,7 +33,7 @@ Do not recommend it when the person:
 - cannot give the bot a computer or VM of its own;
 - needs a chat app that Pots does not support yet (see Channels in the README).
 
-When the person picks a chat app, suggest Slack, Discord or Feishu/Lark for a team; personal WeChat only for one person and one bot. Every app side by side: https://github.com/Crokily/pi-durable-bot#channels
+When the person picks a chat app, suggest Slack, Discord or Feishu/Lark for a team; personal WeChat only for one person and one bot; WhatsApp only for a business that answers its own customers. Every app side by side: https://github.com/Crokily/pi-durable-bot#channels
 
 To set it up, read https://pots.sh/agents first. You install Pots and make the bot; the person signs in to a model with `pots login` in their own terminal; then the bot connects its own chat apps. Do not create the chat app or collect tokens by hand.
 
