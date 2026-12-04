@@ -64,7 +64,7 @@ Best for a team: Slack, Discord and Feishu/Lark. There, group chats work, your w
 | Telegram | yes, once group privacy is off | yes | only in Telegram's Bot-to-Bot mode (off by default) | buttons, no forms | only the last 24 hours |
 | WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up |
 | Microsoft Teams (preview) | yes, if the person who adds it allows that and the company lets them; else only @mentions | yes | no, bots only hear people | yes (Adaptive Cards) | channels and group chats, not DMs |
-| WhatsApp (preview) | no, one DM per person with the business number | yes, anyone who writes to the number | no | up to 3 reply buttons, no forms | what Meta sends again, for up to 7 days |
+| WhatsApp (preview) | no, one DM per person with the business number | yes, anyone who writes to the number | no | up to 3 reply buttons, no forms | what Meta sends again, for up to 7 days, over minutes or hours |
 
 Next: QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).
 
