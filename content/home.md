@@ -28,7 +28,7 @@ shell · files · internet · screen, mouse, keyboard
 
 ## It speaks up. Nobody asked.
 
-It writes a page when a message is not enough, and comes back at 5 pm, as it promised.
+It learns what you care about and acts on it right there, on your computer.
 
 ## Say it once. It remembers.
 
@@ -36,12 +36,12 @@ One memory across every channel, kept as plain files you can read.
 
 ## Knock it over. It gets up.
 
-Kill it mid-task and it continues after restart, without sending the same message twice. On Telegram, a crash mid-send can repeat it.
+It picks up where it stopped after a crash, waits out outages and spent usage limits, and tells the people waiting why.
 
 
 ## Send it a job. It gets it done.
 
-Ask from your phone. It does the legwork and tells you what it found. A 42-second film redraws real chats of Colin, who builds Pots.
+Ask from your phone, and it only bothers you when it has to. A 42-second film redraws real chats of Colin, who builds Pots.
 
 ## A step only you can do? Do it from your phone.
 
