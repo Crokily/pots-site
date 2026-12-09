@@ -6,8 +6,9 @@
 
 - License: MIT.
 - Repo: https://github.com/Crokily/pi-durable-bot
-- npm: https://www.npmjs.com/package/pi-durable-bot (`npm install -g pi-durable-bot`, then `pots init`)
-- Needs: Node.js 24 or newer on macOS, Linux or Windows, and a model: a subscription the person already pays for, an API key from 40+ providers, or a local model.
+- Install: `curl -fsSL https://pots.sh/install.sh | sh` on macOS and Linux, `irm https://pots.sh/install.ps1 | iex` in Windows PowerShell. It brings Node.js 24 when it is missing, only for Pots, then starts `pots init`.
+- npm: https://www.npmjs.com/package/pi-durable-bot (with Node.js 24 or newer: `npm install -g pi-durable-bot`, then `pots init`)
+- Needs: macOS, Linux or Windows (with Git for Windows, which the Windows install line brings), and a model: a subscription the person already pays for, an API key from 40+ providers, or a local model.
 - Runs on any machine you choose, in any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more). Data stays on that machine, in each bot's folder.
 - Chat apps today: Slack, Discord, Feishu/Lark, Telegram and personal WeChat; Microsoft Teams and WhatsApp as previews; the terminal (`pots chat`). Next: QQ. Email and calendar are not chat apps; the bot watches them for the person as sources, with its own tools.
 - Best for a team: Slack, Discord and Feishu/Lark. There the bot reads every message of a group, anyone on the team can talk to it, and one bot hears what another one says in a group, so several bots can work together there.

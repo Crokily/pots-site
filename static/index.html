@@ -62,8 +62,8 @@
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .9l2.1 4.4 4.8.6-3.5 3.3.9 4.8L8 11.7 3.7 14l.9-4.8L1.1 5.9l4.8-.6z"/></svg>
             <span>Star on GitHub</span><span class="count" data-stars hidden></span>
           </a>
-          <button class="cmd" type="button" data-copy="npm install -g pi-durable-bot" aria-label="Copy the install command: npm install -g pi-durable-bot">
-            <span class="cmd-t"><span class="cmd-p" aria-hidden="true">$</span> npm install -g pi-durable-bot</span>
+          <button class="cmd" type="button" data-copy="curl -fsSL https://pots.sh/install.sh | sh" data-copy-win="irm https://pots.sh/install.ps1 | iex" aria-label="Copy the install command: curl -fsSL https://pots.sh/install.sh | sh">
+            <span class="cmd-t"><span class="cmd-p" aria-hidden="true">$</span> curl -fsSL https://pots.sh/install.sh | sh</span>
             <span class="cmd-c" aria-hidden="true">copy</span>
           </button>
         </div>
@@ -585,26 +585,29 @@
       <li>
         <p class="qs-n">step 1</p>
         <h3>Install it</h3>
-        <button class="cmd" type="button" data-copy="npm install -g pi-durable-bot" aria-label="Copy: npm install -g pi-durable-bot">
-          <span class="cmd-t"><span class="cmd-p" aria-hidden="true">$</span> npm install -g <span class="nw">pi-durable-bot</span></span><span class="cmd-c" aria-hidden="true">copy</span>
+        <p class="qs-os">macOS, Linux</p>
+        <button class="cmd" type="button" data-copy="curl -fsSL https://pots.sh/install.sh | sh" aria-label="Copy: curl -fsSL https://pots.sh/install.sh | sh">
+          <span class="cmd-t"><span class="cmd-p" aria-hidden="true">$</span> curl -fsSL <span class="nw">https://pots.sh/install.sh</span> | sh</span><span class="cmd-c" aria-hidden="true">copy</span>
         </button>
+        <p class="qs-os">Windows, in PowerShell</p>
+        <button class="cmd" type="button" data-copy="irm https://pots.sh/install.ps1 | iex" aria-label="Copy: irm https://pots.sh/install.ps1 | iex">
+          <span class="cmd-t"><span class="cmd-p" aria-hidden="true">&gt;</span> irm <span class="nw">https://pots.sh/install.ps1</span> | iex</span><span class="cmd-c" aria-hidden="true">copy</span>
+        </button>
+        <p>It brings Node.js when you do not have it. Read the scripts first: <a href="https://github.com/Crokily/pi-durable-bot/blob/main/scripts/install.sh">install.sh</a>, <a href="https://github.com/Crokily/pi-durable-bot/blob/main/scripts/install.ps1">install.ps1</a>.</p>
       </li>
       <li>
         <p class="qs-n">step 2</p>
         <h3>Make your bot</h3>
-        <button class="cmd" type="button" data-copy="pots init" aria-label="Copy: pots init">
-          <span class="cmd-t"><span class="cmd-p" aria-hidden="true">$</span> pots init</span><span class="cmd-c" aria-hidden="true">copy</span>
-        </button>
-        <p>Give it a name, a model and one sentence about its job.</p>
+        <p><code>pots init</code> starts by itself. Choose your AI and a name.</p>
       </li>
       <li>
         <p class="qs-n">step 3</p>
         <h3>Invite it to your channels</h3>
-        <p>Tell it “join our Slack” in <code>pots chat</code>. It sets the app up itself.</p>
+        <p>Tell it which chat app, such as Slack. It sets the app up itself, then asks what you want it to do.</p>
       </li>
     </ol>
     <div class="qs-foot">
-      <p><b>Needs Node.js 24+.</b> macOS, Linux, Windows.</p>
+      <p><b>Have Node.js 24?</b> <code>npm install -g pi-durable-bot</code>, then <code>pots init</code>. macOS, Linux, Windows.</p>
       <p class="qs-warn"><span class="pots" data-pots data-eyes="narrow"></span><span>It gets full control of the computer it runs on. Give it a computer or VM of its own.</span></p>
     </div>
   </div>

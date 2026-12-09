@@ -471,6 +471,13 @@
     a.addEventListener('focus', on); a.addEventListener('blur', off);
   });
 
+  /* the install line for this computer: PowerShell's on Windows */
+  if (/Windows/.test(navigator.userAgent)) $$('[data-copy-win]').forEach(function (b) {
+    b.dataset.copy = b.dataset.copyWin;
+    b.setAttribute('aria-label', 'Copy the install command: ' + b.dataset.copyWin);
+    $('.cmd-t', b).innerHTML = '<span class="cmd-p" aria-hidden="true">&gt;</span> ' + b.dataset.copyWin.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  });
+
   /* copy buttons */
   $$('[data-copy]').forEach(function (b) {
     var lab = $('.cmd-c', b) || b, old = lab.textContent, t = 0;
