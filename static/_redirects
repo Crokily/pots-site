@@ -1,0 +1,4 @@
+# The one-line install: the scripts of the latest release of pi-durable-bot, attached by its release workflow.
+# Their source: https://github.com/Crokily/pi-durable-bot/tree/main/scripts
+/install.sh https://github.com/Crokily/pi-durable-bot/releases/latest/download/install.sh 302
+/install.ps1 https://github.com/Crokily/pi-durable-bot/releases/latest/download/install.ps1 302

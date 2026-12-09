@@ -5,8 +5,10 @@ The full personal agent, right inside the chat apps you already use, on the AI s
 [Star on GitHub](https://github.com/Crokily/pi-durable-bot)
 
 ```sh
-npm install -g pi-durable-bot
+curl -fsSL https://pots.sh/install.sh | sh
 ```
+
+On Windows, in PowerShell: `irm https://pots.sh/install.ps1 | iex`
 
 MIT · any model · any channel · any machine
 
@@ -96,11 +98,11 @@ More comparisons: [OpenAI dots](https://pots.sh/openai-dots-alternative.md) · [
 
 ## Its first day: three steps.
 
-1. **Install it.** `npm install -g pi-durable-bot`
-2. **Make your bot.** `pots init`. Give it a name, a model and one sentence about its job.
-3. **Invite it to your channels.** Tell it "join our Slack" in `pots chat`. It sets the app up itself.
+1. **Install it.** On macOS and Linux: `curl -fsSL https://pots.sh/install.sh | sh`. On Windows, in PowerShell: `irm https://pots.sh/install.ps1 | iex`. It brings Node.js when you do not have it. Read the scripts first: [install.sh](https://github.com/Crokily/pi-durable-bot/blob/main/scripts/install.sh), [install.ps1](https://github.com/Crokily/pi-durable-bot/blob/main/scripts/install.ps1).
+2. **Make your bot.** `pots init` starts by itself. Choose your AI and a name.
+3. **Invite it to your channels.** Tell it which chat app, such as Slack. It sets the app up itself, then asks what you want it to do.
 
-Needs Node.js 24+. macOS, Linux, Windows.
+Have Node.js 24? `npm install -g pi-durable-bot`, then `pots init`. macOS, Linux, Windows.
 
 It gets full control of the computer it runs on. Give it a computer or VM of its own.
 

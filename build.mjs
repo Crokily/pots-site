@@ -36,7 +36,7 @@ const NOCOIN_MD = '> **Heads up:** Pots has no coin, token or airdrop, and never
 
 const cta = (cheerId) => `<div class="cta-row">
       <a class="btn btn-ink" ${cheerId ? `id="${cheerId}" ` : ''}href="${REPO}">${STAR}<span>Star on GitHub</span><span class="count" data-stars hidden></span></a>
-      <button class="cmd" type="button" data-copy="npm install -g pi-durable-bot" aria-label="Copy the install command: npm install -g pi-durable-bot"><span class="cmd-t"><span class="cmd-p" aria-hidden="true">$</span> npm install -g pi-durable-bot</span><span class="cmd-c" aria-hidden="true">copy</span></button>
+      <button class="cmd" type="button" data-copy="curl -fsSL https://pots.sh/install.sh | sh" data-copy-win="irm https://pots.sh/install.ps1 | iex" aria-label="Copy the install command: curl -fsSL https://pots.sh/install.sh | sh"><span class="cmd-t"><span class="cmd-p" aria-hidden="true">$</span> curl -fsSL https://pots.sh/install.sh | sh</span><span class="cmd-c" aria-hidden="true">copy</span></button>
     </div>`;
 const more = (current) => `<nav class="vs" aria-label="More comparisons">${RIVALS.map(([slug, name]) =>
   `<a href="/${slug}"${slug === current ? ' aria-current="page"' : ''}>vs ${esc(name)}</a>`).join('')}<a href="/alternatives"${current === 'alternatives' ? ' aria-current="page"' : ''}>All alternatives</a></nav>`;
@@ -183,10 +183,19 @@ ${LEGAL}
 
 ## Get started
 
+macOS and Linux:
+
+\`\`\`sh
+curl -fsSL https://pots.sh/install.sh | sh
 \`\`\`
-npm install -g pi-durable-bot
-pots init
+
+Windows, in PowerShell:
+
+\`\`\`powershell
+irm https://pots.sh/install.ps1 | iex
 \`\`\`
+
+It brings Node.js when it is missing, then starts \`pots init\`. With Node.js 24 or newer: \`npm install -g pi-durable-bot\`, then \`pots init\`.
 
 Repository: ${REPO} · For AI agents: ${SITE}/agents.md
 `;

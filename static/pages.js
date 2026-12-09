@@ -97,6 +97,12 @@
   }, 520);
 
   /* copy buttons */
+  // The install line for this computer: PowerShell's on Windows.
+  if (/Windows/.test(navigator.userAgent)) $$('[data-copy-win]').forEach(function (b) {
+    b.dataset.copy = b.dataset.copyWin;
+    b.setAttribute('aria-label', 'Copy the install command: ' + b.dataset.copyWin);
+    b.querySelector('.cmd-t').innerHTML = '<span class="cmd-p" aria-hidden="true">&gt;</span> ' + b.dataset.copyWin.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  });
   $$('[data-copy]').forEach(function (b) {
     var lab = b.querySelector('.cmd-c,.cp-l') || b, old = lab.textContent, t = 0;
     b.addEventListener('click', function () {
