@@ -966,6 +966,12 @@ html.pinned .stage.is-swap .step--decide .step-prop{transition:none}
 .ch-sit .pots-pose{font-size:104px}
 .ch-foot{margin-top:26px;font-size:15px;color:var(--muted)}
 .ch-foot a{color:var(--ink);font-weight:500;text-underline-offset:3px}
+@media (max-width:419px){
+  .ch-grid .ch-tag{right:8px;font-size:10px;padding:5px 6px}
+}
+@media (max-width:345px){
+  .ch-grid .ch-tag{max-width:64px;white-space:normal;text-align:center;line-height:1.15}
+}
 @media (min-width:700px){
   .ch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .ch-sit{display:none}
