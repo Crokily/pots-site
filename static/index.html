@@ -419,8 +419,10 @@
         <li class="ch">
           <button class="ch-open" type="button" popovertarget="ch-whatsapp" aria-haspopup="dialog"><i class="ch-i ch-i--whatsapp" aria-hidden="true"></i><b>WhatsApp</b><em class="ch-tag ch-tag--pre">preview</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
         </li>
+        <li class="ch">
+          <button class="ch-open" type="button" popovertarget="ch-email" aria-haspopup="dialog"><i class="ch-i ch-i--email" aria-hidden="true"></i><b>Email</b><em class="ch-tag">own address</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
         <li class="ch ch--next"><i class="ch-i ch-i--qq" aria-hidden="true"></i><b>QQ</b><em class="ch-tag">next</em></li>
-        <li class="ch ch--ask"><span class="ch-plus" aria-hidden="true">+</span><b>Yours next?</b><a href="https://github.com/Crokily/pi-durable-bot/issues/new">ask on GitHub</a></li>
         <li class="ch-sit" aria-hidden="true"><span class="pots" data-pots data-pose="idle"></span></li>
     </ul>
     <div class="ch-cards">
@@ -518,8 +520,22 @@
         <p class="chp-p"><b>Good to know</b> It can reply only within 24 hours of the person&#x27;s last message. The first 1,000 replies a month are free; Meta charges for the rest.</p>
         <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot/blob/main/docs/channels.md">Every app side by side</a>
       </div>
+      <div class="chp" id="ch-email" popover role="dialog" aria-labelledby="ch-email-h">
+        <div class="chp-h"><i class="ch-i ch-i--email" aria-hidden="true"></i><h3 id="ch-email-h">Email</h3><em class="ch-tag">own address</em><button class="chp-x" type="button" popovertarget="ch-email" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">The bot gets an email address of its own, like a new coworker: a free one from AgentMail, or one on your own domain. Forward it an email to work on, or copy it when you set a meeting time with someone, and it answers everyone. It wakes only for the people you allow.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--y">yes</span> A conversation with several people, when they copy it.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> The people you allow. Email from anyone else doesn&#x27;t wake it.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--p">partly</span> When one bot writes to another.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--n">no</span> Email has none.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on what came while it was off.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> It signs up for a free AgentMail address itself; you give it the 6-digit code AgentMail emails you. On your own domain, it adds the DNS records. An ordinary mailbox, such as a new Gmail, needs an app password from you.</p>
+        <p class="chp-p"><b>Good to know</b> It reads only the inbox, so email that lands in Spam doesn&#x27;t reach it. AgentMail&#x27;s free plan sends 100 emails a day.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot/blob/main/docs/channels.md">Every app side by side</a>
+      </div>
     </div>
-    <p class="ch-foot">Every app side by side, with what each one won't let a bot do: <a href="https://github.com/Crokily/pi-durable-bot/blob/main/docs/channels.md">the channel table</a>.</p>
+    <p class="ch-foot">Every app side by side, with what each one won't let a bot do: <a href="https://github.com/Crokily/pi-durable-bot/blob/main/docs/channels.md">the channel table</a>. Want another app? <a href="https://github.com/Crokily/pi-durable-bot/issues/new">Ask on GitHub</a>.</p>
   </div>
 </section>
 

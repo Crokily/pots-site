@@ -73,6 +73,9 @@ Best for a team: Slack, Discord and Feishu/Lark. There, group chats work, your w
 | WeChat (DMs only) | no | no, only the person who scanned the code | no, one bot per WeChat account | no | caught up |
 | Microsoft Teams (preview) | yes, if the person who adds it allows that and the company lets them; else only @mentions | yes | no, bots only hear people | yes (Adaptive Cards) | channels and group chats, not DMs |
 | WhatsApp (preview) | no, one DM per person with the business number | yes, anyone who writes to the number | no | up to 3 reply buttons, no forms | what Meta sends again, for up to 7 days, over minutes or hours |
+| Email (its own address) | yes, a conversation with several people, when they copy it | yes, the people you allow | when one bot writes to another | no | caught up |
+
+Email: the bot gets an email address of its own, like a new coworker: a free one from AgentMail, or one on your own domain. Forward it an email to work on, or copy it when you set a meeting time with someone, and it answers everyone. It wakes only for the people you allow.
 
 Next: QQ. Want another app? [Ask on GitHub](https://github.com/Crokily/pi-durable-bot/issues/new).
 

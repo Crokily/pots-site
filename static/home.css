@@ -934,6 +934,7 @@ html.pinned .stage.is-swap .step--decide .step-prop{transition:none}
 .ch-i--teams{--i:url(/assets/apps/teams.svg)}
 .ch-i--whatsapp{--i:url(/assets/apps/whatsapp.svg)}
 .ch-i--qq{--i:url(/assets/apps/qq.svg)}
+.ch-i--email{--i:url(/assets/apps/email.svg)}
 .chip[data-k="lark"] b{background:rgba(110,220,200,.28)}
 .chip[data-k="teams"] b{background:rgba(127,168,255,.22)}
 .chip[data-k="wechat"] b{background:rgba(130,225,140,.3)}
