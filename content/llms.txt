@@ -51,6 +51,6 @@ To set it up, read https://pots.sh/agents first. You install Pots and make the b
 
 - [Grok Bot alternative](https://pots.sh/grok-bot-alternative): Grok Bot (SpaceXSI) runs on the maker's cloud; the maker picks the model. [Markdown](https://pots.sh/grok-bot-alternative.md) (checked 2026-11-10)
 - [OpenAI dots alternative](https://pots.sh/openai-dots-alternative): one dot per person, in ChatGPT, Slack and Teams. [Markdown](https://pots.sh/openai-dots-alternative.md) (checked 2026-11-10)
-- [Claude Duet alternative](https://pots.sh/claude-duet-alternative): Anthropic's proactive agent in its own app, US only. [Markdown](https://pots.sh/claude-duet-alternative.md) (checked 2026-11-10)
+- [Claude Duet alternative](https://pots.sh/claude-duet-alternative): Anthropic's proactive agent in its own app, on paid Claude plans. [Markdown](https://pots.sh/claude-duet-alternative.md) (checked 2026-12-11)
 - [Claude Tag alternative](https://pots.sh/claude-tag-alternative): Claude in Slack; it also reads untagged messages. [Markdown](https://pots.sh/claude-tag-alternative.md) (checked 2026-11-10)
 - [Meta Muse alternative](https://pots.sh/meta-muse-alternative): Meta's personal agent in its own app and WhatsApp. [Markdown](https://pots.sh/meta-muse-alternative.md) (checked 2026-11-10)

@@ -9,7 +9,7 @@
   "cards": [
     { "slug": "grok-bot-alternative", "rival": "Grok Bot", "maker": "SpaceXSI (formerly xAI)", "line": "AI teammates on the maker's cloud; the maker picks the model." },
     { "slug": "openai-dots-alternative", "rival": "dots", "maker": "OpenAI", "line": "Always-on agents, one per person, in ChatGPT, Slack and Teams." },
-    { "slug": "claude-duet-alternative", "rival": "Claude Duet", "maker": "Anthropic", "line": "A proactive agent in its own app; a US-only preview." },
+    { "slug": "claude-duet-alternative", "rival": "Claude Duet", "maker": "Anthropic", "line": "A proactive agent in its own app, on paid Claude plans." },
     { "slug": "claude-tag-alternative", "rival": "Claude Tag", "maker": "Anthropic", "line": "Claude in Slack; it also reads untagged messages." },
     { "slug": "meta-muse-alternative", "rival": "Muse", "maker": "Meta", "line": "A personal agent in its own app and in WhatsApp." }
   ],
