@@ -5,7 +5,7 @@
   "maker": "OpenAI",
   "title": "OpenAI dots alternative: pi-durable-bot (Pots), open source",
   "description": "An open-source alternative to OpenAI dots: pi-durable-bot (Pots) is an AI coworker that acts on its own, on any machine you choose, with any model.",
-  "checked": "2026-11-10",
+  "checked": "2026-12-11",
   "h1": [
     "The open-source",
     "OpenAI dots alternative."
@@ -13,7 +13,7 @@
   "claim": "An AI coworker that acts on its own and takes work from anyone in the channel.",
   "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. dots are OpenAI's always-on agents, one per person, each with a cloud computer. The difference: Pots runs on any machine you choose, with any model, and anyone in a channel can give it work.",
   "rivalIs": {
-    "text": "dots are OpenAI's always-on agents that get to know your goals and keep working between conversations. Each dot has its own cloud computer and browser, and looks for ways to help while you are away. You reach it in ChatGPT, in Slack and, with limited availability, in Teams.",
+    "text": "dots are OpenAI's always-on agents that get to know your goals and keep working between conversations. Each dot has its own cloud computer and browser, and looks for ways to help while you are away. You reach it in ChatGPT, Slack, or Teams where available. Some plans also support email and texting.",
     "sources": [
       {
         "label": "Introducing dots",
@@ -22,11 +22,15 @@
       {
         "label": "Managing dots in ChatGPT workspaces",
         "url": "https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces"
+      },
+      {
+        "label": "ChatGPT release notes",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
       }
     ]
   },
   "table": {
-    "note": "dots cells: OpenAI's public pages, checked 2026-11-10. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "dots cells: OpenAI's public pages, checked 2026-12-11. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
     "rows": [
       {
         "label": "Source code",
@@ -46,7 +50,7 @@
       {
         "label": "Where you talk to it",
         "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)",
-        "rival": "ChatGPT, Slack, Teams (limited)"
+        "rival": "ChatGPT, Slack, Teams, email, texts"
       },
       {
         "label": "Your data",
@@ -66,12 +70,12 @@
       {
         "label": "Price",
         "pots": "Free (MIT). You bring the machine and the model",
-        "rival": "Included in Pro and Business Premium"
+        "rival": "Plus, Pro, Business; Enterprise separate"
       }
     ]
   },
   "pickRival": [
-    "You already pay for ChatGPT Pro or Business Premium.",
+    "You already pay for ChatGPT Plus, Pro or Business.",
     "You want 4,000+ apps ready to connect through plugins.",
     "You want voice calls with it in the ChatGPT mobile app.",
     "You want a hosted service with nothing to install or run."
@@ -143,7 +147,7 @@
     },
     {
       "q": "Is Pots affiliated with OpenAI?",
-      "a": "No. The other products as their makers described them in public, checked 2026-11-10; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them."
+      "a": "No. We checked this comparison against the maker’s public pages on 2026-12-11; details may change. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them."
     }
   ],
   "sources": [
@@ -158,6 +162,18 @@
     {
       "label": "Managing dots in ChatGPT workspaces",
       "url": "https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces"
+    },
+    {
+      "label": "ChatGPT release notes",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    {
+      "label": "Set up and use your dot’s email",
+      "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email"
+    },
+    {
+      "label": "Enterprise dots pricing and billing",
+      "url": "https://help.openai.com/en/articles/20001641-pricing-and-billing-for-dots-in-chatgpt-enterprise"
     },
     {
       "label": "dots privacy, security and safety FAQs",
