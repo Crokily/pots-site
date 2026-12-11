@@ -88,8 +88,7 @@
   "pickPots": [
     "You want it in your team's channels, not in a separate app.",
     "You want to choose the model, or run a local one.",
-    "You want the code, on a machine you choose.",
-    "You are in the UK, Switzerland or the EEA."
+    "You want the code, on a machine you choose."
   ],
   "peers": {
     "intro": "Open-source projects whose GitHub description names Claude Duet, found on 2026-11-10. We have not tested them.",
