@@ -62,7 +62,7 @@ ${RELEASE ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/assets/social-preview.png">
+<meta property="og:image" content="${SITE}/assets/social-preview-v2.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/pots-logo.svg" type="image/svg+xml">
 ${FONTS}
@@ -297,7 +297,7 @@ cpSync(join(ROOT, 'static'), join(ROOT, 'dist'), { recursive: true });
 
 // home: absolute social image, canonical, Markdown twin; noindex only in a local build
 home = home.replace(/<meta name="robots" content="noindex">\n?/, RELEASE ? '' : '<meta name="robots" content="noindex">\n')
-  .replace('<meta property="og:image" content="/assets/social-preview.png">', `<meta property="og:image" content="${SITE}/assets/social-preview.png">\n<meta property="og:url" content="${SITE}/">\n<link rel="canonical" href="${SITE}/">\n<link rel="alternate" type="text/markdown" href="${SITE}/index.md">`);
+  .replace('<meta property="og:image" content="/assets/social-preview-v2.png">', `<meta property="og:image" content="${SITE}/assets/social-preview-v2.png">\n<meta property="og:url" content="${SITE}/">\n<link rel="canonical" href="${SITE}/">\n<link rel="alternate" type="text/markdown" href="${SITE}/index.md">`);
 out('index.html', home);
 
 const paths = ['/'];
