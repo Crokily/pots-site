@@ -28,7 +28,7 @@
       { "label": "Your data", "pots": "On your machine, in each bot's folder", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Connectors and skills" },
       { "label": "Availability", "pots": "Anyone, from npm", "rival": "US, EU and 21 other markets" },
-      { "label": "Price", "pots": "Free (MIT). You bring the machine and the model", "rival": "Free with limits; paid plans and extra tokens available" }
+      { "label": "Price", "pots": "Free (MIT). You bring the machine and the model", "rival": "Free with a usage limit; paid plans USD 20 and 100 a month" }
     ]
   },
   "pickRival": [
