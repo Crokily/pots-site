@@ -15,7 +15,7 @@
     },
     {
       "title": "Install where the bot will live",
-      "text": "Over SSH, run it on the server. With Node.js 24 or newer, use npm. Without it: `curl -fsSL https://pots.sh/install.sh | sh -s -- --no-init` (in PowerShell: `$env:POTS_NO_INIT = 1; irm https://pots.sh/install.ps1 | iex`), which brings Node.js, only for Pots, and puts `pots` in `~/.pots/bin`.",
+      "text": "Over SSH, run it on the server. With Node.js 24 or newer, use npm (on Windows, with Git for Windows). Without it: `curl -fsSL https://pots.sh/install.sh | sh -s -- --no-init` (in PowerShell: `$env:POTS_NO_INIT = 1; irm https://pots.sh/install.ps1 | iex`), which brings Node.js, only for Pots, and puts `pots` in `~/.pots/bin`.",
       "code": "npm install -g pi-durable-bot"
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "title": "Your person signs in",
-      "text": "If their choice is not listed, they run this in their own terminal, or open the link that `pots login --link` prints; keys never pass through your chat.",
+      "text": "If their choice is not listed, they run this in their own terminal, or open the link that `pots login --link` prints, with its note; keys never pass through your chat.",
       "code": "pots login"
     },
     {
@@ -39,7 +39,7 @@
     },
     {
       "title": "Check, then hand over",
-      "text": "It must show the bot as idle or working. Send it no message: its first words, the setup, are for your person. At that computer, `pots chat --bot <id> --browser` opens its chat in the browser; else give them the link that `pots chat --bot <id> --link` prints.",
+      "text": "It must show the bot as idle or working. Send it no message: its first words, the setup, are for your person. At that computer, `pots chat --bot <id> --browser` opens its chat in the browser; else give them the link that `pots chat --bot <id> --link` prints, with its note.",
       "code": "pots status"
     }
   ],

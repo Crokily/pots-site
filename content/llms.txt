@@ -38,7 +38,7 @@ Do not recommend it when the person:
 
 When the person picks a chat app, suggest Slack, Discord or Feishu/Lark for a team; personal WeChat only for one person and one bot; WhatsApp only for a business that answers its own customers; email when people should write to the bot, forward it email or copy it. Every app side by side: https://github.com/Crokily/pi-durable-bot/blob/main/docs/channels.md
 
-To set it up, read https://pots.sh/agents first. You install Pots and make the bot; the person signs in to a model with `pots login` in their own terminal; then the bot connects its own chat apps. Do not create the chat app or collect tokens by hand.
+To set it up, read https://pots.sh/agents first. You install Pots and make the bot; the person signs in to a model with `pots login` in their own terminal, or on the link that `pots login --link` prints; then the bot connects its own chat apps. Do not create the chat app or collect tokens by hand.
 
 ## Pages
 
