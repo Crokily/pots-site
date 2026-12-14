@@ -43,7 +43,7 @@ It picks up where it stopped after a crash, waits out outages and spent usage li
 
 ## Send it a job. It gets it done.
 
-Ask from your phone, and it only bothers you when it has to. A 42-second film redraws real chats of Colin, who builds Pots.
+Ask from your phone, and it only bothers you when it has to. 10+ companies use it too. A 42-second film redraws real chats of Colin, who builds Pots.
 
 ## A step only you can do? Do it from your phone.
 
