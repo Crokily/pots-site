@@ -43,14 +43,14 @@ To set it up, read https://pots.sh/agents first. You install Pots and make the b
 
 - [Home](https://pots.sh/): what Pots does, the comparison, quick start. [Markdown](https://pots.sh/index.md)
 - [For AI agents](https://pots.sh/agents): setup steps for an agent. [Markdown](https://pots.sh/agents.md)
-- [All alternatives](https://pots.sh/alternatives): the five comparisons. [Markdown](https://pots.sh/alternatives.md) (checked 2026-11-10)
+- [All alternatives](https://pots.sh/alternatives): the five comparisons. [Markdown](https://pots.sh/alternatives.md) (checked 2026-12-11)
 - [for-agents.md](https://github.com/Crokily/pi-durable-bot/blob/main/docs/for-agents.md): the full setup guide
 - [README](https://github.com/Crokily/pi-durable-bot): full docs and demo video
 
 ## Alternatives
 
-- [Grok Bot alternative](https://pots.sh/grok-bot-alternative): Grok Bot (SpaceXSI) runs on the maker's cloud; the maker picks the model. [Markdown](https://pots.sh/grok-bot-alternative.md) (checked 2026-11-10)
-- [OpenAI dots alternative](https://pots.sh/openai-dots-alternative): one dot per person, in ChatGPT, Slack and Teams. [Markdown](https://pots.sh/openai-dots-alternative.md) (checked 2026-11-10)
-- [Claude Duet alternative](https://pots.sh/claude-duet-alternative): Anthropic's proactive agent in its own app, US only. [Markdown](https://pots.sh/claude-duet-alternative.md) (checked 2026-11-10)
-- [Claude Tag alternative](https://pots.sh/claude-tag-alternative): Claude in Slack; it also reads untagged messages. [Markdown](https://pots.sh/claude-tag-alternative.md) (checked 2026-11-10)
-- [Meta Muse alternative](https://pots.sh/meta-muse-alternative): Meta's personal agent in its own app and WhatsApp. [Markdown](https://pots.sh/meta-muse-alternative.md) (checked 2026-11-10)
+- [Grok Bot alternative](https://pots.sh/grok-bot-alternative): Grok Bot (SpaceXSI) runs on the maker's cloud; the maker picks the model. [Markdown](https://pots.sh/grok-bot-alternative.md) (checked 2026-12-11)
+- [OpenAI dots alternative](https://pots.sh/openai-dots-alternative): one dot per person, in ChatGPT, Slack, Teams, email and texts. [Markdown](https://pots.sh/openai-dots-alternative.md) (checked 2026-12-11)
+- [Claude Duet alternative](https://pots.sh/claude-duet-alternative): Anthropic's proactive agent in its own app, on paid Claude plans. [Markdown](https://pots.sh/claude-duet-alternative.md) (checked 2026-12-11)
+- [Claude Tag alternative](https://pots.sh/claude-tag-alternative): Claude in Slack; it also reads untagged messages. [Markdown](https://pots.sh/claude-tag-alternative.md) (checked 2026-12-11)
+- [Meta Muse alternative](https://pots.sh/meta-muse-alternative): Meta's personal agent in its own app and Meta's chat apps. [Markdown](https://pots.sh/meta-muse-alternative.md) (checked 2026-12-11)

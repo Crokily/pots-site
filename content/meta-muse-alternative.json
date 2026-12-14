@@ -5,28 +5,29 @@
   "maker": "Meta",
   "title": "Meta Muse alternative: pi-durable-bot (Pots), open source",
   "description": "An open-source alternative to Meta Muse: pi-durable-bot (Pots) is an AI coworker for your team that acts on its own, on a machine you choose, with any model.",
-  "checked": "2026-11-10",
+  "checked": "2026-12-11",
   "h1": ["The open-source", "Meta Muse alternative."],
   "claim": "An AI coworker for your team that acts on its own, on a machine you choose, with any model.",
-  "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. Muse is Meta's personal AI agent, in its own app and in WhatsApp, on a cloud VM with Meta's Muse Spark model. The difference: Pots runs on any machine you choose, with any model, and keeps its log and memory there.",
+  "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. Muse is Meta's personal AI agent, in its own app and Meta's chat apps, on a cloud VM with Meta's Muse Spark model. The difference: Pots runs on any machine you choose, with any model, and keeps its log and memory there.",
   "rivalIs": {
-    "text": "Muse is Meta's personal AI agent that helps with your goals and suggests ideas without being asked. It runs on a dedicated cloud VM with a full browser, and a separate Sentinel agent must approve anything that reaches the internet. You talk to it in the Muse app or in WhatsApp, and it uses Meta's Muse Spark model.",
+    "text": "Muse is Meta's personal AI agent that helps with your goals and suggests ideas without being asked. It runs on a dedicated cloud VM with a full browser, and a separate Sentinel agent must approve anything that reaches the internet. It uses Meta's Muse Spark model. You reach it in the Muse app, WhatsApp, Instagram DMs, Messenger or Facebook chats.",
     "sources": [
       { "label": "Introducing Muse", "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" },
-      { "label": "Muse product page", "url": "https://ai.meta.com/muse/" }
+      { "label": "Muse product page", "url": "https://muse.ai/" },
+      { "label": "Muse in Meta chats", "url": "https://x.com/alexandr_wang/status/2130710268024148214" }
     ]
   },
   "table": {
-    "note": "Muse cells: Meta's public pages, checked 2026-11-10. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "Muse cells: Meta's public pages, checked 2026-12-11. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
     "rows": [
       { "label": "Source code", "pots": "Open, MIT", "rival": "Closed" },
       { "label": "Where it runs", "pots": "Any machine you choose", "rival": "The maker's cloud" },
       { "label": "Model", "pots": "Any: your subscription, 40+ providers, or a local model", "rival": "Meta's Muse Spark" },
-      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)", "rival": "Its own app, WhatsApp" },
+      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)", "rival": "Muse and Meta chat apps" },
       { "label": "Your data", "pots": "On your machine, in each bot's folder", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Connectors" },
-      { "label": "Availability", "pots": "Anyone, from npm", "rival": "US, Canada and Singapore; in limited testing" },
-      { "label": "Price", "pots": "Free (MIT). You bring the machine and the model", "rival": "Free with a usage limit; paid plans USD 20 and 100 a month" }
+      { "label": "Availability", "pots": "Anyone, from npm", "rival": "US, Canada, Singapore, Australia, UK and EU" },
+      { "label": "Price", "pots": "Free (MIT). You bring the machine and the model", "rival": "Free with limits; paid plans and extra tokens available" }
     ]
   },
   "pickRival": [
@@ -51,13 +52,18 @@
   },
   "faq": [
     { "q": "Is Meta Muse open source?", "a": "No. Meta's pages offer no source code or self-hosted version; Muse runs on a cloud VM the maker hosts." },
-    { "q": "Where is Muse available?", "a": "Meta's posts name the US, Canada and Singapore, and Muse is in limited testing. Pots installs from npm on any machine you choose." },
-    { "q": "Is Pots affiliated with Meta?", "a": "No. The other products as their makers described them in public, checked 2026-11-10; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them." }
+    { "q": "Where is Muse available?", "a": "Meta has announced Muse in the US, Canada, Singapore, Australia, the UK and the EU. Pots installs from npm on any machine you choose." },
+    { "q": "Is Pots affiliated with Meta?", "a": "No. The other products as their makers described them in public, checked 2026-12-11; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them." }
   ],
   "sources": [
     { "label": "Introducing Muse", "url": "https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" },
-    { "label": "Muse product page", "url": "https://ai.meta.com/muse/" },
-    { "label": "Muse subscriptions", "url": "https://www.meta.com/help/subscriptions/1021145227643680/" },
+    { "label": "Muse product page", "url": "https://muse.ai/" },
+    { "label": "Muse in Meta chats", "url": "https://x.com/alexandr_wang/status/2130710268024148214" },
+    { "label": "Free and paid plans; EU availability", "url": "https://about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu/" },
+    { "label": "Muse token purchases (Meta's App Store release notes)", "url": "https://apps.apple.com/us/app/muse-from-meta/id6760173601" },
+    { "label": "Muse in Canada", "url": "https://about.fb.com/news/2026/11/meta-welcomes-loblaw-as-first-canadian-retail-partner-to-muse/" },
+    { "label": "Muse in Australia", "url": "https://about.fb.com/news/2026/11/muse-is-now-available-in-australia/" },
+    { "label": "Muse in the UK", "url": "https://about.fb.com/news/2026/11/introducing-muse-in-the-uk-a-personal-ai-agent-you-control/" },
     { "label": "Muse for small business", "url": "https://about.fb.com/news/2026/09/introducing-muse-small-business/" },
     { "label": "Muse in Singapore", "url": "https://about.fb.com/news/2026/10/muse-is-now-available-in-singapore-the-worlds-first-personal-ai-agent-built-for-everyone/" }
   ]

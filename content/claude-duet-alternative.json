@@ -5,19 +5,23 @@
   "maker": "Anthropic",
   "title": "Claude Duet alternative: pi-durable-bot (Pots), open source",
   "description": "An open-source alternative to Claude Duet: pi-durable-bot (Pots) is an AI coworker that acts on its own in your team's chat apps, with any model.",
-  "checked": "2026-11-10",
+  "checked": "2026-12-11",
   "h1": [
     "The open-source",
     "Claude Duet alternative."
   ],
   "claim": "An AI coworker that acts on its own inside your team's chat apps, with the model you choose.",
-  "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. Claude Duet is Anthropic's proactive agent in its own app, as a US-only preview. The difference: Pots runs on any machine you choose, with any model, in your team's chat apps.",
+  "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. Claude Duet is Anthropic's proactive agent in its own app, on paid Claude plans. The difference: Pots runs on any machine you choose, with any model, in your team's chat apps.",
   "rivalIs": {
-    "text": "Claude Duet is Anthropic's app where Claude works as a proactive agent for professionals and small business owners. It runs on a cloud VM with its own browser, checks your connected accounts every few hours, and asks before it acts for you. It is a US-only research preview, by waitlist.",
+    "text": "Claude Duet is Anthropic's app where Claude works as a proactive agent for professionals and small business owners. It runs on a cloud VM with its own browser, checks your connected accounts every few hours, and asks before it acts for you. Since 10 December 2026 it is out of preview, on paid plans in 153 countries.",
     "sources": [
       {
         "label": "Claude Duet announcement",
         "url": "https://claude.com/resources/articles/claude-duet"
+      },
+      {
+        "label": "Claude Duet out of research preview (10 Dec 2026)",
+        "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
       },
       {
         "label": "Get started with Claude Duet",
@@ -26,7 +30,7 @@
     ]
   },
   "table": {
-    "note": "Claude Duet cells: Anthropic's public pages, checked 2026-11-10. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "Claude Duet cells: Anthropic's public pages, checked 2026-12-11. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
     "rows": [
       {
         "label": "Source code",
@@ -36,17 +40,17 @@
       {
         "label": "Where it runs",
         "pots": "Any machine you choose",
-        "rival": "The maker's cloud"
+        "rival": "The maker's cloud; the Mac app can use apps you allow"
       },
       {
         "label": "Model",
         "pots": "Any: your subscription, 40+ providers, or a local model",
-        "rival": "Claude Opus 5.5; no choice"
+        "rival": "Claude only: Opus 5.5, or Fable 5.2 on Max and Ultra"
       },
       {
         "label": "Where you talk to it",
         "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)",
-        "rival": "Its own app, and the web"
+        "rival": "Its own app (iOS, Android, Mac) and the web"
       },
       {
         "label": "Your data",
@@ -66,26 +70,25 @@
       {
         "label": "Availability",
         "pots": "Anyone, from npm",
-        "rival": "US only, by waitlist (research preview)"
+        "rival": "Paid plans in 153 countries; not the UK, Switzerland or the EEA"
       },
       {
         "label": "Price",
         "pots": "Free (MIT). You bring the machine and the model",
-        "rival": "Included in Pro, Max and Ultra during the preview"
+        "rival": "Included in Pro, Max, Ultra and Team; uses your plan's limits"
       }
     ]
   },
   "pickRival": [
     "You want a phone app that brings you a brief each morning.",
-    "You already pay for Claude Pro, Max or Ultra, in the US.",
-    "You want 6,000+ connectors and plugins from the Claude Marketplace.",
+    "You already pay for Claude Pro, Max, Ultra or Team.",
+    "You want 15,000+ connectors and plugins from the Claude Marketplace.",
     "You want it to ask before it sends, pays, signs or deletes."
   ],
   "pickPots": [
     "You want it in your team's channels, not in a separate app.",
     "You want to choose the model, or run a local one.",
-    "You want the code, on a machine you choose.",
-    "You are outside the US, or do not want to wait."
+    "You want the code, on a machine you choose."
   ],
   "peers": {
     "intro": "Open-source projects whose GitHub description names Claude Duet, found on 2026-11-10. We have not tested them.",
@@ -128,7 +131,7 @@
     },
     {
       "q": "Is Pots affiliated with Anthropic?",
-      "a": "No. The other products as their makers described them in public, checked 2026-11-10; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them."
+      "a": "No. The other products as their makers described them in public, checked 2026-12-11; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them."
     }
   ],
   "sources": [
@@ -139,6 +142,10 @@
     {
       "label": "Claude Duet announcement",
       "url": "https://claude.com/resources/articles/claude-duet"
+    },
+    {
+      "label": "Claude Duet out of research preview (10 Dec 2026)",
+      "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
     },
     {
       "label": "Claude Duet safety, privacy and security",

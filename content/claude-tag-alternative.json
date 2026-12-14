@@ -5,7 +5,7 @@
   "maker": "Anthropic",
   "title": "Claude Tag alternative: pi-durable-bot (Pots), open source",
   "description": "An open-source alternative to Claude Tag: pi-durable-bot (Pots) also reads the channel and decides when to act, but runs on your machine with any model.",
-  "checked": "2026-11-10",
+  "checked": "2026-12-11",
   "h1": [
     "The open-source",
     "Claude Tag alternative."
@@ -13,7 +13,7 @@
   "claim": "Claude Tag and pi-durable-bot (Pots) both read the channel and decide when to act. Pots is open source, runs on any machine you choose, and works with any model.",
   "answer": "Pots is an open-source AI coworker that decides when to act and works on its own computer. Claude Tag is Anthropic's Claude in Slack; it also reads untagged messages and decides itself whether to act. The differences are open source, self-hosting and model choice.",
   "rivalIs": {
-    "text": "Claude Tag puts Claude in Slack as a team member that anyone in a channel can tag. By default it also reads untagged messages and decides for each one whether to reply, offer help or start work. Each thread runs in a sandbox on Anthropic's infrastructure; it is a public beta for Team and Enterprise.",
+    "text": "Claude Tag puts Claude in Slack as a team member that anyone in a channel can tag. It reads untagged messages by default and can reply or offer help. Each thread gets its own sandbox, hosted by Anthropic by default. Tag is generally available on Team and Enterprise.",
     "sources": [
       {
         "label": "Introducing Claude Tag",
@@ -26,11 +26,15 @@
       {
         "label": "Security and data",
         "url": "https://claude.com/docs/claude-tag/concepts/security-and-data"
+      },
+      {
+        "label": "Claude Tag general availability",
+        "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
       }
     ]
   },
   "table": {
-    "note": "Claude Tag cells: Anthropic's public pages, checked 2026-11-10. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "Claude Tag cells: Anthropic's public pages, checked 2026-12-11. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
     "rows": [
       {
         "label": "Source code",
@@ -113,7 +117,7 @@
   "faq": [
     {
       "q": "Does Claude Tag read messages that do not tag it?",
-      "a": "Yes. By default it reads messages in its channels, tagged or not, and decides for each whether to act; a mention only guarantees a reply."
+      "a": "Yes, by default in channels it joins. It may reply or offer help, but starts work from an untagged message only if told to handle that kind of request."
     },
     {
       "q": "Can I self-host Claude Tag?",
@@ -125,13 +129,17 @@
     },
     {
       "q": "Is Pots affiliated with Anthropic?",
-      "a": "No. The other products as their makers described them in public, checked 2026-11-10; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them."
+      "a": "No. The other products as their makers described them in public, checked 2026-12-11; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them."
     }
   ],
   "sources": [
     {
       "label": "Introducing Claude Tag",
       "url": "https://www.anthropic.com/news/introducing-claude-tag"
+    },
+    {
+      "label": "Claude Tag general availability",
+      "url": "https://claude.com/changelog/claude-tag-in-slack-is-generally-available"
     },
     {
       "label": "Claude Tag overview",
