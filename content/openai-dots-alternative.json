@@ -5,7 +5,7 @@
   "maker": "OpenAI",
   "title": "OpenAI dots alternative: pi-durable-bot (Pots), open source",
   "description": "An open-source alternative to OpenAI dots: pi-durable-bot (Pots) is an AI coworker that acts on its own, on any machine you choose, with any model.",
-  "checked": "2026-12-11",
+  "checked": "2026-12-14",
   "h1": [
     "The open-source",
     "OpenAI dots alternative."
@@ -13,11 +13,15 @@
   "claim": "An AI coworker that acts on its own and takes work from anyone in the channel.",
   "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. dots are OpenAI's always-on agents, one per person, each with a cloud computer. The difference: Pots runs on any machine you choose, with any model, and anyone in a channel can give it work.",
   "rivalIs": {
-    "text": "dots are OpenAI's always-on agents that get to know your goals and keep working between conversations. Each dot has its own cloud computer and browser, and looks for ways to help while you are away. You reach it in ChatGPT, Slack, or Teams where available. Some plans also support email and texting.",
+    "text": "dots are OpenAI's always-on agents that get to know your goals and keep working between conversations. Each dot has its own cloud computer and browser, and looks for ways to help while you are away. You reach it in ChatGPT or Slack; some plans add email, and texting is in beta.",
     "sources": [
       {
         "label": "Introducing dots",
         "url": "https://openai.com/index/introducing-dots/"
+      },
+      {
+        "label": "Bringing dots to more people (2 Dec 2026)",
+        "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
       },
       {
         "label": "Managing dots in ChatGPT workspaces",
@@ -30,7 +34,7 @@
     ]
   },
   "table": {
-    "note": "dots cells: OpenAI's public pages, checked 2026-12-11. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "dots cells: OpenAI's public pages, checked 2026-12-14. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
     "rows": [
       {
         "label": "Source code",
@@ -50,7 +54,7 @@
       {
         "label": "Where you talk to it",
         "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)",
-        "rival": "ChatGPT, Slack, Teams, email, texts"
+        "rival": "ChatGPT, Slack, email; texting in beta"
       },
       {
         "label": "Your data",
@@ -146,13 +150,17 @@
     },
     {
       "q": "Is Pots affiliated with OpenAI?",
-      "a": "No. The other products as their makers described them in public, checked 2026-12-11; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them."
+      "a": "No. The other products as their makers described them in public, checked 2026-12-14; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them."
     }
   ],
   "sources": [
     {
       "label": "Introducing dots",
       "url": "https://openai.com/index/introducing-dots/"
+    },
+    {
+      "label": "Bringing dots to more people (2 Dec 2026)",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
     },
     {
       "label": "Getting started with your dot",

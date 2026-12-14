@@ -5,22 +5,22 @@
   "maker": "SpaceXSI (formerly xAI)",
   "title": "Grok Bot alternative: pi-durable-bot (Pots), open source",
   "description": "The open-source Grok Bot alternative: the full personal agent, right inside the chat apps you already use, on the AI subscription you already pay for. MIT-licensed, on any machine you choose.",
-  "checked": "2026-12-11",
+  "checked": "2026-12-14",
   "h1": ["The open-source", "Grok Bot alternative."],
   "claim": "An AI coworker that acts on its own and does the work on its own computer.",
   "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. Grok Bot is SpaceXSI's closed service of always-on AI teammates on the maker's cloud. The difference: Pots runs on any machine you choose, with any model, and its code is yours.",
   "rivalIs": {
     "text": "Grok Bot, from SpaceXSI (formerly xAI), is a team of always-on AI teammates. A user's Bots share one cloud computer, sign in to your tools, and come back to you when they need approval. Use them in the Grok Bot apps, including group chats, or on X. Team Bots also work in Slack and Teams.",
     "sources": [
-      { "label": "Introducing Grok Bot", "url": "https://x.ai/news/introducing-grok-bot" },
-      { "label": "How Grok Bot works", "url": "https://docs.x.ai/grok-bot/how-grok-bot-works" },
-      { "label": "Grok Bot FAQ", "url": "https://docs.x.ai/grok-bot/faq" },
+      { "label": "Introducing Grok Bot", "url": "https://grok.com/news/introducing-grok-bot" },
+      { "label": "How Grok Bot works", "url": "https://docs.grok.com/grok-bot/how-grok-bot-works" },
+      { "label": "Grok Bot FAQ", "url": "https://docs.grok.com/grok-bot/faq" },
       { "label": "Grok Bot product page", "url": "https://grok.com/product/bot" },
       { "label": "Group chats", "url": "https://docs.grok.com/grok-bot/chat-and-collaboration#start-a-group-chat" }
     ]
   },
   "table": {
-    "note": "Grok Bot cells: SpaceXSI's public pages, checked 2026-12-11. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "Grok Bot cells: SpaceXSI's public pages, checked 2026-12-14. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
     "rows": [
       { "label": "Source code", "pots": "Open, MIT", "rival": "Closed" },
       { "label": "Where it runs", "pots": "Any machine you choose", "rival": "The maker's cloud; optional local execution" },
@@ -34,10 +34,10 @@
     ]
   },
   "pickRival": [
-    "You want a hosted service with nothing to install or run.",
+    "You want a hosted service with no server to run.",
     "You want its desktop and phone apps, and X.",
     "You want to teach it a task by showing it once.",
-    "Your company needs admin controls such as DLP and network rules."
+    "Your company needs admin controls such as network and approval rules."
   ],
   "pickPots": [
     "You want the code, and to change the agent itself.",
@@ -64,7 +64,7 @@
     { "q": "Which model does Grok Bot use?", "a": "Grok Bot picks it per task, from SpaceXSI or a third-party provider, and does not show which. Pots uses the model you choose." },
     { "q": "Can Pots use my Grok subscription?", "a": "Yes. `pots login` can sign in with a subscription you already pay for, Grok among them." },
     { "q": "Is Pots free?", "a": "Yes. Pots is MIT-licensed; you bring the machine and the model." },
-    { "q": "Is Pots affiliated with SpaceXSI or xAI?", "a": "No. The other products as their makers described them in public, checked 2026-12-11; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them." }
+    { "q": "Is Pots affiliated with SpaceXSI or xAI?", "a": "No. The other products as their makers described them in public, checked 2026-12-14; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them." }
   ],
   "sources": [
     { "label": "Grok Bot product page", "url": "https://grok.com/product/bot" },
@@ -73,14 +73,15 @@
     { "label": "Group chats", "url": "https://docs.grok.com/grok-bot/chat-and-collaboration#start-a-group-chat" },
     { "label": "Routine triggers", "url": "https://docs.grok.com/grok-bot/routine-triggers" },
     { "label": "Apple Watch announcement", "url": "https://x.com/bot/status/2131129663707898296" },
-    { "label": "Introducing Grok Bot", "url": "https://x.ai/news/introducing-grok-bot" },
-    { "label": "xAI joins SpaceX", "url": "https://x.ai/news/xai-joins-spacex" },
+    { "label": "Release notes", "url": "https://grok.com/product/bot/changelog" },
+    { "label": "Introducing Grok Bot", "url": "https://grok.com/news/introducing-grok-bot" },
+    { "label": "xAI joins SpaceX", "url": "https://spacexsi.com/news/xai-joins-spacex" },
     { "label": "SpaceXSI news", "url": "https://spacexsi.com/news" },
-    { "label": "How Grok Bot works", "url": "https://docs.x.ai/grok-bot/how-grok-bot-works" },
-    { "label": "Grok Bot FAQ", "url": "https://docs.x.ai/grok-bot/faq" },
-    { "label": "Get started", "url": "https://docs.x.ai/grok-bot/get-started" },
-    { "label": "Shared Bots", "url": "https://docs.x.ai/grok-bot/shared-bots" },
-    { "label": "Computer and apps", "url": "https://docs.x.ai/grok-bot/computer-and-apps" },
-    { "label": "Approvals, security and privacy", "url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy" }
+    { "label": "How Grok Bot works", "url": "https://docs.grok.com/grok-bot/how-grok-bot-works" },
+    { "label": "Grok Bot FAQ", "url": "https://docs.grok.com/grok-bot/faq" },
+    { "label": "Get started", "url": "https://docs.grok.com/grok-bot/get-started" },
+    { "label": "Team Bots", "url": "https://docs.grok.com/grok-bot/team-bots" },
+    { "label": "Computer and apps", "url": "https://docs.grok.com/grok-bot/computer-and-apps" },
+    { "label": "Approvals, security and privacy", "url": "https://docs.grok.com/grok-bot/approvals-security-and-privacy" }
   ]
 }

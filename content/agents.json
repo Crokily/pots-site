@@ -29,7 +29,7 @@
     },
     {
       "title": "Your person signs in",
-      "text": "If their choice is not listed, they run this in their own terminal; keys never pass through your chat.",
+      "text": "If their choice is not listed, they run this in their own terminal, or open the link that `pots login --link` prints; keys never pass through your chat.",
       "code": "pots login"
     },
     {

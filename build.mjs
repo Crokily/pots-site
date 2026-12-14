@@ -9,7 +9,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const RELEASE = process.argv.includes('--release');
 const SITE = 'https://pots.sh';
 const REPO = 'https://github.com/Crokily/pi-durable-bot';
-const LEGAL = 'The other products as their makers described them in public, checked 2026-11-10; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them.';
+const LEGAL = 'The other products as their makers described them in public, checked 2026-12-14; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them.';
 const RIVALS = [
   ['grok-bot-alternative', 'Grok Bot'], ['openai-dots-alternative', 'dots'], ['claude-duet-alternative', 'Claude Duet'],
   ['claude-tag-alternative', 'Claude Tag'], ['meta-muse-alternative', 'Muse'],
