@@ -29,7 +29,7 @@
       { "label": "Your data", "pots": "On your machine, in each bot's folder", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Plugins, MCP servers and settings" },
       { "label": "Messages that do not mention it", "pots": "Yes. It decides if they are its job", "rival": "In app group chats; Slack/Teams routines" },
-      { "label": "Asks before it acts", "pots": "No. No approval step on its computer", "rival": "Auto Review asks when needed; on by default" },
+      { "label": "Asks before it acts", "pots": "Only before it spends money", "rival": "Auto Review asks when needed; on by default" },
       { "label": "Price", "pots": "Free (MIT). You bring the machine and the model", "rival": "Premium from USD 30/month; credits for extra use" }
     ]
   },
