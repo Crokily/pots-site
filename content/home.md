@@ -83,7 +83,7 @@ On WeChat, after each of your messages it can send only a few replies, and after
 
 ## Got ChatGPT or Claude? It runs on that.
 
-Sign in with the subscription you have (ChatGPT, Claude, Google AI Pro, GitHub Copilot, Grok, Kimi and more), use an API key from 40+ providers or any OpenAI-compatible endpoint, or run a local model with Ollama, LM Studio or llama.cpp. Sign in once with `pots login`, or from your phone.
+Sign in with the subscription you have (ChatGPT, Claude, Google AI Pro, GitHub Copilot, Grok, Kimi and more), use an API key from 40+ providers or any OpenAI-compatible endpoint, or run a local model with Ollama, LM Studio or llama.cpp. Sign in once on the setup page, from any device.
 
 ## Like Grok Bot. Open source.
 
@@ -102,8 +102,8 @@ More comparisons: [OpenAI dots](https://pots.sh/openai-dots-alternative.md) · [
 ## Its first day: three steps.
 
 1. **Install it.** On macOS and Linux: `curl -fsSL https://pots.sh/install.sh | sh`. On Windows, in PowerShell: `irm https://pots.sh/install.ps1 | iex`. It brings Node.js when you do not have it. Read the scripts first: [install.sh](https://github.com/Crokily/pi-durable-bot/blob/main/scripts/install.sh), [install.ps1](https://github.com/Crokily/pi-durable-bot/blob/main/scripts/install.ps1).
-2. **Make your bot.** `pots init` starts by itself. Choose your AI and a name.
-3. **Invite it to your channels.** Tell it which chat app, such as Slack. It sets the app up itself, then asks what you want it to do.
+2. **Make your bot.** `pots init` opens a setup page in your browser; on a server, it gives a link with a QR code for your phone. Choose your AI and a name.
+3. **Invite it to your channels.** The page becomes your chat with it. Tell it which chat app, such as Slack. It sets it up itself, then asks what you want it to do.
 
 Have Node.js 24? `npm install -g pi-durable-bot`, then `pots init`. macOS, Linux, Windows.
 

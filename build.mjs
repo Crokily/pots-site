@@ -195,7 +195,7 @@ Windows, in PowerShell:
 irm https://pots.sh/install.ps1 | iex
 \`\`\`
 
-It brings Node.js when it is missing, then starts \`pots init\`. With Node.js 24 or newer: \`npm install -g pi-durable-bot\`, then \`pots init\`.
+It brings Node.js when it is missing, then starts \`pots init\`, which opens a setup page in your browser. With Node.js 24 or newer: \`npm install -g pi-durable-bot\`, then \`pots init\`.
 
 Repository: ${REPO} · For AI agents: ${SITE}/agents.md
 `;

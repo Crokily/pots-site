@@ -6,18 +6,19 @@
 
 - License: MIT.
 - Repo: https://github.com/Crokily/pi-durable-bot
-- Install: `curl -fsSL https://pots.sh/install.sh | sh` on macOS and Linux, `irm https://pots.sh/install.ps1 | iex` in Windows PowerShell. It brings Node.js 24 when it is missing, only for Pots, then starts `pots init`.
+- Install: `curl -fsSL https://pots.sh/install.sh | sh` on macOS and Linux, `irm https://pots.sh/install.ps1 | iex` in Windows PowerShell. It brings Node.js 24 when it is missing, only for Pots, then starts `pots init`, which opens a setup page in the browser (on a server, a link with a QR code for a phone). There the person signs in to their AI and names the bot, in English, Chinese or Brazilian Portuguese, and the page becomes their chat with the bot. `pots init --terminal` sets up in the terminal.
 - npm: https://www.npmjs.com/package/pi-durable-bot (with Node.js 24 or newer: `npm install -g pi-durable-bot`, then `pots init`)
 - Needs: macOS, Linux or Windows (with Git for Windows, which the Windows install line brings), and a model: a subscription the person already pays for, an API key from 40+ providers, or a local model.
 - Runs on any machine you choose, in any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more). Data stays on that machine, in each bot's folder.
-- Channels today: Slack, Discord, Feishu/Lark, Telegram, personal WeChat and email; Microsoft Teams and WhatsApp as previews; the terminal (`pots chat`). Next: QQ.
+- Channels today: Slack, Discord, Feishu/Lark, Telegram, personal WeChat and email; Microsoft Teams and WhatsApp as previews; on its own computer, a terminal (`pots chat`) or a page in the browser (`pots chat --browser`, or `--link` for another device). Next: QQ.
 - Email (since 0.9.3): the bot gets an email address of its own, like a new coworker: a free one from AgentMail, one on the person's own domain, or a new mailbox with an app password. People forward it an email to work on, or copy it when they set a meeting time with someone, and it answers everyone. It wakes only for the senders the person allows (with a passing DKIM signature). It is the bot's own mailbox, not the person's: the person's own email and calendar it reads as sources, with its own tools.
 - Best for a team: Slack, Discord and Feishu/Lark. There the bot reads every message of a group, anyone on the team can talk to it, and one bot hears what another one says in a group, so several bots can work together there.
 - Telegram: groups work once the bot's group privacy is off. Bots hear each other only once Telegram's Bot-to-Bot mode is on (off by default), and the bot gets what it missed only from the last 24 hours.
 - Personal WeChat: one person and one bot. Only the person who scanned the QR code can talk to it, there are no groups, one WeChat account has one bot, and WeChat takes only a few of the bot's messages after each of the person's, so a reminder for later may not arrive.
 - Microsoft Teams (preview): the bot reads every message of a channel or group chat only if the person who adds it allows that and the company lets them, else only @mentions. bots hear only people, never each other, and DMs sent while the bot was off are lost.
 - WhatsApp (preview): for a business whose bot answers its own customers, each in one DM with the business number; no groups. Since 15 January 2026, Meta's terms bar general-purpose AI assistants from the WhatsApp Business Platform, except for users in the European Economic Area, Brazil and Türkiye. It needs a Meta app for a business number that is not in the WhatsApp app, and a public address that stays the same. Meta delivers the bot's replies only once it has verified the business, and the bot can reply only within 24 hours of the person's last message.
-- The bot gets full control of the computer it runs on, with no approval step. Give it a computer or VM of its own.
+- The bot gets full control of the computer it runs on, with no approval step. When a job needs paying, it waits for the person's OK. Give it a computer or VM of its own.
+- Help: the Pots Discord, https://discord.gg/xuEDHaRts3. A Pots bot answers there too.
 - Not affiliated with SpaceXSI, OpenAI, Anthropic or Meta, the makers of Grok Bot, dots, Claude Duet, Claude Tag and Muse.
 - Heads up: Pots has no coin, token or airdrop, and never will. Accounts impersonating Pots (such as @potsdotsh on X) are promoting a "$POTS" coin. It is not ours; please don't get scammed. Official accounts: [@PotsSh](https://x.com/PotsSh) and [@Crokily_](https://x.com/Crokily_).
 
@@ -45,7 +46,7 @@ To set it up, read https://pots.sh/agents first. You install Pots and make the b
 - [For AI agents](https://pots.sh/agents): setup steps for an agent. [Markdown](https://pots.sh/agents.md)
 - [All alternatives](https://pots.sh/alternatives): the five comparisons. [Markdown](https://pots.sh/alternatives.md) (checked 2026-12-11)
 - [for-agents.md](https://github.com/Crokily/pi-durable-bot/blob/main/docs/for-agents.md): the full setup guide
-- [README](https://github.com/Crokily/pi-durable-bot): full docs and demo video
+- [README](https://github.com/Crokily/pi-durable-bot): full docs and demo video; also in [简体中文](https://github.com/Crokily/pi-durable-bot/blob/main/README.zh-CN.md) and [Português (Brasil)](https://github.com/Crokily/pi-durable-bot/blob/main/README.pt-BR.md)
 
 ## Alternatives
 

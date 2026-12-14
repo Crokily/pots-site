@@ -39,7 +39,7 @@
     },
     {
       "title": "Check, then hand over",
-      "text": "It must show the bot as idle or working. Send it no message: its first words, the setup, are for your person. Tell them: open a terminal and type `pots chat`; the bot is waiting there.",
+      "text": "It must show the bot as idle or working. Send it no message: its first words, the setup, are for your person. At that computer, `pots chat --bot <id> --browser` opens its chat in the browser; else give them the link that `pots chat --bot <id> --link` prints.",
       "code": "pots status"
     }
   ],
