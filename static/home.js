@@ -10,7 +10,6 @@
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
   var reduceQ = matchMedia('(prefers-reduced-motion: reduce)');
-  var pinQ = matchMedia('(min-width: 1000px) and (min-height: 660px)');
   var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduce = reduceQ.matches;
 
@@ -119,7 +118,7 @@
   var steps = $$('.step'), anchors = [heroAnchor].concat(steps.map(function (s) { return $('.anchor', s); }));
   var chipsEl = $('.chips'), inbox = $('.inbox'), rowEls = $$('.row', inbox), railBtns = $$('.rail button');
   var TH = [0.5, 1.6, 2.7, 3.8, 4.9, 6.0], END = 7.1;   // in viewport heights; .story is 800vh tall
-  var pinned = false, cur = 0, vh = innerHeight, storyTop = 0;
+  var pinned = null, cur = 0, vh = innerHeight, storyTop = 0;
   var stageVis = true, heroVis = true;
   var anchorPos = [], slots = [], sp = 0, spT = 0, spSet = 0;
   var fly = { x: 0, y: 0, s: 1, tilt: 0, hop: 0, init: false };
@@ -158,8 +157,8 @@
   }
 
   function measure() {
-    var wantPin = pinQ.matches && !reduce;
-    if (wantPin !== pinned) { pinned = wantPin; root.classList.toggle('pinned', pinned); resetMode(); }
+    var wantPin = root.classList.contains('pinned');
+    if (wantPin !== pinned) { pinned = wantPin; resetMode(); }
     vh = innerHeight;
     stage.style.setProperty('--sp', '0'); spSet = 0;
     storyTop = story.getBoundingClientRect().top + scrollY;
@@ -493,8 +492,10 @@
   });
 
   /* start */
-  pinned = !(pinQ.matches && !reduce);   // force the first measure() to set the mode up
+  root.classList.add('js');
+  root.classList.remove('story-loading');
   measure();
+  if (pinned) updateFly();
   if (d.fonts && d.fonts.ready) d.fonts.ready.then(measure);
   if ('ResizeObserver' in window) {          // the star count arrives later and can change the size of the first screen
     var cw = 0, ch = 0;

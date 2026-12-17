@@ -13,6 +13,7 @@
     var c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
     if (c && Date.now() - c.t < TTL && typeof c.n === 'number') { show(c.n); return; }
   } catch (e) {}
+  document.documentElement.classList.add('stars-loading');
   fetch('https://api.github.com/repos/Crokily/pi-durable-bot', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
@@ -20,5 +21,6 @@
       show(d.stargazers_count);
       try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), n: d.stargazers_count })); } catch (e) {}
     })
-    .catch(function () { /* no number shown */ });
+    .catch(function () { /* no number shown */ })
+    .finally(function () { document.documentElement.classList.remove('stars-loading'); });
 })();

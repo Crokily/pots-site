@@ -363,6 +363,12 @@ html.js .kill:not(.on){transform:translate(-40px,-30px) scale(.6)!important}
   .kill{left:212px;bottom:112px;font-size:15px;padding:9px 12px}
 }
 
+/* While home.js loads, show the static logo and keep the unpositioned layers out of the layout. */
+html.pinned.story-loading .anchor--hero{visibility:visible}
+html.pinned.story-loading .pots--fly,html.pinned.story-loading .step,html.story-loading .chips{display:none}
+/* Reserve space for the count so a late response doesn't push the install command onto another line. */
+html.story-loading .hero .count[hidden],html.stars-loading .hero .count[hidden]{display:inline-block!important;visibility:hidden;box-sizing:content-box;width:3ch}
+
 /* ---------- pinned mode: one sticky stage, the creature travels ---------- */
 html.pinned .story{height:800vh}
 html.pinned .stage{position:sticky;top:0;height:100vh;overflow:hidden}

@@ -18,7 +18,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  // Choose the story layout before first paint, even if the window changes while home.js loads.
+  (function () {
+    var classes = document.documentElement.classList;
+    var pin = matchMedia('(min-width: 1000px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
+    if (!pin.addEventListener) return;
+    function layout() { classes.toggle('pinned', pin.matches); }
+    classes.add('story-loading', 'ring-small');  // reserve the compact orbit until home.js measures it
+    layout();
+    pin.addEventListener('change', layout);
+    document.addEventListener('DOMContentLoaded', function () {
+      // Deferred scripts have run. If home.js failed, show all six steps in normal flow.
+      if (!classes.contains('story-loading')) return;
+      pin.removeEventListener('change', layout);
+      classes.remove('story-loading', 'pinned', 'ring-small');
+    });
+  })();
+</script>
 <link rel="stylesheet" href="/home.css">
 <link rel="stylesheet" href="/pages.css">
 </head>
