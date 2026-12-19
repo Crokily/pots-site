@@ -20,7 +20,8 @@
   },
   "notes": [
     "The numbers are counted from your bots' own logs on your computer, and the card says what each one counts.",
-    "No other names, no messages, no money on it. You see it first; your bot posts nothing."
+    "No other names, no messages, no money on it. You see it first; your bot posts nothing.",
+    "Works best on a strong model: these were made with Claude Opus 5.5."
   ],
   "forBots": "For your bot: the instructions it follows are at pots.sh/card.md."
 }

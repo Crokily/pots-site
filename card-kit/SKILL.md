@@ -7,6 +7,8 @@ description: Make the person's weekly card, four images of what their Pots bots 
 
 Someone asked you for their weekly card. You make four images of what their Pots bots did for them in the last 7 days, read from the bots' own records on this computer, and send them back in the chat, ready to post. You post nothing yourself: they look first and share it if they want.
 
+Model: picking the week's highlights and fitting them on the card takes judgment. It works best on a strong model (the example cards were made with Claude Opus 5.5). If you run on a small or fast model, tell them the card may come out plainer, and that switching to a stronger model for this one task gives a better card.
+
 What you need: Node.js 24 or newer (Pots runs on it), `tar`, and a Chrome, Chromium, Edge or Brave on this computer (step 6 says what to do without one). Nothing else, and no account. It takes many steps: tell them you are on it (one short line, no time estimate), and if you can start children (sub-agents), do steps 1 to 6 in one; a child cannot send, so it gives you the image paths and you send them.
 
 ## 1. Get the kit
