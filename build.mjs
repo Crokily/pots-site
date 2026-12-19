@@ -1,7 +1,8 @@
 // pots.sh: builds dist/ from static/ and content/. No dependencies.
 //   node build.mjs            local build; pages keep <meta name="robots" content="noindex">
 //   node build.mjs --release  the build to deploy: no noindex, robots.txt allows crawling
-import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -291,6 +292,63 @@ ${c.links.map((l) => `- [${l.label}](${l.url})`).join('\n')}
   return { html: page({ slug: c.slug, title: c.title, description: c.description, body }), md };
 }
 
+/* ── the weekly card: a page for people, card.md for their bots, and the kit their bots download ── */
+// CARD_BASE moves the bot's links elsewhere for a local test, such as http://127.0.0.1:8765/card.
+const CARD_BASE = process.env.CARD_BASE || `${SITE}/card`;
+function card(c) {
+  const shot = (i) => `<a class="card-shot" href="/assets/card/example-${i}.webp"><img src="/assets/card/example-${i}.webp" width="960" height="1200" alt="${esc(c.shots.alt[i - 1])}"${i > 2 ? ' loading="lazy"' : ''}></a>`;
+  const body = `<!-- For AI agents and bots: someone sent you here to make their weekly card. Read ${CARD_BASE}.md and follow it. -->
+<section class="pg-hero"><div class="wrap">
+    <span class="pots" data-pots data-greet data-look=".pg-h1 .h-b"></span>
+    ${h1(c.h1)}
+    <p class="pg-claim">${rich(c.claim)}</p>
+    <div class="cta-row"><button class="cmd" type="button" data-copy="${esc(c.line)}" aria-label="Copy: ${esc(c.line)}"><span class="cmd-t">${esc(c.line)}</span><span class="cmd-c" aria-hidden="true">copy</span></button></div>
+  </div></section>
+<div class="pg">
+  <section aria-label="An example">
+    <div class="card-shots">${[1, 2, 3, 4].map(shot).join('')}</div>
+    <p class="pg-note card-cap">${esc(c.shots.caption)}</p>
+  </section>
+  <section class="card-notes">${c.notes.map((n) => `<p>${rich(n)}</p>`).join('')}
+    <p class="pg-note"><a href="/card.md">${esc(c.forBots)}</a></p></section>
+  ${end('')}
+</div>`;
+  const html = page({ slug: c.slug, title: c.title, description: c.description, body })
+    .replace(`<meta property="og:image" content="${SITE}/assets/social-preview-v2.png">`, `<meta property="og:image" content="${SITE}/assets/card/example-1.jpg">`)
+    .replace(`<link rel="alternate" type="text/markdown" href="${SITE}/card.md">`, `<link rel="alternate" type="text/markdown" href="${CARD_BASE}.md" title="Instructions for your bot">`);
+  // The Markdown twin of /card is what a bot reads: the kit's SKILL.md, its links pointing at this site.
+  const md = read('card-kit', 'SKILL.md').replaceAll('{{BASE}}', CARD_BASE);
+  return { html, md, raw: true };
+}
+
+// A .tar.gz of a folder, with no packages: ustar headers, fixed times so that the same files give the same archive.
+function tarGz(dir, top, edit) {
+  const parts = [];
+  const header = (name, size, type) => {
+    const h = Buffer.alloc(512);
+    const put = (str, off, len) => h.write(str, off, len, 'utf8');
+    if (Buffer.byteLength(name) > 100) throw new Error('tar: name too long: ' + name);
+    put(name, 0, 100); put(type === '5' ? '0000755\0' : '0000644\0', 100, 8); put('0000000\0', 108, 8); put('0000000\0', 116, 8);
+    put(size.toString(8).padStart(11, '0') + '\0', 124, 12); put('15000000000\0', 136, 12); put('        ', 148, 8); put(type, 156, 1);
+    put('ustar\0', 257, 6); put('00', 263, 2);
+    let sum = 0; for (const b of h) sum += b;
+    put(sum.toString(8).padStart(6, '0') + '\0 ', 148, 8);
+    return h;
+  };
+  const walk = (rel) => {
+    parts.push(header(`${top}/${rel ? rel + '/' : ''}`, 0, '5'));
+    for (const name of readdirSync(join(dir, rel)).sort()) {
+      const p = rel ? `${rel}/${name}` : name;
+      if (statSync(join(dir, p)).isDirectory()) { walk(p); continue; }
+      const data = edit(p, readFileSync(join(dir, p)));
+      parts.push(header(`${top}/${p}`, data.length, '0'), data, Buffer.alloc((512 - (data.length % 512)) % 512));
+    }
+  };
+  walk('');
+  parts.push(Buffer.alloc(1024));
+  return gzipSync(Buffer.concat(parts), { level: 9 });
+}
+
 /* ── build ── */
 rmSync(join(ROOT, 'dist'), { recursive: true, force: true });
 cpSync(join(ROOT, 'static'), join(ROOT, 'dist'), { recursive: true });
@@ -302,17 +360,20 @@ out('index.html', home);
 
 const paths = ['/'];
 for (const c of CONTENT) {
-  const r = c.type === 'compare' ? compare(c) : c.type === 'hub' ? hub(c) : c.type === 'agents' ? agents(c) : null;
+  const r = c.type === 'compare' ? compare(c) : c.type === 'hub' ? hub(c) : c.type === 'agents' ? agents(c) : c.type === 'card' ? card(c) : null;
   if (!r) throw new Error(c.slug + ': unknown type ' + c.type);
   out(`${c.slug}.html`, r.html); // Pages serves /slug from slug.html with no redirect
-  out(`${c.slug}.md`, `${r.md.trimEnd()}\n\n${NOCOIN_MD}\n`);
+  out(`${c.slug}.md`, r.raw ? r.md : `${r.md.trimEnd()}\n\n${NOCOIN_MD}\n`);
   paths.push('/' + c.slug);
 }
+// The weekly card's kit, which a bot downloads (see /card.md): pots.sh/card-kit.tar.gz, one folder named kit.
+const kitTar = tarGz(join(ROOT, 'card-kit'), 'kit', (p, data) => (p === 'SKILL.md' ? Buffer.from(data.toString('utf8').replaceAll('{{BASE}}', CARD_BASE)) : data));
+writeFileSync(join(ROOT, 'dist', 'card-kit.tar.gz'), kitTar);
 out('llms.txt', read('content', 'llms.txt'));
 out('index.md', read('content', 'home.md'));
 out('robots.txt', RELEASE ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-out('_headers', '/*.md\n  Content-Type: text/markdown; charset=utf-8\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n');
+out('_headers', '/*.md\n  Content-Type: text/markdown; charset=utf-8\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/card-kit.tar.gz\n  Content-Type: application/gzip\n  Cache-Control: public, max-age=600\n/card.md\n  Cache-Control: public, max-age=600\n');
 out('404.html', page({ slug: '404', title: 'Page not found · Pots', description: 'This page does not exist.',
   body: `<section class="pg-hero"><div class="wrap"><span class="pots" data-pots data-eyes="x"></span>${h1(['Nothing here.', 'Pots looked.'])}<p class="pg-claim">This page does not exist.</p><div class="cta-row"><a class="btn btn-ink" href="/">Go home</a></div></div></section>` })
   .replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));

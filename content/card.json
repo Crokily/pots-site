@@ -1,0 +1,26 @@
+{
+  "type": "card",
+  "slug": "card",
+  "title": "My bots this week: make your Pots weekly card",
+  "description": "Send your Pots bot one line and it makes four images of what your bots did for you this week, from its own records. You check them first; it posts nothing.",
+  "h1": [
+    "My bots this week.",
+    "Make yours in one line."
+  ],
+  "claim": "Send this to your Pots bot, in the chat you already use. It reads its own records of the last 7 days and sends you four images like these.",
+  "line": "make my weekly card: pots.sh/card",
+  "shots": {
+    "alt": [
+      "Cover: actions on my computer this week, sub-agents, times they needed me, model usage at API prices on existing subscriptions",
+      "What they got done: an itemized receipt, one group per bot",
+      "While I was asleep: two timelines of what the bots did overnight",
+      "They only needed me a few times, and the crew: one row per bot"
+    ],
+    "caption": "@Crokily_'s week, 5 bots on one computer"
+  },
+  "notes": [
+    "The numbers are counted from your bots' own logs on your computer, and the card says what each one counts.",
+    "No other names, no messages, no money on it. You see it first; your bot posts nothing."
+  ],
+  "forBots": "For your bot: the instructions it follows are at pots.sh/card.md."
+}

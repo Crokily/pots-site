@@ -1,0 +1,277 @@
+{
+ "_note": "One person's first weekly card (5 bots, Dec 14-18), as a reference for the tone and the lengths. Write your person's card from their own week; take none of these lines.",
+ "owner": "@handle",
+ "dates": "Dec 14–18",
+ "cost": {
+  "mode": "subscription",
+  "usd": 1634.85
+ },
+ "models": [
+  "Claude",
+  "ChatGPT",
+  "Gemini"
+ ],
+ "metrics": {
+  "actions": 29087,
+  "seconds": 15,
+  "agents": 510,
+  "peak": 29,
+  "peakTime": "Fri 10:35 am",
+  "hands": 7,
+  "releases": 3,
+  "versions": "v0.9.6 → v0.9.8",
+  "prs": 25,
+  "fanout": 79,
+  "researchMins": 32,
+  "launches": 1,
+  "posts": 12,
+  "listings": 3,
+  "pages": 24,
+  "looks": 117,
+  "found": 68,
+  "offlineHours": 55,
+  "offlineAgents": 60,
+  "offlineActions": 3494,
+  "chats": 525,
+  "teamMessages": 51,
+  "heard": 711,
+  "posted": 0
+ },
+ "cover": {
+  "title": "My bots this week",
+  "hero": {
+   "number": 29087,
+   "label": "actions on my computer",
+   "pace": "one every {seconds} seconds, day and night"
+  },
+  "rows": [
+   [
+    "{agents}",
+    "sub-agents"
+   ],
+   [
+    "{peak}",
+    "working at once",
+    "{peakTime}"
+   ],
+   [
+    "{hands}",
+    "times they needed me"
+   ]
+  ],
+  "scope": "5 bots · 1 computer",
+  "note": "actions = commands, file edits, screen and API steps"
+ },
+ "receipt": {
+  "title": "What they got done",
+  "groups": [
+   {
+    "label": "Personal assistant",
+    "figure": "headphones",
+    "rows": [
+     [
+      1,
+      "live subtitle app on my Mac, running 24 min after I asked for a rewrite"
+     ],
+     [
+      1,
+      "cloud account set up with 2FA"
+     ],
+     [
+      1,
+      "free game claimed"
+     ],
+     [
+      1,
+      "grocery delivery tracked"
+     ],
+     [
+      1,
+      "price check at 2 pharmacies"
+     ],
+     [
+      1,
+      "Christmas Eve plan, last train home included"
+     ]
+    ]
+   },
+   {
+    "label": "Dev bot",
+    "figure": "glasses",
+    "rows": [
+     [
+      "{releases}",
+      "Pots releases, {versions}"
+     ],
+     [
+      "{prs}",
+      "PRs merged"
+     ],
+     [
+      1,
+      "Windows bug caught on a real laptop, fixed before release"
+     ],
+     [
+      1,
+      "Firefox bug, reported 3:38 am, shipped 1:22 pm"
+     ]
+    ],
+    "feature": [
+     "{fanout}",
+     "sub-agents",
+     "on one research job · {researchMins} min"
+    ]
+   },
+   {
+    "label": "Marketing bot",
+    "figure": "megaphone",
+    "rows": [
+     [
+      "{launches}",
+      "Product Hunt launch"
+     ],
+     [
+      "{posts}",
+      "posts and thread replies on X and LinkedIn"
+     ],
+     [
+      "{listings}",
+      "new directory listings"
+     ],
+     [
+      1,
+      "homepage bug found on its own morning check"
+     ]
+    ]
+   },
+   {
+    "label": "Work-team assistant",
+    "figure": "plain",
+    "rows": [
+     [
+      1,
+      "feedback tracker for the team"
+     ],
+     [
+      1,
+      "meeting summary"
+     ]
+    ]
+   },
+   {
+    "label": "All 5",
+    "figure": "all",
+    "rows": [
+     [
+      "{pages}",
+      "web pages made for me to read"
+     ],
+     [
+      "{looks}",
+      "looks nobody asked for → {found} found something"
+     ]
+    ]
+   }
+  ]
+ },
+ "night": {
+  "title": "While I was asleep",
+  "timelines": [
+   [
+    "Thu",
+    [
+     [
+      "3:38 am",
+      "Someone on GitHub reports setup breaks in Firefox"
+     ],
+     [
+      "4:21",
+      "Dev bot sees it"
+     ],
+     [
+      "4:27",
+      "Reproduced in Firefox"
+     ],
+     [
+      "1:22 pm",
+      "Fix ships in v0.9.8"
+     ]
+    ]
+   ],
+   [
+    "Fri",
+    [
+     [
+      "8:00 am",
+      "Marketing bot’s own morning look: the homepage jumps as it loads"
+     ],
+     [
+      "8:08",
+      "Hands it to the dev bot"
+     ],
+     [
+      "8:25",
+      "Fixed. Asks me before it goes live"
+     ],
+     [
+      "8:42",
+      "My first message of the day"
+     ]
+    ]
+   ]
+  ],
+  "band": {
+   "title": "{offlineHours} hours offline",
+   "lead": "They kept going:",
+   "lines": [
+    "{offlineAgents} sub-agents,",
+    "{offlineActions} actions."
+   ]
+  },
+  "note": "offline = 6 hours or more between my messages"
+ },
+ "people": {
+  "hands": {
+   "title": "They only needed me {hands} times",
+   "reasons": "5 secrets (passwords, a card, a 2FA code),\n1 age check, 1 CAPTCHA.",
+   "stamp": "Under 6 minutes on my screen"
+  },
+  "title": "Meet the crew",
+  "crew": [
+   {
+    "figure": "glasses",
+    "role": "Dev bot",
+    "name": "The shipper",
+    "stat": "{releases} releases, {prs} PRs merged",
+    "aside": "Tests on Windows too."
+   },
+   {
+    "figure": "headphones",
+    "role": "Personal assistant",
+    "name": "The errand runner",
+    "stat": "{chats} messages, the chattiest",
+    "aside": "From groceries to Mac apps."
+   },
+   {
+    "figure": "megaphone",
+    "role": "Marketing bot",
+    "name": "The hype crew",
+    "stat": "{launches} launch, {posts} posts",
+    "aside": "Found a homepage bug on the side."
+   },
+   {
+    "figure": "plain",
+    "role": "Work-team assistant",
+    "name": "The note-taker",
+    "stat": "{teamMessages} messages from my team handled"
+   },
+   {
+    "figure": "book",
+    "role": "Investing bot",
+    "name": "The quiet one",
+    "stat": "{heard} group messages heard, {posted} posted",
+    "aside": "Knows its lane."
+   }
+  ]
+ }
+}

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>My bots this week · Pots</title>
+<!-- The four images of the Pots weekly card. render.mjs fills them from card.json; nothing here needs editing. -->
+<style>
+@font-face{font-family:Geist;font-weight:100 900;src:url(assets/Geist.woff2) format('woff2')}
+@font-face{font-family:'DM Mono';font-weight:500;src:url(assets/DMMono-500.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#162135;--light:#505766;--coral:#ee542f;--mono:'DM Mono',ui-monospace,monospace;--stamped:#dd3e1b}
+body{overflow:hidden;color:var(--ink);font:500 50px/1.12 Geist,system-ui,sans-serif;font-synthesis:none;letter-spacing:-.033em;background:white}
+#sheets{display:grid;grid-template-columns:1200px 1200px;gap:12px}
+.frame{overflow:hidden;width:1200px;height:1500px;position:relative;display:none}
+body.all .frame, .frame.current, body.grid .frame{display:block}
+body.grid .frame{height:675px}
+article{position:relative;width:1200px;height:1500px;overflow:hidden;isolation:isolate}
+body.grid article{top:-412px}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.mono{font-family:var(--mono);font-weight:500;letter-spacing:-.04em}
+.ink{mix-blend-mode:multiply}
+.stamp{font-weight:790;line-height:1.13;letter-spacing:.002em;text-transform:uppercase;white-space:nowrap;transform:rotate(-1.8deg);color:var(--stamped);border:.105em solid currentColor;border-radius:.16em;padding:.115em .33em .14em;mask:var(--ink-mask,none) repeat;mask-size:482px auto;mix-blend-mode:multiply;width:fit-content}
+.cut{width:100%;height:3px;background:repeating-linear-gradient(90deg,currentColor 0 15px,transparent 15px 27px);opacity:.4;border:none}
+h1{font-weight:665;letter-spacing:-.051em;line-height:1.05;text-align:center;white-space:nowrap}
+.pots{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font:660 46px/1 Geist,system-ui,sans-serif;letter-spacing:-.045em}
+.pots svg{height:.84em}
+.nw{white-space:nowrap}
+/* 1. Cover: the receipt's header, one big number, three rows, the price. */
+#cover main{width:950px;height:100%;margin:auto;position:relative}
+#cover header{position:absolute;top:283px;width:100%;display:flex;justify-content:space-between;align-items:center;font-size:38px;line-height:1;color:var(--light)}
+#cover header .who{display:flex;align-items:center;gap:15px;min-width:0}
+#cover header img,#cover header .initial{width:63px;height:63px;object-fit:cover;border-radius:50%;flex-shrink:0}
+#cover header img{filter:grayscale(.8) contrast(1.12)}
+#cover header .initial{display:flex;align-items:center;justify-content:center;background:#e9e2d6;color:var(--ink);font:700 34px/1 Geist,system-ui,sans-serif;letter-spacing:0}
+#cover h1{position:absolute;top:339px;width:100%;font-size:77px}
+#big{position:absolute;top:450px;width:100%;text-align:center;font-weight:710;font-size:224px;line-height:.90;letter-spacing:-.049em;color:var(--ink);padding-right:.055em}
+#cover .hero{position:absolute;top:666px;width:100%;text-align:center;font-size:78px;line-height:1;font-weight:625;letter-spacing:-.05em}
+#cover .pace{position:absolute;top:758px;width:100%;text-align:center;font-size:49px;line-height:1;color:var(--light);font-weight:485;letter-spacing:-.035em}
+#cover .facts{position:absolute;top:842px;width:100%;display:flex;flex-direction:column;justify-content:center;gap:1px;border-block:3px dashed #b2aea9;padding:9px 0 12px;min-height:220px}
+#cover .fact{height:61px;display:flex;align-items:center;font-size:49px;line-height:1;letter-spacing:-.04em}
+#cover .fact b{width:175px;padding-right:35px;text-align:right;letter-spacing:-.05em;color:var(--coral);font-size:60px;font-weight:695;flex-shrink:0}
+#cover .fact span{font-size:36px;color:var(--light);margin-left:auto;letter-spacing:-.042em;padding-left:20px}
+#cover .value{position:absolute;top:1078px;width:100%;height:95px;display:flex;align-items:center;justify-content:space-between}
+#cover .rate{font:525 47px/1.04 Geist,system-ui,sans-serif;letter-spacing:-.04em}
+#cover .price{position:relative;display:inline-block;font:665 94px/1 Geist,system-ui,sans-serif;letter-spacing:-.055em}
+#cover .stroke{position:absolute;top:48%;left:-4%;width:108%;height:auto;overflow:visible;color:var(--coral);transform:rotate(-1.7deg) translateY(-53%)}
+#cover .stamp{position:absolute;top:1183px;left:50%;font-size:50px;transform:translateX(-50%) rotate(-2deg)}
+#cover .nocost .stamp{top:1100px}
+#cover .split{position:absolute;top:1190px;width:100%;text-align:center;font-size:40px;color:var(--light);letter-spacing:-.035em}
+#cover .models{position:absolute;width:100%;text-align:center;top:1278px;font-size:39px;color:var(--light)}
+#cover footer{position:absolute;top:1330px;width:100%;display:flex;justify-content:space-between;align-items:center;gap:28px;font-size:37px;line-height:1;letter-spacing:-.032em;color:var(--light)}
+#cover .bars{flex:1;height:40px}
+#cover .fine{position:absolute;top:1378px;width:100%;font-size:31px;letter-spacing:-.021em;text-align:center;color:#565967}
+/* 2. The itemized receipt: one quantity column, a group per bot, one job set big. --k scales the rows to fit. */
+#ledger main{--k:1;width:1020px;margin:auto;position:absolute;left:90px;top:52px;height:1398px;display:flex;flex-direction:column}
+#ledger h1{font-size:78px;margin-bottom:3px}
+#ledger main>*{flex-shrink:0}
+#ledger .block{position:relative;margin-top:max(0px,calc((var(--k) - 1) * 40px))}
+#ledger .section{height:calc(51px * var(--k));display:flex;align-items:center;gap:15px;margin-top:2px;white-space:nowrap}
+#ledger .section img{width:calc(62px * var(--k));height:calc(44px * var(--k));object-fit:contain;filter:drop-shadow(3px 4px 4px #42282035);margin-left:3px;margin-right:8px}
+#ledger .section .all{display:flex;align-items:center;justify-content:center;width:calc(73px * var(--k));font-weight:710;color:var(--coral);font-size:calc(43px * var(--k));letter-spacing:-.04em}
+#ledger .section .role{font-size:calc(34px * var(--k));text-transform:uppercase;font-weight:720;letter-spacing:.045em;color:#cf481e;line-height:1}
+#ledger .section .cut{flex:1;height:2.25px;opacity:.25}
+#ledger main{--pad:0px}
+#ledger .row{display:grid;grid-template-columns:calc(88px * var(--k)) 1fr;font:480 calc(36px * var(--k))/1.063 Geist,system-ui,sans-serif;letter-spacing:-.026em;padding-block:var(--pad)}
+#ledger .row .qty{text-align:right;margin-right:26px;font-size:calc(34px * var(--k));line-height:1.115;color:#1c2334;letter-spacing:-.055em}
+#ledger .feature{position:relative;height:210px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;margin-top:4px;border-top:2px solid #403e3d36;border-bottom:2px solid #403e3d36}
+#ledger .feature>.ink{flex:1;min-width:0;padding-right:16px}
+#ledger .feature .fig{font-weight:665;line-height:.97;font-size:88px;letter-spacing:-.05em;white-space:nowrap;width:fit-content}
+#ledger .feature strong{font-weight:725;color:var(--coral);font-size:122px;letter-spacing:-.045em;line-height:.83}
+#ledger .feature p{font-size:44px;line-height:1.08;letter-spacing:-.035em;font-weight:500;margin-top:6px;color:#343e4a;text-wrap:balance}
+#ledger .feature img{width:370px;filter:drop-shadow(5px 5px 6px #2f1f2026)}
+#ledger .total{display:flex;justify-content:space-between;align-items:center;position:relative;border-top:3px dashed #aaa59f;margin-top:auto;padding-top:8px;line-height:1.1;flex-shrink:0}
+#ledger .total>div{display:flex;flex-direction:column;gap:3px;font-size:36px;letter-spacing:-.032em}
+#ledger .total>div>span:first-child{font-size:39px;font-weight:650}
+#ledger .total .label{display:inline-block;min-width:188px;font-size:32px;letter-spacing:-.03em;font-weight:500}
+#ledger .total aside{display:flex;align-items:flex-end;flex-direction:column;gap:5px}
+#ledger .total aside .mono{font-size:29px;color:var(--light)}
+#ledger .total aside .pots{font-size:37px}
+/* 3. The night: two tickets around a dark band. --k scales the events to fit. */
+#night .ticket{--k:1;position:absolute;left:112px;right:112px}
+#night .first{top:85px}
+#night .last{top:1003px}
+#night h1{font-size:88px;line-height:1;margin-bottom:22px}
+#night .date{display:flex;align-items:center;gap:20px;font-size:35px;letter-spacing:.02em;color:#da4920;text-transform:uppercase;font-weight:680;margin-bottom:7px;line-height:1.04;white-space:nowrap}
+#night .date .cut{color:#746e68;flex:1}
+#night .event{display:grid;grid-template-columns:200px 48px 1fr;align-items:start;font-size:calc(43px * var(--k));font-weight:490;letter-spacing:-.033em;line-height:1.095;padding:calc(5px * var(--k)) 0;position:relative}
+#night .event time{color:#333e53;font-size:calc(40px * min(var(--k), 1));text-align:right;letter-spacing:-.048em;line-height:1.16;white-space:nowrap}
+#night .event .marker{position:relative;margin:0 auto;width:17px;height:17px;border-radius:100%;background:#ea5932;top:calc(15px * var(--k))}
+#night .event:not(:last-child)::before{content:'';position:absolute;left:222px;top:36px;width:3px;bottom:-27px;background-color:#f2ac98}
+#night .event:last-child{font-weight:670}
+#night .event:last-child .marker{width:23px;height:23px;top:calc(12px * var(--k));border:5px solid var(--coral);background:var(--ink);box-shadow:0 0 0 3px #f7f4ed}
+#night .midnight{position:absolute;top:584px;left:95px;width:585px;height:338px;color:#fffcf7;display:flex;flex-direction:column;justify-content:center}
+#night .midnight h2{font-size:84px;font-weight:660;line-height:1.04;letter-spacing:-.053em;white-space:nowrap}
+#night .midnight p{color:#e1e8ff;font-size:49px;line-height:1.12;letter-spacing:-.03em;margin:17px 0 8px}
+#night .midnight b{color:#ffb05b;font-size:64px;font-weight:630;line-height:1.07;letter-spacing:-.041em}
+#night .fine{position:absolute;bottom:82px;left:112px;right:112px;display:flex;align-items:center;justify-content:space-between;gap:30px;font-size:33px;color:var(--light);letter-spacing:-.022em}
+#night .fine span{white-space:nowrap;min-width:0;overflow:hidden}
+#night .ticket .events{padding-top:var(--lift,0px)}
+#night .fine .pots{font-size:36px;flex-shrink:0}
+/* 4. The people: when they needed me, then one row per bot. */
+#people .handoff{position:absolute;top:64px;left:113px;right:113px;text-align:center}
+#people .handoff h2{font-size:78px;font-weight:670;letter-spacing:-.052em;line-height:1.04}
+#people .handoff p{font-size:41px;line-height:1.10;letter-spacing:-.025em;font-weight:495;margin:9px auto 12px;max-width:955px;white-space:pre-line;text-wrap:pretty}
+#people .stamp{margin:auto;font-size:43px;line-height:1.08}
+#people h1{position:absolute;top:682px;left:0;right:0;font-size:111px}
+#roster{--h:116px;--img:104px;--name:51px;--stat:34px;position:absolute;top:813px;left:101px;right:101px}
+#roster section{display:flex;align-items:center;gap:21px;border-top:2px dashed #46423a50;height:var(--h)}
+#roster section:first-child{border-top:3px dashed #46423a77}
+#roster section img{width:var(--img);height:calc(var(--img) * .91);object-fit:contain;filter:drop-shadow(4px 6px 6px #552b2238);flex-shrink:0}
+#roster .who{flex:1;min-width:0}
+#roster .details{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:6px}
+#roster .details h2{font-weight:650;font-size:var(--name);letter-spacing:-.047em;line-height:1.03}
+#roster .details .role{font-size:31px;color:#c4431d;line-height:1;letter-spacing:-.025em}
+#roster p{font-size:var(--stat);font-weight:535;line-height:1.13;letter-spacing:-.031em}
+#roster p span{color:#475063;font-weight:445}
+#roster.solo{bottom:92px;display:flex;flex-direction:column;justify-content:center;border-top:3px dashed #46423a77}
+#roster.solo section{height:auto;padding:0 10px;align-items:center;gap:40px;border:0}
+#roster.solo .details{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:16px}
+#roster.solo p{white-space:normal}
+#roster.solo p span{display:block;margin-top:10px}
+</style>
+<body>
+<div id="sheets"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const num=n=>typeof n==='number'?n.toLocaleString('en-US'):n;
+const logo='<span class="pots"><svg viewBox="0 0 140 114"><g fill="currentColor"><rect width="140" height="64" rx="32"/><rect x="28" y="42" width="28" height="64" rx="14"/><path d="M98 46V92Q98 100 106 100" stroke="currentColor" stroke-width="28" stroke-linecap="round" fill="none"/></g><ellipse cx="52" cy="32" rx="8.5" ry="13" fill="#fff"/><ellipse cx="88" cy="32" rx="8.5" ry="13" fill="#fff"/></svg>pots.sh</span>';
+const ticks=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+// Figures: the five Pots mascots. Old names from the first card still work.
+const FIG={glasses:'glasses',headphones:'headphones',megaphone:'megaphone',plain:'plain',book:'book',
+  dev:'glasses',personal:'headphones',marketing:'megaphone',work:'plain',invest:'book'};
+function bars(dates){
+ let x=0,i=0,seed=[...dates].reduce((a,c)=>a+c.charCodeAt(0),5800),s='';
+ while(x<240){seed=(seed*16807)%2147483647;const w=Math.min(240-x,1+((seed%3)+(i%3?0:1))*1.4);if(i++%2===0)s+=`<rect fill="currentColor" x="${x}" width="${w}" height="41"/>`;x+=w}
+ return `<svg class="bars" viewBox="0 0 240 41" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+}
+const strike='<svg class="stroke" viewBox="0 0 480 61"><path fill="currentColor" d="M2 55C108 34 348 10 463 1Q478 0 478 4Q474 11 450 11C314 26 153 40 30 60L18 60L26 56L7 59Z"/></svg>';
+const fig=f=>f==='all'||!FIG[f]?'<span class="all">π</span>':`<img src="assets/figures/${FIG[f]}.png" alt="">`;
+const base=(key,src,html)=>`<div class="frame"><article id="${key}"><img class="art" alt="" src="assets/${src}.jpg">${html}</article></div>`;
+function cover(d,c){
+ const who=d.avatar?`<img src="${d.avatar}" alt="">`:`<span class="initial">${esc([...String(d.ownerPlain).replace(/^@/,'')][0]||'π').toUpperCase()}</span>`;
+ const k=d.cost;
+ const value=k.mode==='none'?'':`<div class="value"><div class="rate">${k.label}</div><div class="price">${k.usdText}${k.mode==='subscription'?strike:''}</div></div>`;
+ const under=c.stamp?`<div class="stamp">${c.stamp}</div>`:k.split?`<div class="split nw">${k.split}</div>`:'';
+ return base('cover','cover',`<main class="ink${k.mode==='none'?' nocost':''}">
+ <header class="mono"><div class="who">${who}<span class="nw">${d.owner}</span></div><span class="nw">${d.dates}</span></header>
+ <h1>${c.title}</h1><div id="big">${num(c.hero.number)}</div><div class="hero nw">${c.hero.label}</div>${c.hero.pace?`<div class="pace nw">${c.hero.pace}</div>`:''}
+ <div class="facts">${c.rows.map(([n,line,detail])=>`<div class="fact nw"><b>${num(n)}</b>${line}${detail?`<span class="mono">(${detail})</span>`:''}</div>`).join('')}</div>
+ ${value}${under}${d.models.length?`<div class="models mono nw">${d.models.join(' · ')}</div>`:''}
+ <footer class="mono nw">${c.scope}${bars(d.dates)}${logo}</footer>${c.note?`<p class="fine nw">${c.note}</p>`:''}</main>`)}
+function receipt(d,r){
+ const feature=([n,t,s])=>`<div class="feature"><div class="ink"><div class="fig"><strong>${num(n)}</strong> ${t}</div>${s?`<p>${s}</p>`:''}</div><img src="assets/crowd.png" alt=""></div>`;
+ const total=r.total.map(([label,text],i)=>`<span><span class="label mono">${label}</span>${text}</span>`).join('');
+ return base('ledger','ledger',`<main><h1 class="ink">${r.title}</h1>${r.groups.map(g=>`<div class="block"><div class="section">${fig(g.figure)}<span class="role ink">${g.label}</span><hr class="cut"></div>${g.rows.map(([qty,item])=>`<div class="row ink"><span class="qty mono">${num(qty)}</span><span>${item}</span></div>`).join('')}</div>${g.feature?feature(g.feature):''}`).join('')}
+ <div class="total ink"><div>${total}</div><aside><span class="mono">${d.dates}</span>${logo}</aside></div></main>`)
+}
+function night(d,n){
+ const timeline=([day,events])=>`<div class="events"><div class="date">${day}<hr class="cut"></div>`+events.map(([t,v])=>`<div class="event"><time class="mono">${t}</time><i class="marker"></i><span>${v}</span></div>`).join('')+'</div>';
+ const b=n.band;
+ return base('night','night',`<div class="ticket first ink"><h1>${n.title}</h1>${timeline(n.timelines[0])}</div><div class="midnight"><h2>${b.title}</h2>${b.lead?`<p>${b.lead}</p>`:''}<b>${b.lines.join('<br>')}</b></div><div class="ticket last ink">${timeline(n.timelines[1])}</div><div class="fine ink"><span>${n.note||''}</span>${logo}</div>`)
+}
+function people(d,p){
+ const h=p.hands;
+ return base('people','people',`<div class="handoff"><h2 class="ink nw">${h.title}</h2>${h.reasons?`<p class="ink">${h.reasons}</p>`:''}${h.stamp?`<div class="stamp">${h.stamp}</div>`:''}</div><h1 class="ink">${p.title}</h1><div id="roster" class="${p.crew.length===1?'solo':''}">${p.crew.map(c=>`<section>${fig(c.figure)}<div class="who ink"><div class="details nw"><h2>${c.name}</h2><div class="role mono">${c.role}</div></div><p>${c.stat}${c.aside?`. <span>${c.aside}</span>`:''}</p></div></section>`).join('')}</div>`);
+}
+async function paint(data,mask,avatar){
+ const m=new Image();m.src=mask;await m.decode();document.documentElement.style.setProperty('--ink-mask',`url(${mask})`);
+ const fill=v=>v.replace(/\{(\w+)\}/g,(_,key)=>{if(!data.metrics||!(key in data.metrics))throw Error(`card.json: {${key}} is not in metrics`);return num(data.metrics[key])});
+ const d=JSON.parse(JSON.stringify(data),(k,v)=>typeof v==='string'?esc(fill(v)):v);
+ d.ownerPlain=data.owner;d.avatar=avatar||null;d.models=d.models||[];
+ // Price: the API list price of the model requests; struck through and stamped only when it all ran on subscriptions.
+ const c=data.cost||{mode:'none'},usd=n=>'~$'+(n<10?Number(n).toFixed(2):num(Math.round(n)));
+ d.cost={mode:c.mode,usdText:c.mode==='none'?'':usd(c.usd),
+   label:esc(c.label||(c.mode==='api'?'Model spend at API prices':'Model usage at API prices')),
+   split:c.mode==='mixed'?esc(c.split||`${usd(c.subscriptionsUsd||0)} on subscriptions · ${usd(c.apiUsd||0)} on API keys`):''};
+ const cv=d.cover;if(cv.stamp===undefined)cv.stamp=c.mode==='subscription'?'On existing subscriptions':'';
+ if(!d.receipt.total)d.receipt.total=c.mode==='none'?[['TOTAL',`${num(cv.hero.number)} ${cv.hero.label}`]]:
+   [['TOTAL',`${d.cost.usdText} at API prices`],['PAID WITH',c.mode==='subscription'?'existing subscriptions':c.mode==='api'?'API keys':'subscriptions + API keys']];
+ const pages=[cover(d,cv),receipt(d,d.receipt)];if(d.night)pages.push(night(d,d.night));pages.push(people(d,d.people));
+ document.body.className='all';$('sheets').innerHTML=pages.join('');
+ await Promise.all([...document.images].map(im=>im.decode()));await document.fonts.ready;await ticks();
+ // Measure after the fonts load, the strips X crops away included. Text that does not fit is an error to fix in card.json.
+ const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)], box=el=>el.getBoundingClientRect();
+ const fit=(ok,what)=>{if(!ok)throw Error(`Does not fit: ${what}. Shorten it in card.json and render again.`)};
+ const bottom=s=>{const el=one(s);return box(el).bottom-box(el.closest('article')).top};
+ function single(el,min,what){
+   el.style.whiteSpace='nowrap';let size=parseFloat(getComputedStyle(el).fontSize);
+   while(el.scrollWidth>el.clientWidth+1 && size>min){size-=.5;el.style.fontSize=`${size}px`}
+   fit(el.scrollWidth<=el.clientWidth+1,`${what||'line'} "${el.textContent.trim().slice(0,70)}"`);
+ }
+ async function scale(el,lo,hi,ok){ // the biggest --k in [lo,hi] for which ok() holds
+   el.style.setProperty('--k',lo);await ticks();if(!ok())return false;
+   let a=lo,b=hi;for(let i=0;i<9;i++){const k=(a+b)/2;el.style.setProperty('--k',k);await ticks();if(ok())a=k;else b=k}
+   el.style.setProperty('--k',a);await ticks();return true;
+ }
+ // Cover
+ for (const el of all('#cover .nw,#cover h1'))single(el,Math.floor(parseFloat(getComputedStyle(el).fontSize)*.8),'cover line');
+ single($('big'),150,'the big number');
+ fit(one('#cover .facts').children.length>=2 && one('#cover .facts').children.length<=3,'cover rows (2 or 3)');
+ fit(bottom('#cover .facts')<1075,'the cover rows');
+ if(one('#cover .price'))fit(box(one('#cover .rate')).right+24<box(one('#cover .price')).left,'the price line');
+ if(one('#cover .stamp'))fit(box(one('#cover .stamp')).width<975,'cover stamp');
+ // Receipt: rows scale between 0.82 and 1.3 so that the receipt fills the paper.
+ const led=one('#ledger main');
+ const content=()=>{const blocks=all('#ledger .block,#ledger .feature,#ledger h1');return Math.max(...blocks.map(b=>box(b).bottom))-box(led.closest('article')).top};
+ const roomFor=()=>content()+box(one('#ledger .total')).height+16<=1450;
+ if(!await scale(led,.82,1.5,roomFor)){
+   const feat=one('#ledger .feature');
+   if(feat){feat.style.height='166px';feat.querySelector('img').style.width='292px';}
+   if(!await scale(led,.82,1.5,roomFor)){const over=Math.ceil(content()+box(one('#ledger .total')).height+16-1450);fit(false,`the receipt is ${over}px too long: remove about ${Math.ceil(over/38)} rows`)}
+ }
+ // A short receipt: space the rows out (up to 24px above and below each) so that it does not look empty.
+ let a=0,b=24;for(let i=0;i<8;i++){const p=(a+b)/2;led.style.setProperty('--pad',p+'px');await ticks();if(roomFor())a=p;else b=p}
+ led.style.setProperty('--pad',a+'px');await ticks();
+ const spare=1450-(content()+box(one('#ledger .total')).height+16);
+ fit(spare<260,`the receipt is too short (${Math.round(spare)}px of empty paper): add rows, 6 to 18 in all, such as counts from stats.json`);
+ for (const el of all('#ledger .section,#ledger h1'))single(el,30,'receipt heading');
+ if(one('#ledger .feature')){
+   fit(box(one('#ledger .feature .fig')).right+12<box(one('#ledger .feature img')).left,'the feature: a number and one or two words ("79 sub-agents"); put the rest in its small line');
+   const p=one('#ledger .feature p');if(p)fit(box(p).height<=2.3*parseFloat(getComputedStyle(p).fontSize)*1.08,'the feature\'s small line (at most two short lines)');
+ }
+ // Night
+ if(one('#night')){
+   for (const el of all('#night .date,#night h1'))single(el,30,'night heading');
+   single(one('#night .midnight h2'),60,'the band title');
+   const first=one('#night .first'),last=one('#night .last');
+   fit(await scale(first,.8,1.2,()=>bottom('#night .first')<=523),'the first timeline (fewer or shorter events)');
+   fit(await scale(last,.8,1.2,()=>bottom('#night .last')<=1374),'the second timeline (fewer or shorter events)');
+   // A short timeline sits in the middle of its paper.
+   first.style.setProperty('--lift',Math.max(0,(523-bottom('#night .first'))/2)+'px');
+   last.style.setProperty('--lift',Math.max(0,(1374-bottom('#night .last'))/2)+'px');await ticks();
+   single(one('#night .fine span'),27,'the small line');
+   fit(box(one('#night .midnight b')).height<160 && bottom('#night .midnight')<=925,'the band lines (two short lines)');
+   for (const t of all('#night time'))fit(t.scrollWidth<=t.clientWidth+2,`time "${t.textContent}" (write 3:38 am, or 4:21)`);
+ }
+ // People: rows sized by how many bots there are.
+ const r=$('roster'),n=p=>r.style.setProperty(...p);const count=r.children.length;
+ fit(count>=1&&count<=6,'the crew (1 to 6 bots; put the quietest together or leave them out)');
+ if(count===1){n(['--img','280px']);n(['--name','80px']);n(['--stat','44px'])}
+ else if(count<=3){n(['--h','176px']);n(['--img','150px']);n(['--name','62px']);n(['--stat','38px'])}
+ else if(count===4){n(['--h','140px']);n(['--img','120px']);n(['--name','56px']);n(['--stat','36px'])}
+ else if(count===6){n(['--h','98px']);n(['--img','88px']);n(['--name','46px']);n(['--stat','31px'])}
+ await ticks();
+ single(one('#people .handoff h2'),56,'the hands title');
+ if(count>1)for (const el of all('#roster p'))single(el,27,'crew line');
+ for (const el of all('#roster .details'))if(count>1)single(el,Math.floor(parseFloat(getComputedStyle(el.querySelector('h2')).fontSize)*.8),'crew name and role');
+ if(count===1)single(one('#roster h2'),56,'the bot\'s name');
+ fit(bottom('#people .handoff')<=345,'the hands lines (two short lines and the stamp)');
+ if(one('#people .stamp'))fit(box(one('#people .stamp')).width<972,'the hands stamp');
+ fit(bottom('#roster')<1411,'the crew');
+ return all('article').map(el=>[el.id,el.innerText]);
+}
+async function show(page){document.body.className=page==='grid'?'grid':'';[...document.querySelectorAll('.frame')].forEach((el,i)=>el.classList.toggle('current',i+1===page));
+ for(const el of document.querySelectorAll('.frame,article,html,body')){el.scrollTop=0;el.scrollLeft=0}window.scrollTo(0,0);await ticks()}
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "_note": "USD per million tokens, API list prices, used only for model requests whose log records no price (a provider that logs zero, such as Antigravity's Gemini). Checked 2026-12-18 at ai.google.dev/gemini-api/docs/pricing.",
+  "gemini-4-neon": { "input": 3, "cacheRead": 0.15, "output": 15 },
+  "gemini-4-hydrogen": { "input": 1.5, "cacheRead": 0.075, "output": 7.5 },
+  "gemini-4-carbon": { "input": 4, "cacheRead": 0.2, "output": 20 }
+}

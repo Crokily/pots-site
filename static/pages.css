@@ -113,3 +113,12 @@
 /* the hub: the whole table */
 .hub-all{padding-top:clamp(8px,2vw,24px)}
 .hub-all .cmp-wrap{margin-top:26px}
+
+/* the weekly card (/card): four example images, then two short lines */
+.card-shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,18px)}
+.card-shot{display:block;border-radius:clamp(12px,1.6vw,20px);overflow:hidden;box-shadow:var(--edge),var(--lift);transition:transform .3s var(--spring)}
+.card-shot:hover{transform:translateY(-3px)}
+.card-shot img{display:block;width:100%;height:auto}
+.card-cap{margin-top:14px;text-align:center}
+.card-notes{display:grid;gap:10px;justify-items:center;text-align:center}
+.card-notes p{margin-inline:auto}
