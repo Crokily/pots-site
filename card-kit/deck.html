@@ -5,10 +5,18 @@
 <title>My bots this week · Pots</title>
 <!-- The four images of the Pots weekly card. render.mjs fills them from card.json; nothing here needs editing. -->
 <style>
-@font-face{font-family:Geist;font-weight:100 900;src:url(assets/Geist.woff2) format('woff2')}
-@font-face{font-family:'DM Mono';font-weight:500;src:url(assets/DMMono-500.woff2) format('woff2')}
+/* Fonts (SIL OFL). Geist and DM Mono come in Google Fonts' cuts, each face for its own letters: Latin, Latin Extended, Vietnamese,
+   Cyrillic. Han text (<x-h>) uses Noto Sans SC cut to GB2312, which card-kit-zh.tar.gz adds. tools/coverage.py reads these rules. */
+@font-face{font-family:Geist;font-weight:100 900;src:url(assets/Geist-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:Geist;font-weight:100 900;src:url(assets/Geist-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geist;font-weight:100 900;src:url(assets/Geist-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:Geist;font-weight:100 900;src:url(assets/Geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Geist;font-weight:100 900;src:url(assets/Geist.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Mono';font-weight:500;src:url(assets/DMMono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Mono';font-weight:500;src:url(assets/DMMono-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Noto Sans SC Card';font-weight:100 900;src:url(assets/NotoSansSC-GB2312.woff2) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--ink:#162135;--light:#505766;--coral:#ee542f;--mono:'DM Mono',ui-monospace,monospace;--stamped:#dd3e1b}
+:root{--ink:#162135;--light:#505766;--coral:#ee542f;--mono:'DM Mono',Geist,ui-monospace,monospace;--stamped:#dd3e1b;--han:'Noto Sans SC Card','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif}
 body{overflow:hidden;color:var(--ink);font:500 50px/1.12 Geist,system-ui,sans-serif;font-synthesis:none;letter-spacing:-.033em;background:white}
 #sheets{display:grid;grid-template-columns:1200px 1200px;gap:12px}
 .frame{overflow:hidden;width:1200px;height:1500px;position:relative;display:none}
@@ -40,9 +48,9 @@ h1{font-weight:665;letter-spacing:-.051em;line-height:1.05;text-align:center;whi
 #cover .fact{height:61px;display:flex;align-items:center;font-size:49px;line-height:1;letter-spacing:-.04em}
 #cover .fact b{width:175px;padding-right:35px;text-align:right;letter-spacing:-.05em;color:var(--coral);font-size:60px;font-weight:695;flex-shrink:0}
 #cover .fact span{font-size:36px;color:var(--light);margin-left:auto;letter-spacing:-.042em;padding-left:20px}
-#cover .value{position:absolute;top:1078px;width:100%;height:95px;display:flex;align-items:center;justify-content:space-between}
+#cover .value{position:absolute;top:1078px;width:100%;height:95px;display:flex;align-items:center;justify-content:space-between;gap:26px}
 #cover .rate{font:525 47px/1.04 Geist,system-ui,sans-serif;letter-spacing:-.04em}
-#cover .price{position:relative;display:inline-block;font:665 94px/1 Geist,system-ui,sans-serif;letter-spacing:-.055em}
+#cover .price{position:relative;display:inline-block;font:665 94px/1 Geist,system-ui,sans-serif;letter-spacing:-.055em;white-space:nowrap;flex-shrink:0}
 #cover .stroke{position:absolute;top:48%;left:-4%;width:108%;height:auto;overflow:visible;color:var(--coral);transform:rotate(-1.7deg) translateY(-53%)}
 #cover .stamp{position:absolute;top:1183px;left:50%;font-size:50px;transform:translateX(-50%) rotate(-2deg)}
 #cover .nocost .stamp{top:1100px}
@@ -73,7 +81,7 @@ h1{font-weight:665;letter-spacing:-.051em;line-height:1.05;text-align:center;whi
 #ledger .total{display:flex;justify-content:space-between;align-items:center;position:relative;border-top:3px dashed #aaa59f;margin-top:auto;padding-top:8px;line-height:1.1;flex-shrink:0}
 #ledger .total>div{display:flex;flex-direction:column;gap:3px;font-size:36px;letter-spacing:-.032em}
 #ledger .total>div>span:first-child{font-size:39px;font-weight:650}
-#ledger .total .label{display:inline-block;min-width:188px;font-size:32px;letter-spacing:-.03em;font-weight:500}
+#ledger .total .label{display:inline-block;min-width:188px;padding-right:18px;font-size:32px;letter-spacing:-.03em;font-weight:500}
 #ledger .total aside{display:flex;align-items:flex-end;flex-direction:column;gap:5px}
 #ledger .total aside .mono{font-size:29px;color:var(--light)}
 #ledger .total aside .pots{font-size:37px}
@@ -119,13 +127,47 @@ h1{font-weight:665;letter-spacing:-.051em;line-height:1.05;text-align:center;whi
 #roster.solo .details{flex-direction:column;align-items:stretch;gap:10px;margin-bottom:16px}
 #roster.solo p{white-space:normal}
 #roster.solo p span{display:block;margin-top:10px}
+/* Chinese ("lang": "zh"). Same layout; Latin and digits stay Geist and DM Mono. Runs of Han text (<x-h>) use Noto Sans SC and take
+   no part in line height (line-height:0), so each line keeps the Latin font's pitch. <x-t> keeps mixed text one flex item.
+   Rules from the v3 Chinese card (weekly/card/deck.html). */
+/* Other languages run longer than English: balance the lines that wrap (English keeps its look). */
+html:not(:lang(en)) :is(#cover .rate,#ledger .row>span:last-child,#night .event span){text-wrap:balance}
+html:lang(zh){text-autospace:normal}
+x-h{font-family:var(--han);letter-spacing:0;line-height:0}
+:is(h1,h2,.hero,#cover .fact,#cover .rate,.feature .fig,#night .event:last-child) x-h{letter-spacing:-.025em}
+:is(h1,h2,.hero,.feature .fig,#night .midnight b) x-h{font-feature-settings:'palt'}
+:is(.stamp,#ledger .section .role,#night .date) x-h{letter-spacing:.07em}
+html:lang(zh) #ledger .section .role{text-transform:none}
+html:lang(zh) #ledger .row{line-height:1.13}
+html:lang(zh) #ledger .row .qty{line-height:1.2}
+html:lang(zh) #night .event{line-height:1.12}
+html:lang(zh) #night .event span{text-wrap:balance}
+html:lang(zh) #night .midnight p{margin:20px 0 12px}
+html:lang(zh) #night .midnight b{line-height:1.18}
+html:lang(zh) #people .handoff p{line-height:1.24}
+html:lang(zh) #ledger .feature p{line-height:1.18}
 </style>
 <body>
 <div id="sheets"></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const num=n=>typeof n==='number'?n.toLocaleString('en-US'):n;
+let LOC='en-US',L={};
+const num=n=>typeof n==='number'?n.toLocaleString(LOC):n;
+// The card's own words in each language that has them built in. Another language: card.json "labels" with every key (see SKILL.md).
+const LABELS={
+ en:{locale:'en-US',usd:'~${n}',rate:'Model usage at API prices',rateApi:'Model spend at API prices',split:'{subs} on subscriptions · {api} on API keys',
+   stamp:'On existing subscriptions',total:'TOTAL',atApi:'{usd} at API prices',paidWith:'PAID WITH',paidSubs:'existing subscriptions',paidApi:'API keys',
+   paidMixed:'subscriptions + API keys',paren:['(',')'],sep:'. '},
+ zh:{locale:'zh-CN',usd:'~${n}',rate:'模型用量按 API 价格算',rateApi:'模型花费按 API 价格算',split:'订阅 {subs} · API key {api}',
+   stamp:'用的都是我的订阅',total:'合计',atApi:'{usd}（按 API 价格算）',paidWith:'支付方式',paidSubs:'我的订阅',paidApi:'API key',
+   paidMixed:'订阅 + API key',paren:['（','）'],sep:'。'},
+ pt:{locale:'pt-BR',usd:'~US$ {n}',rate:'Uso de modelos a preço de API',rateApi:'Gasto com modelos na API',split:'{subs} em assinaturas · {api} na API',
+   stamp:'Tudo incluso nas assinaturas',total:'TOTAL',atApi:'{usd} a preço de API',paidWith:'PAGO COM',paidSubs:'minhas assinaturas',paidApi:'créditos de API',
+   paidMixed:'assinaturas + créditos de API',paren:['(',')'],sep:'. '}};
+// Han text (and CJK punctuation) goes in <x-h>, set in Noto Sans SC; <x-t> keeps mixed text one flex item. English cards have neither.
+const han=s=>s.replace(/[\u2E80-\u9FFF\uF900-\uFAFF\u3000-\u303F\uFF00-\uFFEF]+/g,m=>`<x-h>${m}</x-h>`);
+const t=s=>s.includes('<x-h>')?`<x-t>${s}</x-t>`:s;
 const logo='<span class="pots"><svg viewBox="0 0 140 114"><g fill="currentColor"><rect width="140" height="64" rx="32"/><rect x="28" y="42" width="28" height="64" rx="14"/><path d="M98 46V92Q98 100 106 100" stroke="currentColor" stroke-width="28" stroke-linecap="round" fill="none"/></g><ellipse cx="52" cy="32" rx="8.5" ry="13" fill="#fff"/><ellipse cx="88" cy="32" rx="8.5" ry="13" fill="#fff"/></svg>pots.sh</span>';
 const ticks=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
 // Figures: the five Pots mascots. Old names from the first card still work.
@@ -140,16 +182,16 @@ const strike='<svg class="stroke" viewBox="0 0 480 61"><path fill="currentColor"
 const fig=f=>f==='all'||!FIG[f]?'<span class="all">π</span>':`<img src="assets/figures/${FIG[f]}.png" alt="">`;
 const base=(key,src,html)=>`<div class="frame"><article id="${key}"><img class="art" alt="" src="assets/${src}.jpg">${html}</article></div>`;
 function cover(d,c){
- const who=d.avatar?`<img src="${d.avatar}" alt="">`:`<span class="initial">${esc([...String(d.ownerPlain).replace(/^@/,'')][0]||'π').toUpperCase()}</span>`;
+ const who=d.avatar?`<img src="${d.avatar}" alt="">`:`<span class="initial">${han(esc(([...String(d.ownerPlain).replace(/^@/,'')][0]||'π').toUpperCase()))}</span>`;
  const k=d.cost;
  const value=k.mode==='none'?'':`<div class="value"><div class="rate">${k.label}</div><div class="price">${k.usdText}${k.mode==='subscription'?strike:''}</div></div>`;
  const under=c.stamp?`<div class="stamp">${c.stamp}</div>`:k.split?`<div class="split nw">${k.split}</div>`:'';
  return base('cover','cover',`<main class="ink${k.mode==='none'?' nocost':''}">
  <header class="mono"><div class="who">${who}<span class="nw">${d.owner}</span></div><span class="nw">${d.dates}</span></header>
  <h1>${c.title}</h1><div id="big">${num(c.hero.number)}</div><div class="hero nw">${c.hero.label}</div>${c.hero.pace?`<div class="pace nw">${c.hero.pace}</div>`:''}
- <div class="facts">${c.rows.map(([n,line,detail])=>`<div class="fact nw"><b>${num(n)}</b>${line}${detail?`<span class="mono">(${detail})</span>`:''}</div>`).join('')}</div>
+ <div class="facts">${c.rows.map(([n,line,detail])=>`<div class="fact nw"><b>${num(n)}</b>${t(line)}${detail?`<span class="mono">${L.paren[0]}${detail}${L.paren[1]}</span>`:''}</div>`).join('')}</div>
  ${value}${under}${d.models.length?`<div class="models mono nw">${d.models.join(' · ')}</div>`:''}
- <footer class="mono nw">${c.scope}${bars(d.dates)}${logo}</footer>${c.note?`<p class="fine nw">${c.note}</p>`:''}</main>`)}
+ <footer class="mono nw">${t(c.scope)}${bars(d.dates)}${logo}</footer>${c.note?`<p class="fine nw">${c.note}</p>`:''}</main>`)}
 function receipt(d,r){
  const feature=([n,t,s])=>`<div class="feature"><div class="ink"><div class="fig"><strong>${num(n)}</strong> ${t}</div>${s?`<p>${s}</p>`:''}</div><img src="assets/crowd.png" alt=""></div>`;
  const total=r.total.map(([label,text],i)=>`<span><span class="label mono">${label}</span>${text}</span>`).join('');
@@ -157,27 +199,39 @@ function receipt(d,r){
  <div class="total ink"><div>${total}</div><aside><span class="mono">${d.dates}</span>${logo}</aside></div></main>`)
 }
 function night(d,n){
- const timeline=([day,events])=>`<div class="events"><div class="date">${day}<hr class="cut"></div>`+events.map(([t,v])=>`<div class="event"><time class="mono">${t}</time><i class="marker"></i><span>${v}</span></div>`).join('')+'</div>';
+ const timeline=([day,events])=>`<div class="events"><div class="date">${t(day)}<hr class="cut"></div>`+events.map(([t,v])=>`<div class="event"><time class="mono">${t}</time><i class="marker"></i><span>${v}</span></div>`).join('')+'</div>';
  const b=n.band;
  return base('night','night',`<div class="ticket first ink"><h1>${n.title}</h1>${timeline(n.timelines[0])}</div><div class="midnight"><h2>${b.title}</h2>${b.lead?`<p>${b.lead}</p>`:''}<b>${b.lines.join('<br>')}</b></div><div class="ticket last ink">${timeline(n.timelines[1])}</div><div class="fine ink"><span>${n.note||''}</span>${logo}</div>`)
 }
 function people(d,p){
  const h=p.hands;
- return base('people','people',`<div class="handoff"><h2 class="ink nw">${h.title}</h2>${h.reasons?`<p class="ink">${h.reasons}</p>`:''}${h.stamp?`<div class="stamp">${h.stamp}</div>`:''}</div><h1 class="ink">${p.title}</h1><div id="roster" class="${p.crew.length===1?'solo':''}">${p.crew.map(c=>`<section>${fig(c.figure)}<div class="who ink"><div class="details nw"><h2>${c.name}</h2><div class="role mono">${c.role}</div></div><p>${c.stat}${c.aside?`. <span>${c.aside}</span>`:''}</p></div></section>`).join('')}</div>`);
+ return base('people','people',`<div class="handoff"><h2 class="ink nw">${h.title}</h2>${h.reasons?`<p class="ink">${h.reasons}</p>`:''}${h.stamp?`<div class="stamp">${h.stamp}</div>`:''}</div><h1 class="ink">${p.title}</h1><div id="roster" class="${p.crew.length===1?'solo':''}">${p.crew.map(c=>`<section>${fig(c.figure)}<div class="who ink"><div class="details nw"><h2>${c.name}</h2>${c.role&&c.role!==c.name?`<div class="role mono">${c.role}</div>`:''}</div><p>${c.stat}${c.aside?`${L.sep}<span>${c.aside}</span>`:''}</p></div></section>`).join('')}</div>`);
 }
 async function paint(data,mask,avatar){
  const m=new Image();m.src=mask;await m.decode();document.documentElement.style.setProperty('--ink-mask',`url(${mask})`);
+ // Language: "lang" in card.json (en, zh, pt built in; another one brings its own "labels"). Numbers follow its locale.
+ const lang=String(data.lang||'en'),base=lang.toLowerCase().split(/[-_]/)[0];
+ const built=base==='zh'&&!/hant|tw|hk|mo/i.test(lang)?LABELS.zh:base==='pt'?LABELS.pt:base==='en'?LABELS.en:null;
+ const given=data.labels||{};
+ if(!built){const miss=Object.keys(LABELS.en).filter(k=>k!=='locale'&&!(k in given));
+   if(miss.length)throw Error(`card.json: the card's own words are built in only for en, zh (Simplified Chinese) and pt (Portuguese, Brazil). For "lang": "${lang}" add "labels" in that language with: ${miss.map(k=>`"${k}": ${JSON.stringify(LABELS.en[k])}`).join(', ')}. Keep {n}, {usd}, {subs} and {api} as they are.`)}
+ const raw={...(built||LABELS.en),locale:(built&&built.locale)||lang,...given};
+ try{LOC=Intl.NumberFormat.supportedLocalesOf([raw.locale]).length?raw.locale:'en-US'}catch{LOC='en-US'}
+ document.documentElement.lang=built===LABELS.zh?'zh-Hans':built===LABELS.pt&&base===lang.toLowerCase()?'pt-BR':lang;
+ const words=s=>han(esc(s));
+ L=Object.fromEntries(Object.entries(raw).map(([k,v])=>[k,Array.isArray(v)?v.map(words):words(v)]));
  const fill=v=>v.replace(/\{(\w+)\}/g,(_,key)=>{if(!data.metrics||!(key in data.metrics))throw Error(`card.json: {${key}} is not in metrics`);return num(data.metrics[key])});
- const d=JSON.parse(JSON.stringify(data),(k,v)=>typeof v==='string'?esc(fill(v)):v);
+ const {labels:_l,...rest}=data,d=JSON.parse(JSON.stringify(rest),(k,v)=>typeof v==='string'?han(esc(fill(v))):v);
  d.ownerPlain=data.owner;d.avatar=avatar||null;d.models=d.models||[];
  // Price: the API list price of the model requests; struck through and stamped only when it all ran on subscriptions.
- const c=data.cost||{mode:'none'},usd=n=>'~$'+(n<10?Number(n).toFixed(2):num(Math.round(n)));
+ const c=data.cost||{mode:'none'},put=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>k in o?o[k]:m);
+ const usd=n=>put(L.usd,{n:n<10?Number(n).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2}):num(Math.round(n))});
  d.cost={mode:c.mode,usdText:c.mode==='none'?'':usd(c.usd),
-   label:esc(c.label||(c.mode==='api'?'Model spend at API prices':'Model usage at API prices')),
-   split:c.mode==='mixed'?esc(c.split||`${usd(c.subscriptionsUsd||0)} on subscriptions · ${usd(c.apiUsd||0)} on API keys`):''};
- const cv=d.cover;if(cv.stamp===undefined)cv.stamp=c.mode==='subscription'?'On existing subscriptions':'';
- if(!d.receipt.total)d.receipt.total=c.mode==='none'?[['TOTAL',`${num(cv.hero.number)} ${cv.hero.label}`]]:
-   [['TOTAL',`${d.cost.usdText} at API prices`],['PAID WITH',c.mode==='subscription'?'existing subscriptions':c.mode==='api'?'API keys':'subscriptions + API keys']];
+   label:c.label?words(c.label):c.mode==='api'?L.rateApi:L.rate,
+   split:c.mode==='mixed'?(c.split?words(c.split):put(L.split,{subs:usd(c.subscriptionsUsd||0),api:usd(c.apiUsd||0)})):''};
+ const cv=d.cover;if(cv.stamp===undefined)cv.stamp=c.mode==='subscription'?L.stamp:'';
+ if(!d.receipt.total)d.receipt.total=c.mode==='none'?[[L.total,`${num(cv.hero.number)} ${cv.hero.label}`]]:
+   [[L.total,put(L.atApi,{usd:d.cost.usdText})],[L.paidWith,c.mode==='subscription'?L.paidSubs:c.mode==='api'?L.paidApi:L.paidMixed]];
  const pages=[cover(d,cv),receipt(d,d.receipt)];if(d.night)pages.push(night(d,d.night));pages.push(people(d,d.people));
  document.body.className='all';$('sheets').innerHTML=pages.join('');
  await Promise.all([...document.images].map(im=>im.decode()));await document.fonts.ready;await ticks();
@@ -200,8 +254,8 @@ async function paint(data,mask,avatar){
  single($('big'),150,'the big number');
  fit(one('#cover .facts').children.length>=2 && one('#cover .facts').children.length<=3,'cover rows (2 or 3)');
  fit(bottom('#cover .facts')<1075,'the cover rows');
- if(one('#cover .price'))fit(box(one('#cover .rate')).right+24<box(one('#cover .price')).left,'the price line');
- if(one('#cover .stamp'))fit(box(one('#cover .stamp')).width<975,'cover stamp');
+ if(one('#cover .price'))fit(box(one('#cover .rate')).right+24<box(one('#cover .price')).left && box(one('#cover .rate')).height<100,'the price line');
+ if(one('#cover .stamp'))fit(box(one('#cover .stamp')).width<975,'the cover stamp (cover.stamp, or labels.stamp)');
  // Receipt: rows scale between 0.82 and 1.3 so that the receipt fills the paper.
  const led=one('#ledger main');
  const content=()=>{const blocks=all('#ledger .block,#ledger .feature,#ledger h1');return Math.max(...blocks.map(b=>box(b).bottom))-box(led.closest('article')).top};
@@ -233,7 +287,7 @@ async function paint(data,mask,avatar){
    last.style.setProperty('--lift',Math.max(0,(1374-bottom('#night .last'))/2)+'px');await ticks();
    single(one('#night .fine span'),27,'the small line');
    fit(box(one('#night .midnight b')).height<160 && bottom('#night .midnight')<=925,'the band lines (two short lines)');
-   for (const t of all('#night time'))fit(t.scrollWidth<=t.clientWidth+2,`time "${t.textContent}" (write 3:38 am, or 4:21)`);
+   for (const t of all('#night time'))fit(t.scrollWidth<=t.clientWidth+2,`time "${t.textContent}" (shorter: "3:38 am", then "4:21")`);
  }
  // People: rows sized by how many bots there are.
  const r=$('roster'),n=p=>r.style.setProperty(...p);const count=r.children.length;

@@ -367,13 +367,15 @@ for (const c of CONTENT) {
   paths.push('/' + c.slug);
 }
 // The weekly card's kit, which a bot downloads (see /card.md): pots.sh/card-kit.tar.gz, one folder named kit.
-const kitTar = tarGz(join(ROOT, 'card-kit'), 'kit', (p, data) => (p === 'SKILL.md' ? Buffer.from(data.toString('utf8').replaceAll('{{BASE}}', CARD_BASE)) : data));
-writeFileSync(join(ROOT, 'dist', 'card-kit.tar.gz'), kitTar);
+// A card in Chinese also fetches pots.sh/card-kit-zh.tar.gz (the Chinese font, 2 MB), which unpacks into the same kit/assets.
+const withBase = (p, data) => (p === 'SKILL.md' || p === 'render.mjs' ? Buffer.from(data.toString('utf8').replaceAll('{{BASE}}', CARD_BASE)) : data);
+writeFileSync(join(ROOT, 'dist', 'card-kit.tar.gz'), tarGz(join(ROOT, 'card-kit'), 'kit', withBase));
+writeFileSync(join(ROOT, 'dist', 'card-kit-zh.tar.gz'), tarGz(join(ROOT, 'card-kit-zh'), 'kit', withBase));
 out('llms.txt', read('content', 'llms.txt'));
 out('index.md', read('content', 'home.md'));
 out('robots.txt', RELEASE ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-out('_headers', '/*.md\n  Content-Type: text/markdown; charset=utf-8\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/card-kit.tar.gz\n  Content-Type: application/gzip\n  Cache-Control: public, max-age=600\n/card.md\n  Cache-Control: public, max-age=600\n');
+out('_headers', '/*.md\n  Content-Type: text/markdown; charset=utf-8\n/llms.txt\n  Content-Type: text/plain; charset=utf-8\n/card-kit.tar.gz\n  Content-Type: application/gzip\n  Cache-Control: public, max-age=600\n/card-kit-zh.tar.gz\n  Content-Type: application/gzip\n  Cache-Control: public, max-age=600\n/card.md\n  Cache-Control: public, max-age=600\n');
 out('404.html', page({ slug: '404', title: 'Page not found · Pots', description: 'This page does not exist.',
   body: `<section class="pg-hero"><div class="wrap"><span class="pots" data-pots data-eyes="x"></span>${h1(['Nothing here.', 'Pots looked.'])}<p class="pg-claim">This page does not exist.</p><div class="cta-row"><a class="btn btn-ink" href="/">Go home</a></div></div></section>` })
   .replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, ''));

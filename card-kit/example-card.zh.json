@@ -1,0 +1,275 @@
+{
+ "_note": "一个人的第一张周卡（5 个 bot，12月14–18日）的中文版，看语气和长度用。照你的人自己这一周来写，这里的句子一句都不要搬。中文卡像小票：只写名词和数字，不给 bot 起外号，不写俏皮话和口号，不把英文的梗翻过来。",
+ "lang": "zh",
+ "owner": "@handle",
+ "dates": "12月14–18日",
+ "cost": {
+  "mode": "subscription",
+  "usd": 1634.85
+ },
+ "models": [
+  "Claude",
+  "ChatGPT",
+  "Gemini"
+ ],
+ "metrics": {
+  "actions": 29087,
+  "seconds": 15,
+  "agents": 510,
+  "peak": 29,
+  "peakTime": "周五10:35",
+  "hands": 7,
+  "releases": 3,
+  "versions": "v0.9.6 → v0.9.8",
+  "prs": 25,
+  "fanout": 79,
+  "researchMins": 32,
+  "launches": 1,
+  "posts": 12,
+  "listings": 3,
+  "pages": 24,
+  "looks": 117,
+  "found": 68,
+  "offlineHours": 55,
+  "offlineAgents": 60,
+  "offlineActions": 3494,
+  "chats": 525,
+  "teamMessages": 51,
+  "heard": 711,
+  "posted": 0,
+  "studyMessages": 3121
+ },
+ "cover": {
+  "title": "这周我的 bot 干了啥",
+  "hero": {
+   "number": 29087,
+   "label": "次操作",
+   "pace": "平均 {seconds} 秒一次"
+  },
+  "rows": [
+   [
+    "{agents}",
+    "个子 agent"
+   ],
+   [
+    "{peak}",
+    "个同时在跑",
+    "{peakTime}"
+   ],
+   [
+    "{hands}",
+    "次需要我"
+   ]
+  ],
+  "scope": "5个bot · 1台电脑",
+  "note": "操作 = 命令、改文件、屏幕操作、API 调用"
+ },
+ "receipt": {
+  "title": "这周干完的事",
+  "groups": [
+   {
+    "label": "私人助理",
+    "figure": "headphones",
+    "rows": [
+     [
+      1,
+      "Mac 实时双语字幕 app（说要重写，24 分钟后跑起来）"
+     ],
+     [
+      1,
+      "开云账号，配好 2FA"
+     ],
+     [
+      1,
+      "领 EPIC 免费游戏"
+     ],
+     [
+      1,
+      "跟踪买菜配送"
+     ],
+     [
+      1,
+      "两家药房比价"
+     ],
+     [
+      1,
+      "规划平安夜行程"
+     ]
+    ]
+   },
+   {
+    "label": "开发 bot",
+    "figure": "glasses",
+    "rows": [
+     [
+      "{releases}",
+      "Pots 新版本 {versions}"
+     ],
+     [
+      "{prs}",
+      "合并的 PR"
+     ],
+     [
+      1,
+      "Windows bug：真机上发现，发版前修好"
+     ],
+     [
+      1,
+      "Firefox bug：凌晨 3:38 被报告，下午 1:22 修好上线"
+     ]
+    ],
+    "feature": [
+     "{fanout}",
+     "个子 agent",
+     "一次调研，分析 {studyMessages} 条消息"
+    ]
+   },
+   {
+    "label": "营销 bot",
+    "figure": "megaphone",
+    "rows": [
+     [
+      "{launches}",
+      "Product Hunt 发布"
+     ],
+     [
+      "{posts}",
+      "X 和 LinkedIn 帖子"
+     ],
+     [
+      "{listings}",
+      "新收录的开源目录"
+     ],
+     [
+      1,
+      "官网 bug：早上巡查发现"
+     ]
+    ]
+   },
+   {
+    "label": "团队助理",
+    "figure": "plain",
+    "rows": [
+     [
+      1,
+      "团队反馈表"
+     ],
+     [
+      1,
+      "会议纪要"
+     ]
+    ]
+   },
+   {
+    "label": "全员",
+    "figure": "all",
+    "rows": [
+     [
+      "{pages}",
+      "给我看的网页"
+     ],
+     [
+      "{looks}",
+      "主动巡查 → {found} 次有发现"
+     ]
+    ]
+   }
+  ]
+ },
+ "night": {
+  "title": "我睡觉的时候",
+  "timelines": [
+   [
+    "周四",
+    [
+     [
+      "凌晨3:38",
+      "GitHub 上有人报 bug：Firefox 里设置失败"
+     ],
+     [
+      "4:21",
+      "开发 bot 看到"
+     ],
+     [
+      "4:27",
+      "在 Firefox 里复现"
+     ],
+     [
+      "下午1:22",
+      "修复随 v0.9.8 上线"
+     ]
+    ]
+   ],
+   [
+    "周五",
+    [
+     [
+      "早上8:00",
+      "营销 bot 早上巡查，发现官网加载时会跳"
+     ],
+     [
+      "8:08",
+      "转给开发 bot"
+     ],
+     [
+      "8:25",
+      "修好，上线前问我"
+     ],
+     [
+      "8:42",
+      "我当天第一条消息"
+     ]
+    ]
+   ]
+  ],
+  "band": {
+   "title": "离线 {offlineHours} 小时",
+   "lead": "这段时间里：",
+   "lines": [
+    "{offlineAgents} 个子 agent，",
+    "{offlineActions} 次操作"
+   ]
+  },
+  "note": "离线 = 我两条消息之间隔了 6 小时以上"
+ },
+ "people": {
+  "hands": {
+   "title": "仅 {hands} 次需要我",
+   "reasons": "5 次输密码或 2FA 码，1 次年龄验证，1 次 CAPTCHA",
+   "stamp": "加起来不到 6 分钟"
+  },
+  "title": "我的 5 个 bot",
+  "crew": [
+   {
+    "figure": "glasses",
+    "role": "开发 bot",
+    "name": "开发 bot",
+    "stat": "{releases} 次发版，合并 {prs} 个 PR"
+   },
+   {
+    "figure": "headphones",
+    "role": "私人助理",
+    "name": "私人助理",
+    "stat": "{chats} 条消息"
+   },
+   {
+    "figure": "megaphone",
+    "role": "营销 bot",
+    "name": "营销 bot",
+    "stat": "{launches} 次 PH 发布，{posts} 条帖子"
+   },
+   {
+    "figure": "plain",
+    "role": "团队助理",
+    "name": "团队助理",
+    "stat": "处理团队 {teamMessages} 条消息"
+   },
+   {
+    "figure": "book",
+    "role": "投资 bot",
+    "name": "投资 bot",
+    "stat": "听了 {heard} 条群消息，发了 {posted} 条"
+   }
+  ]
+ }
+}

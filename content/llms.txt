@@ -19,7 +19,7 @@
 - WhatsApp (preview): for a business whose bot answers its own customers, each in one DM with the business number; no groups. Since 15 January 2026, Meta's terms bar general-purpose AI assistants from the WhatsApp Business Platform, except for users in the European Economic Area, Brazil and Türkiye. It needs a Meta app for a business number that is not in the WhatsApp app, and a public address that stays the same. Meta delivers the bot's replies only once it has verified the business, and the bot can reply only within 24 hours of the person's last message.
 - The bot gets full control of the computer it runs on, with no approval step. When a job needs paying, it waits for the person's OK. Give it a computer or VM of its own.
 - Help: the Pots Discord, https://discord.gg/xuEDHaRts3. A Pots bot answers there too.
-- Weekly card: a person sends their Pots bot "make my weekly card: pots.sh/card" and it makes four images of what their bots did that week, from its own records. The instructions for the bot: https://pots.sh/card.md
+- Weekly card: a person sends their Pots bot "make my weekly card: pots.sh/card" and it makes four images of what their bots did that week, from its own records, in English, Chinese or Portuguese (the language of the request). The instructions for the bot: https://pots.sh/card.md
 - Not affiliated with SpaceXSI, OpenAI, Anthropic or Meta, the makers of Grok Bot, dots, Claude Duet, Claude Tag and Muse.
 - Heads up: Pots has no coin, token or airdrop, and never will. Accounts impersonating Pots (such as @potsdotsh on X) are promoting a "$POTS" coin. It is not ours; please don't get scammed. Official accounts: [@PotsSh](https://x.com/PotsSh) and [@Crokily_](https://x.com/Crokily_).
 

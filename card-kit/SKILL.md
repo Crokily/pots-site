@@ -1,11 +1,11 @@
 ---
 name: pots-weekly-card
-description: Make the person's weekly card, four images of what their Pots bots did for them this week, from the bots' own records on this computer, in the style of {{BASE}}. Use when someone asks for their weekly card, for example "make my weekly card: pots.sh/card".
+description: Make the person's weekly card, four images of what their Pots bots did for them this week, from the bots' own records on this computer, in the style of {{BASE}}, in the language they wrote in. Use when someone asks for their weekly card, for example "make my weekly card: pots.sh/card", "帮我做本周周卡：pots.sh/card" or "faz meu card da semana: pots.sh/card".
 ---
 
 # Your weekly card
 
-Someone asked you for their weekly card. You make four images of what their Pots bots did for them in the last 7 days, read from the bots' own records on this computer, and send them back in the chat, ready to post. You post nothing yourself: they look first and share it if they want.
+Someone asked you for their weekly card. You make four images of what their Pots bots did for them in the last 7 days, read from the bots' own records on this computer, in the language they wrote to you in, and send them back in the chat, ready to post. You post nothing yourself: they look first and share it if they want.
 
 Model: picking the week's highlights and fitting them on the card takes judgment. It works best on a strong model (it was tested with Claude Opus 5.5). If you run on a small or fast model, tell them the card may come out plainer, and that switching to a stronger model for this one task gives a better card.
 
@@ -20,7 +20,14 @@ curl -fsSL {{BASE}}-kit.tar.gz | tar -xz                                # macOS,
 curl.exe -fsSL -o kit.tar.gz {{BASE}}-kit.tar.gz; tar -xzf kit.tar.gz   # Windows PowerShell
 ```
 
-You get `kit/`: `gather.mjs` (reads the week), `render.mjs` and `deck.html` (draw the images), `example-card.json`, `assets/` (fonts and art), and this file.
+You get `kit/`: `gather.mjs` (reads the week), `render.mjs` and `deck.html` (draw the images), `example-card.json` (and `.zh.json`, `.pt.json`), `assets/` (fonts and art), and this file.
+
+A card in Chinese also needs the Chinese font (2 MB). In the same folder:
+
+```sh
+curl -fsSL {{BASE}}-kit-zh.tar.gz | tar -xz                                   # macOS, Linux
+curl.exe -fsSL -o kit-zh.tar.gz {{BASE}}-kit-zh.tar.gz; tar -xzf kit-zh.tar.gz   # Windows PowerShell
+```
 
 ## 2. Read the week
 
@@ -42,7 +49,17 @@ The card shows what the bots did for this person this week, honestly, in a way a
 - Night: two short timelines (2 to 4 events each, real times from the journal) of one or two things that happened while they were away, each ending with what came of it, or with "My first message of the day". The band between them: their hours away and what ran in them (`totals.offline`). One story only: split it into its night and its morning. Nothing worth showing: `"night": null`, and the card has three images.
 - People: how often the bots needed them (`totals.hands`), with only the kinds ("2 passwords, 1 CAPTCHA", from the ✋🔑🔐 lines) and their minutes on the screen as a stamp. None at all: "They never needed me" is the best line of the card. Then one row per bot (at most 6): a name its numbers earn ("The shipper", "The quiet one"), its job ("Dev bot"), one number, and if you like a dry aside ("Knows its lane.").
 
-Write as the person, in the first person: short, plain, a little proud, dry humour welcome, no hype words. English, unless they ask for another language. One bot: "My bot this week", "It only needed me twice", "Meet my bot".
+Write as the person, in the first person, in the language they wrote to you in.
+
+- English: short, plain, a little proud, dry humour welcome, no hype words. One bot: "My bot this week", "It only needed me twice", "Meet my bot".
+- Every other language: the card is a plain receipt, nouns and numbers. No names for the bots ("The shipper"), no asides, no jokes, no slogans, no English wordplay put into their language: in another language they read as a translation. Write it the way a person there says it, not a translation of an English line: short, spoken, common words, one idea per line, active voice, the same word for the same thing each time (simplified technical writing, like ASD-STE100). Keep product and tech names as people there say them: Pots, PR, CAPTCHA, 2FA, API, bot, sub-agent ("子 agent" in Chinese, "subagentes" in Portuguese). In the crew, `name` is the bot's job, the same as `role` ("开发 bot"), `stat` is its numbers, and there is no `aside`.
+
+The card's own words (the cost line, the stamp, TOTAL, PAID WITH) are built in for `"lang"`: `"en"`, `"zh"` (Simplified Chinese) and `"pt"` (Portuguese, Brazil), each with an example card: `example-card.json`, `example-card.zh.json`, `example-card.pt.json`. Read the one in their language first.
+
+- Chinese: get the Chinese font (step 1). A space between Chinese and Latin letters or digits in normal text ("Mac 上的字幕 app"), none in the small monospace bits, where the card adds the gap ("12月14–18日", "凌晨3:38", "周五10:35", "5个bot"). Chinese punctuation: ，。：（）. Times: "凌晨3:38", then "4:21", "下午1:22". A job line names the thing and the action, no extra clause ("领 EPIC 免费游戏", "规划平安夜行程"). The times they needed the person: "7 次需要我", "仅 7 次需要我", never 麻烦. The font has the 6,763 common characters (GB2312); render.mjs names any other one, and you use another word.
+- Portuguese: 24-hour times ("03:38", then "04:21"), short weekdays and months ("sex", "14–18 dez"). Numbers from `metrics` come out as 29.087 and 13,7: write numbers in your text the same way.
+- Another language in Latin, Vietnamese or Cyrillic letters (Spanish, French, German, Russian…): set `"lang"` to its code, such as `"es"`, and add `"labels"`, the card's own words in that language (render.mjs lists them, in English, when they are missing). Follow `example-card.pt.json` for the plain style.
+- Japanese, Korean, Traditional Chinese, Arabic, Hebrew, Thai, Hindi and other scripts: the card's fonts do not have them yet. Make the card in English, and say so in one line in their language when you send it.
 
 ## 4. Rules
 
@@ -57,15 +74,16 @@ They come before the design.
 
 ## 5. Write week/card.json
 
-Copy `kit/example-card.json` to `week/card.json` and replace all of it. The example is another person's first card: see its tone and lengths, and take nothing from it, not its lines and not its handle.
+Copy the example in the card's language (`kit/example-card.json`, `example-card.zh.json` or `example-card.pt.json`; for another language the Portuguese one) to `week/card.json` and replace all of it, `"lang"` included. The example is another person's first card: see its tone and lengths, and take nothing from it, not its lines and not its handle.
 
 - `owner`: their X handle if you know it (your memory, their profile), else their name as the chat shows it. `avatar` (optional): a picture file beside card.json, such as their profile picture from the chat app (Slack `users.info` gives `profile.image_192`); without one, the card shows their initial.
-- `dates`: `window.label`. `cost`: `{ "mode", "usd": api_value_usd }`, and for `mixed` also `subscriptionsUsd` and `apiUsd`. `models`: `cost.model_families`.
+- `dates`: `window.label`, in the card's language ("Dec 14–18", "12月14–18日", "14–18 dez"). `cost`: `{ "mode", "usd": api_value_usd }`, and for `mixed` also `subscriptionsUsd` and `apiUsd`. `models`: `cost.model_families`.
 - `metrics`: numbers you use more than once; write `{name}` in any text to put one in, with its thousands commas.
 - `cover`: `title`, `hero: { number, label, pace }`, `rows` (2 or 3 of `[number, text]` or `[number, text, small detail]`), `scope` ("5 bots · 1 computer"), `note`. `stamp` is optional: by default it follows the cost mode.
 - `receipt`: `title`, `groups` of `{ label, figure, rows: [[count, text], …], feature?: [number, words, small line] }`. `total` is optional: by default the cost and how it was paid.
-- `night`: `title`, `timelines`: two of `[day, [[time, text], …]]` (times "3:38 am", then "4:21"; the last event is set in bold), `band: { title, lead, lines }`, `note`. Or `null`.
-- `people`: `hands: { title, reasons, stamp }`, `title`, `crew`: `[{ figure, role, name, stat, aside? }]`.
+- `night`: `title`, `timelines`: two of `[day, [[time, text], …]]` (times "3:38 am", then "4:21", or as their language writes them; the last event is set in bold), `band: { title, lead, lines }`, `note`. Or `null`.
+- `people`: `hands: { title, reasons, stamp }`, `title`, `crew`: `[{ figure, role, name, stat, aside? }]`; when `name` is the same as `role`, the card shows it once.
+- `lang`: `"en"`, `"zh"`, `"pt"`, or another language's code with `labels` (step 3).
 - `figure`, the mascot of each bot: `glasses` (builds, codes, researches), `headphones` (personal assistant, errands), `megaphone` (marketing, social, sales), `book` (money, investing, reading, study), `plain` (anything else, a team's helper), `all` (the π, for all the bots together).
 
 ## 6. Draw it, then look at it
@@ -74,16 +92,16 @@ Copy `kit/example-card.json` to `week/card.json` and replace all of it. The exam
 node kit/render.mjs week/card.json
 ```
 
-It writes `week/card-1.png` to `card-4.png` (1800 × 2250, the 4:5 that X shows whole), and `x-preview.png`, how X crops four images in one post, for you only. When text does not fit or a private word is on the card, it stops and says what to change. Change card.json, never the kit's files: the look is the same for everyone. If the kit itself seems broken, say so in your reply. Then open each image and check, as a stranger would: every number is the one in `stats.json`; nothing private; nothing cut off, cramped or odd; each image says one thing. Fix card.json and draw again until it is good.
+It writes `week/card-1.png` to `card-4.png` (1800 × 2250, the 4:5 that X shows whole), and `x-preview.png`, how X crops four images in one post, for you only. When text does not fit, a private word is on the card or a character is one its fonts do not have, it stops and says what to change. Change card.json, never the kit's files: the look is the same for everyone. If the kit itself seems broken, say so in your reply. Then open each image and check, as a stranger would: every number is the one in `stats.json`; nothing private; nothing cut off, cramped or odd; each image says one thing. Fix card.json and draw again until it is good.
 
 No browser? It looks for Chrome, Chromium, Edge and Brave, and for browsers that Playwright or Puppeteer downloaded; `CHROME=<path>` picks one. Windows always has Edge. Elsewhere, without admin rights: `npx -y @puppeteer/browsers install chrome-headless-shell@stable --path ~/.cache/pots-card` (macOS, Windows, and Linux on x64). On Linux on ARM: the system's Chromium package, if you may install packages. If none of these works, tell the person what is missing and ask.
 
 ## 7. Send it
 
-In the chat where they asked, send the images (3 or 4) as files, in order, the way your chat app's skill uploads files; if it cannot take files, make a page that shows them and send its link. With them, one short message:
+In the chat where they asked, send the images (3 or 4) as files, in order, the way your chat app's skill uploads files; if it cannot take files, make a page that shows them and send its link. With them, one short message in their language:
 
 - what is on them, in one line, and what the big numbers count;
-- a caption they can post as it is, in their voice, one line, ending with the line that lets others make theirs: `make my weekly card: pots.sh/card`
+- a caption they can post as it is, in their voice and language, one line, ending with the line that lets others make theirs: `make my weekly card: pots.sh/card`; in Chinese `帮我做本周周卡 pots.sh/card`; in Portuguese `faz meu card da semana: pots.sh/card`; in another language, that line in their words. Keep a space before pots.sh/card, so that it stays a link.
 - that nothing was posted, and that they can ask for changes ("swap a line", "use my @handle", "leave out the cost").
 
 Never post the images anywhere yourself, also when you could. Next week they can just ask again; fetch {{BASE}} again then, for the newest kit.

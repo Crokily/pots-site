@@ -30,7 +30,7 @@ need(str(data.receipt?.title) && Array.isArray(data.receipt?.groups) && data.rec
 need((data.receipt?.groups || []).filter((g) => g.feature).length <= 1, 'at most one receipt group with a feature');
 need(data.night == null || (str(data.night.title) && data.night.timelines?.length === 2 && data.night.timelines.every((t) => str(t[0]) && t[1]?.length >= 2 && t[1].length <= 5) && str(data.night.band?.title) && data.night.band?.lines?.length >= 1),
   'night: null, or title, two timelines of 2 to 5 events each, band.title and band.lines');
-need(str(data.people?.title) && str(data.people?.hands?.title) && Array.isArray(data.people?.crew) && data.people.crew.every((c) => str(c.name) && str(c.role) && str(c.stat)), 'people.title, people.hands.title, people.crew (each: figure, role, name, stat)');
+need(str(data.people?.title) && str(data.people?.hands?.title) && Array.isArray(data.people?.crew) && data.people.crew.every((c) => str(c.name) && str(c.stat)), 'people.title, people.hands.title, people.crew (each: figure, role, name, stat)');
 if (problems.length) fail('card.json needs: ' + problems.join('; ') + '. See example-card.json.');
 
 // ── privacy: no other people's names, places, threads, emails, links or long numbers ──
@@ -54,6 +54,33 @@ if (fs.existsSync(privFile)) {
 // Emails, links, long numbers (accounts, phones) and money amounts. The cost on the card comes from cost.usd, not from text.
 for (const m of text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+|https?:\/\/\S+|www\.\S+|\b\d{7,}\b|(?:[A-Z]{1,3})?[$€£¥]\s?\d[\d,.]*[kKmM]?|\b\d[\d,.]*\s?(?:AUD|USD|EUR|GBP|RMB|CNY|JPY|dollars|bucks)\b/g)) if (!allow.has(m[0].toLowerCase())) found.add(m[0]);
 if (found.size) fail(`private on the card: ${[...found].map((w) => `"${w}"`).join(', ')}. Take them out (say "a client", "my team", "a friend"; no amounts of money), or, only if the person agreed, list them in card.json "allow".`);
+
+// ── letters: every character must be one the kit's fonts draw (assets/coverage.json, from tools/coverage.py) ──
+// Latin (most European languages), Vietnamese and Cyrillic come with the kit; Simplified Chinese needs the Chinese font
+// (card-kit-zh.tar.gz, SKILL.md step 1). Other scripts are not covered yet: the card is then made in English.
+{
+  const cov = JSON.parse(fs.readFileSync(new URL('assets/coverage.json', import.meta.url), 'utf8'));
+  const inR = (rs, c) => { let lo = 0, hi = rs.length - 1; while (lo <= hi) { const m = (lo + hi) >> 1; if (c < rs[m][0]) hi = m - 1; else if (c > rs[m][1]) lo = m + 1; else return true; } return false; };
+  const labelText = []; JSON.stringify(data.labels || {}, (k, v) => { if (typeof v === 'string') labelText.push(v); return v; });
+  const shown = strings.concat(labelText).join('\n');
+  const isHan = (ch) => /[\u2E80-\u9FFF\uF900-\uFAFF\u3000-\u303F\uFF00-\uFFEF]/u.test(ch);
+  const noFont = new Set(), notInZh = new Set(), sysDrawn = new Set(), emoji = new Set(); let needZh = false;
+  for (const ch of new Set(shown)) {
+    const c = ch.codePointAt(0);
+    if (/\s/u.test(ch) || c < 0x20 || inR(cov.base, c)) continue;
+    if (/\p{Extended_Pictographic}/u.test(ch) && c > 0xff) { emoji.add(ch); continue; }
+    if (isHan(ch)) { needZh = true; if (!inR(cov.zh, c)) notInZh.add(ch); continue; }
+    if (/[\p{L}\p{M}\p{N}]/u.test(ch)) noFont.add(ch); else sysDrawn.add(ch);
+  }
+  if (emoji.size) fail(`emoji on the card: ${[...emoji].join(' ')}. The card uses words only: take them out.`);
+  if (noFont.size) fail(`the kit's fonts have no letters for: ${[...noFont].slice(0, 30).join('')}. The card covers Latin, Vietnamese and Cyrillic letters and Simplified Chinese. For another script, make the card in English ("lang": "en") and tell the person, in their language, that the card does not have their script yet.`);
+  const lang = String(data.lang || 'en').toLowerCase(), other = 'Japanese, Korean and Traditional Chinese are not covered yet: make the card in English ("lang": "en") and tell the person, in their language, that the card does not have their script yet.';
+  if (/^(ja|ko)\b|^zh[-_](hant|tw|hk|mo)/.test(lang) || /[\u3040-\u30FF\u31F0-\u31FF\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F]/u.test(shown)) fail(other);
+  if (notInZh.size) fail(`not in the card's Chinese font (the 6,763 common Simplified Chinese characters, GB2312): ${[...notInZh].join('')}. In a Simplified Chinese card, use another word. ${other}`);
+  if (needZh && !fs.existsSync(new URL('assets/NotoSansSC-GB2312.woff2', import.meta.url)))
+    fail(`the card has Chinese text, and the Chinese font is not in the kit yet. In the folder that holds kit/, run: curl -fsSL {{BASE}}-kit-zh.tar.gz | tar -xz   (Windows: curl.exe -fsSL -o kit-zh.tar.gz {{BASE}}-kit-zh.tar.gz; tar -xzf kit-zh.tar.gz). Then render again.`);
+  if (sysDrawn.size) console.warn(`! drawn with a system font, not the card's: ${[...sysDrawn].join(' ')}. Check that they look right on the images.`);
+}
 
 // ── a browser ──
 function findBrowser() {

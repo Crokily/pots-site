@@ -1,0 +1,274 @@
+{
+ "_note": "O primeiro card semanal de uma pessoa (5 bots, 14–18 dez), em português, para ver o tom e o tamanho. Escreva o card da sua pessoa com a semana dela; não copie nenhuma linha daqui. Fora do inglês, o card é um recibo: substantivos e números, sem apelidos, sem piadas, sem trocadilho traduzido do inglês.",
+ "lang": "pt",
+ "owner": "@handle",
+ "dates": "14–18 dez",
+ "cost": {
+  "mode": "subscription",
+  "usd": 1634.85
+ },
+ "models": [
+  "Claude",
+  "ChatGPT",
+  "Gemini"
+ ],
+ "metrics": {
+  "actions": 29087,
+  "seconds": 15,
+  "agents": 510,
+  "peak": 29,
+  "peakTime": "sex 10:35",
+  "hands": 7,
+  "releases": 3,
+  "versions": "v0.9.6 → v0.9.8",
+  "prs": 25,
+  "fanout": 79,
+  "researchMins": 32,
+  "launches": 1,
+  "posts": 12,
+  "listings": 3,
+  "pages": 24,
+  "looks": 117,
+  "found": 68,
+  "offlineHours": 55,
+  "offlineAgents": 60,
+  "offlineActions": 3494,
+  "chats": 525,
+  "teamMessages": 51,
+  "heard": 711,
+  "posted": 0
+ },
+ "cover": {
+  "title": "Meus bots nesta semana",
+  "hero": {
+   "number": 29087,
+   "label": "ações no meu computador",
+   "pace": "uma a cada {seconds} segundos"
+  },
+  "rows": [
+   [
+    "{agents}",
+    "subagentes"
+   ],
+   [
+    "{peak}",
+    "rodando ao mesmo tempo",
+    "{peakTime}"
+   ],
+   [
+    "{hands}",
+    "vezes que precisaram de mim"
+   ]
+  ],
+  "scope": "5 bots · 1 computador",
+  "note": "ações = comandos, edições de arquivo, cliques e chamadas de API"
+ },
+ "receipt": {
+  "title": "Feito nesta semana",
+  "groups": [
+   {
+    "label": "Assistente pessoal",
+    "figure": "headphones",
+    "rows": [
+     [
+      1,
+      "app de legendas ao vivo no Mac, pronto em 24 min"
+     ],
+     [
+      1,
+      "conta na nuvem criada, com 2FA"
+     ],
+     [
+      1,
+      "jogo grátis da Epic resgatado"
+     ],
+     [
+      1,
+      "entrega do mercado acompanhada"
+     ],
+     [
+      1,
+      "preços comparados em 2 farmácias"
+     ],
+     [
+      1,
+      "roteiro da véspera de Natal"
+     ]
+    ]
+   },
+   {
+    "label": "Bot de dev",
+    "figure": "glasses",
+    "rows": [
+     [
+      "{releases}",
+      "versões do Pots, {versions}"
+     ],
+     [
+      "{prs}",
+      "PRs mergeados"
+     ],
+     [
+      1,
+      "bug no Windows: achado e corrigido antes do lançamento"
+     ],
+     [
+      1,
+      "bug no Firefox: reportado às 03:38, corrigido às 13:22"
+     ]
+    ],
+    "feature": [
+     "{fanout}",
+     "subagentes",
+     "numa só pesquisa · {researchMins} min"
+    ]
+   },
+   {
+    "label": "Bot de marketing",
+    "figure": "megaphone",
+    "rows": [
+     [
+      "{launches}",
+      "lançamento no Product Hunt"
+     ],
+     [
+      "{posts}",
+      "posts no X e no LinkedIn"
+     ],
+     [
+      "{listings}",
+      "novos catálogos que listam o Pots"
+     ],
+     [
+      1,
+      "bug no site: achado na checagem da manhã"
+     ]
+    ]
+   },
+   {
+    "label": "Assistente do time",
+    "figure": "plain",
+    "rows": [
+     [
+      1,
+      "planilha de feedback do time"
+     ],
+     [
+      1,
+      "ata de reunião"
+     ]
+    ]
+   },
+   {
+    "label": "Todos os bots",
+    "figure": "all",
+    "rows": [
+     [
+      "{pages}",
+      "páginas web para eu ler"
+     ],
+     [
+      "{looks}",
+      "checagens por conta própria → {found} com achados"
+     ]
+    ]
+   }
+  ]
+ },
+ "night": {
+  "title": "Enquanto eu dormia",
+  "timelines": [
+   [
+    "qui",
+    [
+     [
+      "03:38",
+      "Alguém reporta no GitHub: a instalação falha no Firefox"
+     ],
+     [
+      "04:21",
+      "O bot de dev vê o bug"
+     ],
+     [
+      "04:27",
+      "Reproduz no Firefox"
+     ],
+     [
+      "13:22",
+      "A correção sai na v0.9.8"
+     ]
+    ]
+   ],
+   [
+    "sex",
+    [
+     [
+      "08:00",
+      "Checagem da manhã do bot de marketing: o layout pula ao carregar"
+     ],
+     [
+      "08:08",
+      "Passa para o bot de dev"
+     ],
+     [
+      "08:25",
+      "Corrigido. Pergunta antes de publicar"
+     ],
+     [
+      "08:42",
+      "Minha primeira mensagem do dia"
+     ]
+    ]
+   ]
+  ],
+  "band": {
+   "title": "{offlineHours} horas offline",
+   "lead": "Nesse tempo:",
+   "lines": [
+    "{offlineAgents} subagentes,",
+    "{offlineActions} ações"
+   ]
+  },
+  "note": "offline = 6 horas ou mais entre minhas mensagens"
+ },
+ "people": {
+  "hands": {
+   "title": "Só precisaram de mim {hands} vezes",
+   "reasons": "5 senhas ou códigos 2FA, 1 verificação de idade, 1 CAPTCHA",
+   "stamp": "Menos de 6 minutos no total"
+  },
+  "title": "Meus 5 bots",
+  "crew": [
+   {
+    "figure": "glasses",
+    "role": "Bot de dev",
+    "name": "Bot de dev",
+    "stat": "{releases} versões, {prs} PRs mergeados"
+   },
+   {
+    "figure": "headphones",
+    "role": "Assistente pessoal",
+    "name": "Assistente pessoal",
+    "stat": "{chats} mensagens"
+   },
+   {
+    "figure": "megaphone",
+    "role": "Bot de marketing",
+    "name": "Bot de marketing",
+    "stat": "{launches} lançamento no PH, {posts} posts"
+   },
+   {
+    "figure": "plain",
+    "role": "Assistente do time",
+    "name": "Assistente do time",
+    "stat": "{teamMessages} mensagens do time respondidas"
+   },
+   {
+    "figure": "book",
+    "role": "Bot de investimentos",
+    "name": "Bot de investimentos",
+    "stat": "{heard} mensagens de grupo lidas, {posted} enviadas"
+   }
+  ]
+ }
+}
