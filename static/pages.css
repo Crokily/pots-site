@@ -119,6 +119,7 @@
 .card-shot{display:block;border-radius:clamp(12px,1.6vw,20px);overflow:hidden;box-shadow:var(--edge),var(--lift);transition:transform .3s var(--spring)}
 .card-shot:hover{transform:translateY(-3px)}
 .card-shot img{display:block;width:100%;height:auto}
+@media (max-width:600px){.card-shots{grid-template-columns:1fr}}
 .card-cap{margin-top:14px;text-align:center}
 .card-notes{display:grid;gap:10px;justify-items:center;text-align:center}
 .card-notes p{margin-inline:auto}
