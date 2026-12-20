@@ -359,6 +359,8 @@ if (myTimes.length && hi - myTimes.at(-1) >= OFFLINE_GAP) {
 if (!myTimes.length) warnings.push('offline: none of my messages found, so no offline hours.');
 const offline = { windows: windows.length, hours: Math.round(windows.reduce((a, w) => a + w.hours, 0)), actions: windows.reduce((a, w) => a + w.actions, 0),
   sub_agents: windows.reduce((a, w) => a + w.sub_agents, 0), messages_sent: windows.reduce((a, w) => a + w.messages_sent, 0), list: windows };
+if (offline.hours >= 0.9 * (hi - lo) / 3600e3)
+  warnings.push(`offline: ${offline.hours} of the week's ${Math.round((hi - lo) / 3600e3)} hours count as offline, from ${myTimes.filter((t) => t >= lo && t < hi).length} messages of mine. If they wrote to the bots this week under another name or on another chat app, add it: --me can be given more than once.`);
 // Mark journal lines that happened while I was offline.
 const offIv = []; for (let i = 0; i + 1 < myTimes.length; i++) if (myTimes[i + 1] - myTimes[i] >= OFFLINE_GAP) offIv.push([myTimes[i], myTimes[i + 1]]);
 if (myTimes.length) offIv.push([myTimes.at(-1), Infinity]);
