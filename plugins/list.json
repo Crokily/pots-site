@@ -1,9 +1,10 @@
 {
- "at": "2026-12-27T13:06:17.478Z",
+ "at": "2026-12-27T21:13:01.873Z",
  "builds": [
   "2026-12-27T06:38:44.076Z",
   "2026-12-27T11:43:30.840Z",
-  "2026-12-27T13:06:17.478Z"
+  "2026-12-27T13:06:17.478Z",
+  "2026-12-27T21:13:01.873Z"
  ],
  "plugins": [
   {
@@ -16,8 +17,8 @@
    "stars": 0,
    "version": null,
    "updated": "2026-12-27",
-   "commit": "3fb37daf0c773d7f387d56f0d89218d98624e9b0",
-   "image": "https://raw.githubusercontent.com/Crokily/pots-office/3fb37daf0c773d7f387d56f0d89218d98624e9b0/office.png"
+   "commit": "30e8311d68f59fa91ca13effc5c8f478cc904be1",
+   "image": "https://raw.githubusercontent.com/Crokily/pots-office/30e8311d68f59fa91ca13effc5c8f478cc904be1/office.png"
   },
   {
    "id": 1479514141,
