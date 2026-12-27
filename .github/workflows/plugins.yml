@@ -1,4 +1,5 @@
 # Find the GitHub repositories with the topic `pots-plugin` and commit the new list for pots.sh/plugins.
+# Then take the docs of pots.sh/docs from the Pots repository.
 # A routine of the bot Probe starts this every 30 minutes: the page promises "within the hour", and GitHub runs the hourly schedule of many repositories only about every 6 hours.
 name: Plugins
 
@@ -38,5 +39,29 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add plugins/list.json
           git commit -m 'Plugins: the list from GitHub'
+          git pull --rebase
+          git push
+
+      - uses: actions/checkout@v4
+        with:
+          repository: Crokily/pi-durable-bot
+          path: pots
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /docs/install.md
+            /docs/handbook/
+            /docs/media/setup-*
+
+      - name: Commit the docs, if they changed and the site still builds
+        run: |
+          set -euo pipefail
+          rm -rf docs
+          cp -r pots/docs docs
+          if [ -z "$(git status --porcelain docs)" ]; then exit 0; fi
+          node build.mjs --release
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs
+          git commit -m 'Docs: from the Pots repository'
           git pull --rebase
           git push
