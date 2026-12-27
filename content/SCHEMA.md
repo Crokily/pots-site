@@ -64,6 +64,10 @@ After them, 0 to 3 rows that matter for this rival.
 
 The words of `/plugins`; the plugins themselves come from `plugins/list.json`. `line` is what the button copies, with `{url}` for the repository. `copied` is what the button says after a click. `labels.checked` takes `{date}`. `code` works in every text, `**bold**` and `[links](https://…)` in the steps' texts.
 
+## Docs: `docs.json`
+
+The pages of `/docs`; their words are in `docs/`. `pages` is in reading order: `tab` puts a page in the row at the top, `note` is the label beside it, `next` the link at the end. A page without a `tab` is a workflow: its end links come from `back` and `next`. `folded` are the sections that start closed, by their anchor. In the Markdown, a code block with a language is a command and one without is a message for the bot; a quote whose paragraphs each start with a bold `Name:` is a chat; a table with one row of pictures is a row of screenshots.
+
 ## Plain files
 
 - `llms.txt`: served as `/llms.txt`.

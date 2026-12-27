@@ -3,8 +3,9 @@
 //   node build.mjs --release  the build to deploy: no noindex, robots.txt allows crawling
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { join, dirname } from 'node:path';
+import { join, dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Marked } from './vendor/marked.esm.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const RELEASE = process.argv.includes('--release');
@@ -416,6 +417,89 @@ ${c.make.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join('\n')}
   return { html: page({ slug: c.slug, title: c.title, description: c.description, body }), md };
 }
 
+/* ── the docs: the Markdown of docs/ in the Pots repository, copied here as it is ── */
+const webpSize = (path) => { const b = readFileSync(path); return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff]; }; // a lossy WebP
+function docs(c) {
+  const slugOf = new Map(c.pages.map((p) => [p.file, p.slug]));
+  const text = (tokens) => tokens.map((t) => (t.tokens ? text(t.tokens) : t.text ?? '')).join('');
+  const id = (s) => s.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ /g, '-'); // GitHub's, so that the same link works on both
+  const pages = c.pages.map((p) => {
+    const src = read('docs', p.file);
+    const url = (href, twin) => { // where a link in this file goes: a page or a picture here, else the file on GitHub
+      if (/^(?:https?:|mailto:|#)/.test(href)) return href;
+      const [path, hash] = href.split('#');
+      const file = posix.join(posix.dirname(p.file), path);
+      const here = slugOf.has(file) ? `/${slugOf.get(file)}${twin ? '.md' : ''}` : file.startsWith('media/') ? `/docs/${file}` : null;
+      return (here ? (twin ? SITE : '') + here : `${REPO}/blob/main/${posix.join('docs', file)}`) + (hash ? `#${hash}` : '');
+    };
+    const inline = (r, tokens) => r.parser.parseInline(tokens);
+    const md = new Marked({ tokenizer: { url() {} }, renderer: {
+      link({ href, tokens }) {
+        if (/^https:\/\/[^/]+\.example(?:\/|$)/.test(href)) return inline(this, tokens);
+        return `<a href="${esc(url(href))}">${inline(this, tokens)}</a>`;
+      },
+      image({ href, text: alt }) {
+        const [w, h] = webpSize(join(ROOT, 'docs', posix.join(posix.dirname(p.file), href)));
+        return `<img src="${esc(url(href))}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy">`;
+      },
+      code({ text: code, lang }) { // with a language it is a command; without one, a message for the bot
+        const what = lang ? ['command', c.copyCommand] : ['message', c.copyMessage];
+        return `<div class="doc-paste doc-paste-${what[0]}"><pre><code>${esc(code)}</code></pre><button type="button" data-copy="${esc(code).replace(/\n/g, '&#10;')}">${esc(what[1])}</button></div>`;
+      },
+      table({ header, rows }) {
+        const cells = (row) => row.map((cell) => inline(this, cell.tokens));
+        if (rows.length === 1 && rows[0].every((cell) => cell.tokens.length === 1 && cell.tokens[0].type === 'image')) {
+          return `<ol class="doc-shots">${rows[0].map((cell, i) => `<li><a href="${esc(url(cell.tokens[0].href))}" target="_blank"><span>${i + 1}. ${cells(header)[i]} ↗</span>${cells(rows[0])[i]}</a></li>`).join('')}</ol>`;
+        }
+        if (header[0].text === '#') {
+          return `<nav class="doc-walks" aria-label="Workflows">${rows.map(([n, name, when, runs]) => `<a href="${esc(url(name.tokens[0].href))}"><span class="doc-walk-n">${esc(n.text.padStart(2, '0'))}</span><span><b>${esc(text(name.tokens))}</b><span>${inline(this, when.tokens)}</span><small>${inline(this, runs.tokens)}</small></span><span aria-hidden="true">→</span></a>`).join('')}</nav>`;
+        }
+        return `<table><thead><tr>${cells(header).map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${cells(row).map((d) => `<td>${d}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+      },
+      blockquote({ tokens }) { // a chat when each paragraph starts with a name, such as **Bob:**
+        const says = tokens.filter((t) => t.type !== 'space');
+        const who = says.map((t) => (t.type === 'paragraph' && t.tokens[0].type === 'strong' ? /^(.+):$/.exec(t.tokens[0].text)?.[1] : null));
+        if (says.length < 2 || !who.every(Boolean)) return `<blockquote>${this.parser.parse(tokens)}</blockquote>`;
+        return `<div class="doc-chat">${says.map((t, i) => `<p${who[i] === 'You' ? ' class="mine"' : ''}>${inline(this, t.tokens)}</p>`).join('')}</div>`;
+      },
+    } });
+    const [head, ...blocks] = md.lexer(src).filter((t) => t.type !== 'space');
+    if (head?.depth !== 1 || blocks[0]?.type !== 'paragraph') throw new Error(`docs/${p.file}: it must start with its title and a paragraph`);
+    const lead = blocks.shift();
+    const parts = [];
+    let intro = [];
+    for (const t of blocks) {
+      if (t.type === 'heading' && t.depth === 2) parts.push({ id: id(text(t.tokens)), title: md.parser([{ ...t, type: 'text' }]), blocks: [] });
+      else (parts.at(-1)?.blocks ?? intro).push(t);
+    }
+    const title = text(head.tokens).replace(/^\d+\. /, '');
+    return { ...p, md, src, url, title, name: title.split(': ')[0], lead, intro, parts };
+  });
+  for (const f of c.folded) if (!pages.some((p) => p.parts.some((s) => s.id === f))) throw new Error('content/docs.json: no section ' + f);
+  return pages.map((p, i) => {
+    const html = (blocks) => p.md.parser(blocks);
+    const last = p.tab ? [[pages[i + 1], p.next]]
+      : [[pages.find((x) => x.file === 'handbook/README.md'), c.back], ...(pages[i + 1] ? [[pages[i + 1], c.next.replace('{title}', pages[i + 1].title)]] : [])];
+    const body = `<article class="doc">
+  <header class="doc-top">
+    <span class="pots" data-pots data-greet></span>
+    <nav class="crumbs" aria-label="Docs">${pages.filter((x) => x.tab).map((x) => `<a href="/${x.slug}"${x === p ? ' aria-current="page"' : ''}>${esc(x.tab)}</a>`).join('')}${p.note ? `<span>${esc(p.note)}</span>` : ''}</nav>
+    <h1>${esc(p.name)}</h1>
+    ${html([p.lead]).replace('<p>', '<p class="doc-lead">')}  </header>
+${p.intro.length ? `  <div class="doc-intro">${html(p.intro)}</div>\n` : ''}${p.parts.map((s) => (c.folded.includes(s.id)
+    ? `  <details class="doc-fold" id="${s.id}"><summary><h2>${s.title}</h2></summary>${html(s.blocks)}</details>`
+    : `  <section class="doc-part" id="${s.id}"><h2 class="pg-h2">${s.title}</h2>${html(s.blocks)}</section>`)).join('\n')}
+  <nav class="doc-last" aria-label="More docs">${last.map(([to, words]) => `<a href="/${to.slug}">${esc(words)}</a>`).join('')}</nav>
+</article>`;
+    const anchors = new Set(p.parts.map((s) => s.id));
+    for (const [, hash] of body.matchAll(/href="#([^"]+)"/g)) if (!anchors.has(hash)) throw new Error(`docs/${p.file}: no section #${hash}`);
+    const description = text(p.lead.tokens);
+    const trail = [['Pots', '/'], ...(p.tab ? [] : [[pages.find((x) => x.file === 'handbook/README.md').name, '/docs/handbook']]), [p.name, `/${p.slug}`]];
+    return { slug: p.slug, html: page({ slug: p.slug, title: /Pots/.test(p.title) ? p.title : `${p.title} · Pots`, description, body, jsonld: [breadcrumb(trail)] }),
+      md: p.src.replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${p.url(href, true)})`) };
+  });
+}
+
 /* ── build ── */
 rmSync(join(ROOT, 'dist'), { recursive: true, force: true });
 cpSync(join(ROOT, 'static'), join(ROOT, 'dist'), { recursive: true });
@@ -426,13 +510,17 @@ home = home.replace(/<meta name="robots" content="noindex">\n?/, RELEASE ? '' : 
 out('index.html', home);
 
 const paths = ['/'];
+const MAKE = { compare, hub, agents, card, plugins, docs };
 for (const c of CONTENT) {
-  const r = c.type === 'compare' ? compare(c) : c.type === 'hub' ? hub(c) : c.type === 'agents' ? agents(c) : c.type === 'card' ? card(c) : c.type === 'plugins' ? plugins(c) : null;
-  if (!r) throw new Error(c.slug + ': unknown type ' + c.type);
-  out(`${c.slug}.html`, r.html); // Pages serves /slug from slug.html with no redirect
-  out(`${c.slug}.md`, r.raw ? r.md : `${r.md.trimEnd()}\n\n${NOCOIN_MD}\n`);
-  paths.push('/' + c.slug);
+  if (!MAKE[c.type]) throw new Error(c.slug + ': unknown type ' + c.type);
+  for (const r of [MAKE[c.type](c)].flat()) {
+    const slug = r.slug ?? c.slug;
+    out(`${slug}.html`, r.html); // Pages serves /slug from slug.html with no redirect
+    out(`${slug}.md`, r.raw ? r.md : `${r.md.trimEnd()}\n\n${NOCOIN_MD}\n`);
+    paths.push('/' + slug);
+  }
 }
+cpSync(join(ROOT, 'docs', 'media'), join(ROOT, 'dist', 'docs', 'media'), { recursive: true });
 // The weekly card's kit, which a bot downloads (see /card.md): pots.sh/card-kit.tar.gz, one folder named kit.
 // A card in Chinese also fetches pots.sh/card-kit-zh.tar.gz (the Chinese font, 2 MB), which unpacks into the same kit/assets.
 const withBase = (p, data) => (p === 'SKILL.md' || p === 'render.mjs' ? Buffer.from(data.toString('utf8').replaceAll('{{BASE}}', CARD_BASE)) : data);

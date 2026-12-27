@@ -1,0 +1,16 @@
+{
+  "type": "docs",
+  "folded": ["a-mac-such-as-a-new-mac-mini", "a-windows-pc", "a-rented-server-vps"],
+  "copyCommand": "Copy",
+  "copyMessage": "Copy message",
+  "back": "← All workflows",
+  "next": "Next: {title} →",
+  "pages": [
+    { "file": "install.md", "slug": "docs/install", "tab": "Install Pots", "next": "Next: four workflows for your first day →" },
+    { "file": "handbook/README.md", "slug": "docs/handbook", "tab": "Team handbook", "note": "4 workflows for your first day", "next": "Start with meeting notes →" },
+    { "file": "handbook/01-meeting-notes.md", "slug": "docs/handbook/meeting-notes", "note": "Workflow 1 of 4" },
+    { "file": "handbook/02-weekly-report.md", "slug": "docs/handbook/weekly-report", "note": "Workflow 2 of 4" },
+    { "file": "handbook/03-watch-a-page.md", "slug": "docs/handbook/watch-a-page", "note": "Workflow 3 of 4" },
+    { "file": "handbook/04-morning-list.md", "slug": "docs/handbook/morning-list", "note": "Workflow 4 of 4" }
+  ]
+}

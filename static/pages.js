@@ -101,6 +101,15 @@
     if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', function () { i.remove(); });
   });
 
+  /* a link to a part that is closed opens it (/docs/install) */
+  function unfold(hash) {
+    var part = hash.length > 1 && d.getElementById(hash.slice(1));
+    if (part && part.tagName === 'DETAILS' && !part.open) { part.open = true; part.scrollIntoView(); }
+  }
+  $$('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function () { unfold(a.hash); }); });
+  addEventListener('hashchange', function () { unfold(location.hash); });
+  unfold(location.hash);
+
   /* copy buttons */
   // The install line for this computer: PowerShell's on Windows.
   if (/Windows/.test(navigator.userAgent)) $$('[data-copy-win]').forEach(function (b) {
