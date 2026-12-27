@@ -1,10 +1,24 @@
 {
- "at": "2026-12-27T11:43:30.840Z",
+ "at": "2026-12-27T13:06:17.478Z",
  "builds": [
   "2026-12-27T06:38:44.076Z",
-  "2026-12-27T11:43:30.840Z"
+  "2026-12-27T11:43:30.840Z",
+  "2026-12-27T13:06:17.478Z"
  ],
  "plugins": [
+  {
+   "id": 1513764353,
+   "repo": "Crokily/pots-office",
+   "name": "pots-office",
+   "by": "Crokily",
+   "url": "https://github.com/Crokily/pots-office",
+   "text": "A pixel office where you can see what your Pots bots are doing. A demo, made for fun.",
+   "stars": 0,
+   "version": null,
+   "updated": "2026-12-27",
+   "commit": "3fb37daf0c773d7f387d56f0d89218d98624e9b0",
+   "image": "https://raw.githubusercontent.com/Crokily/pots-office/3fb37daf0c773d7f387d56f0d89218d98624e9b0/office.png"
+  },
   {
    "id": 1479514141,
    "repo": "Crokily/pi-agy",
