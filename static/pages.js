@@ -96,6 +96,11 @@
     });
   }, 520);
 
+  /* a plugin's picture that does not load gives way to the plugin's name */
+  $$('.pl-pic img').forEach(function (i) {
+    if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', function () { i.remove(); });
+  });
+
   /* copy buttons */
   // The install line for this computer: PowerShell's on Windows.
   if (/Windows/.test(navigator.userAgent)) $$('[data-copy-win]').forEach(function (b) {
@@ -106,7 +111,7 @@
   $$('[data-copy]').forEach(function (b) {
     var lab = b.querySelector('.cmd-c,.cp-l') || b, old = lab.textContent, t = 0;
     b.addEventListener('click', function () {
-      function done() { b.classList.add('is-copied'); lab.textContent = 'copied'; clearTimeout(t); t = setTimeout(function () { b.classList.remove('is-copied'); lab.textContent = old; }, 1500); }
+      function done() { b.classList.add('is-copied'); lab.textContent = b.dataset.copied || 'copied'; clearTimeout(t); t = setTimeout(function () { b.classList.remove('is-copied'); lab.textContent = old; }, b.dataset.copied ? 4000 : 1500); }
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.copy).then(done, function () {});
       else {
         var ta = d.createElement('textarea'); ta.value = b.dataset.copy; ta.style.cssText = 'position:fixed;left:-9999px;top:0';

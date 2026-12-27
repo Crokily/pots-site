@@ -1,0 +1,29 @@
+{
+  "type": "plugins",
+  "slug": "plugins",
+  "title": "Pots plugins your bot installs for you",
+  "description": "Apps, skills and tools people made for Pots, the open-source Grok Bot without the app. Send your bot one message: it reads the code, then installs it.",
+  "h1": ["Plugins for Pots.", "Your bot installs them."],
+  "claim": "Find one you like and send its message to your bot, in the chat you already use. Your bot reads the code, asks you first if something looks risky, and sets it up.",
+  "line": "Install this Pots plugin for me: {url}\nRead its code first. If you find a risk, tell me before you install it.",
+  "copy": "Copy message for your bot",
+  "copied": "Copied. Send it to your bot.",
+  "labels": { "checked": "We checked it {date}", "changed": "changed since", "ours": "Made by us", "unchecked": "Not checked" },
+  "yours": { "title": "Made something for Pots?", "text": "Add the topic `pots-plugin` to its GitHub repo. It shows up here within the hour.", "more": "How to make one ↓" },
+  "warning": {
+    "strong": "Unless it says “Made by us”, a plugin is someone else's work, not part of Pots.",
+    "text": "New ones are listed automatically, before we check them. A plugin can do anything your bot can do on your computer, and read its chats. Your bot reads the code first, but it can miss things, so install only what you trust. “We checked it” means we read the code as it was that day, looking for malware and for ways your chats could leak. If we find a bad one, we take it down.",
+    "links": [
+      { "label": "Report a plugin", "url": "https://github.com/Crokily/pi-durable-bot/issues/new" },
+      { "label": "Report a security problem in private", "url": "https://github.com/Crokily/pi-durable-bot/security/advisories/new" }
+    ]
+  },
+  "make": {
+    "title": "Make your own",
+    "steps": [
+      { "title": "Build it in your own repo", "text": "An app or web page to watch your bots, a skill, an MCP server, or support for another model. Your bot can help you build it. [How each kind works](https://github.com/Crokily/pi-durable-bot/blob/main/docs/plugins.md)" },
+      { "title": "Add the topic `pots-plugin`", "text": "On your repo's page, click the gear next to **About** and type it under **Topics**. Your About text becomes the description here, so say what the plugin does for people. The first screenshot in your README becomes the image." },
+      { "title": "See it here within the hour", "text": "Your name is on it, and the code stays in your repo. Show it in [our Discord](https://discord.gg/xuEDHaRts3) too, so people hear about it. To take it off the page, remove the topic." }
+    ]
+  }
+}

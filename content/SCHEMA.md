@@ -60,6 +60,10 @@ After them, 0 to 3 rows that matter for this rival.
 }
 ```
 
+## Plugins page: `plugins.json`
+
+The words of `/plugins`; the plugins themselves come from `plugins/list.json`. `line` is what the button copies, with `{url}` for the repository. `copied` is what the button says after a click. `labels.checked` takes `{date}`. `code` works in every text, `**bold**` and `[links](https://…)` in the steps' texts.
+
 ## Plain files
 
 - `llms.txt`: served as `/llms.txt`.

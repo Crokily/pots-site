@@ -349,6 +349,71 @@ function tarGz(dir, top, edit) {
   return gzipSync(Buffer.concat(parts), { level: 9 });
 }
 
+/* ── plugins: what people made for Pots, from plugins/collect.mjs ── */
+const plain = (s) => s.replace(/[\\`*_[\]<>#|]/g, '\\$&'); // an author's words, with no Markdown of their own
+const inline = (s) => rich(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2">$1</a>');
+function plugins(c) {
+  const { hidden, checked, texts } = JSON.parse(read('plugins', 'notes.json'));
+  const isOurs = (p) => p.by === 'Crokily';
+  const { at, plugins: found } = JSON.parse(read('plugins', 'list.json'));
+  const shown = found.filter((p) => !hidden.includes(p.id));
+  const day = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'short', ...(iso.slice(0, 4) === at.slice(0, 4) ? {} : { year: 'numeric' }), timeZone: 'UTC' });
+  const list = [...shown.filter((p) => !isOurs(p)), ...shown.filter(isOurs)];
+  const label = (p) => {
+    const check = checked[p.repo];
+    if (check) return ['ok', c.labels.checked.replace('{date}', day(check.date)) + (check.commit === p.commit ? '' : `, ${c.labels.changed}`)];
+    return isOurs(p) ? ['ours', c.labels.ours] : ['', c.labels.unchecked];
+  };
+  const line = (p) => c.line.replace('{url}', p.url);
+  const facts = (p) => [`by ${p.by}`, `updated ${day(p.updated)}`, ...(p.stars ? [`★ ${p.stars}`] : [])].join(' · ');
+  const item = (p) => `<li class="pl">
+      <a class="pl-pic" href="${esc(p.url)}" tabindex="-1" aria-hidden="true"><span>${esc(p.name)}</span>${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</a>
+      <h3><a href="${esc(p.url)}">${esc(p.name)}</a></h3>
+      <p class="pl-label ${label(p)[0]}">${esc(label(p)[1])}</p>
+      <p class="pl-facts">${esc(facts(p))}</p>
+      <p class="pl-text">${esc(p.text)}</p>
+      <button class="btn btn-ink" type="button" data-copy="${esc(line(p)).replace(/\n/g, '&#10;')}" data-copied="${esc(c.copied)}">${esc(c.copy)}</button>
+    </li>`;
+  const body = `<section class="pg-hero"><div class="wrap">
+    <span class="pots" data-pots data-greet data-look=".pg-h1 .h-b"></span>
+    ${h1(c.h1)}
+    <p class="pg-claim">${rich(c.claim)}</p>
+  </div></section>
+<div class="pg pg-wide">
+  <section aria-label="Plugins">
+    <ul class="pls">${list.map(item).join('')}
+      <li class="pl pl-yours"><h3>${esc(c.yours.title)}</h3><p class="pl-text">${rich(c.yours.text)}</p><a href="#make">${esc(c.yours.more)}</a></li></ul>
+    <p class="pl-warning"><b>${esc(c.warning.strong)}</b> ${rich(c.warning.text)}</p>
+    <p class="pl-report">${c.warning.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</p>
+  </section>
+  <section id="make"><h2 class="pg-h2">${esc(c.make.title)}</h2>
+    <ol class="steps">${c.make.steps.map((s) => `<li><b>${rich(s.title)}</b><p>${inline(s.text)}</p></li>`).join('')}</ol></section>
+</div>`;
+  const md = `# ${c.h1.join(' ')}
+
+${c.claim}
+
+**${c.warning.strong}** ${c.warning.text}
+
+${c.warning.links.map((l) => `[${l.label}](${l.url})`).join(' · ')}
+
+${list.map((p) => `## [${p.name}](${p.url})
+
+${label(p)[1]} · ${facts(p)}
+
+${texts[p.repo] ?? (p.text ? `Its author says: ${plain(p.text)}` : '')}
+
+The message for your bot:
+
+> ${line(p).replace(/\n/g, '\n> ')}`).join('\n\n')}
+
+## ${c.make.title}
+
+${c.make.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.text}`).join('\n')}
+`;
+  return { html: page({ slug: c.slug, title: c.title, description: c.description, body }), md };
+}
+
 /* ── build ── */
 rmSync(join(ROOT, 'dist'), { recursive: true, force: true });
 cpSync(join(ROOT, 'static'), join(ROOT, 'dist'), { recursive: true });
@@ -360,7 +425,7 @@ out('index.html', home);
 
 const paths = ['/'];
 for (const c of CONTENT) {
-  const r = c.type === 'compare' ? compare(c) : c.type === 'hub' ? hub(c) : c.type === 'agents' ? agents(c) : c.type === 'card' ? card(c) : null;
+  const r = c.type === 'compare' ? compare(c) : c.type === 'hub' ? hub(c) : c.type === 'agents' ? agents(c) : c.type === 'card' ? card(c) : c.type === 'plugins' ? plugins(c) : null;
   if (!r) throw new Error(c.slug + ': unknown type ' + c.type);
   out(`${c.slug}.html`, r.html); // Pages serves /slug from slug.html with no redirect
   out(`${c.slug}.md`, r.raw ? r.md : `${r.md.trimEnd()}\n\n${NOCOIN_MD}\n`);

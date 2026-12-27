@@ -1,0 +1,41 @@
+# Every hour, find the GitHub repositories with the topic `pots-plugin` and commit the new list for pots.sh/plugins.
+name: Plugins
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugins
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find the plugins
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node plugins/collect.mjs
+
+      - name: Commit the list, if it is new and the site still builds
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain plugins/list.json)" ]; then exit 0; fi
+          node build.mjs --release
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add plugins/list.json
+          git commit -m 'Plugins: the list from GitHub'
+          git pull --rebase
+          git push
