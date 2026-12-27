@@ -92,10 +92,10 @@ Sign in with the subscription you have (ChatGPT, Claude, Google AI Pro, GitHub C
 | Source code | Open, MIT | Closed |
 | Where it runs | Any machine you choose | The maker's cloud; optional local execution |
 | Model | Any: your subscription, 40+ providers, or a local model | The maker picks per task; no model picker |
-| Where you talk to it | Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more) | Desktop, mobile, Apple Watch, X; Slack and Teams for Team Bots |
+| Where you talk to it | Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more) | Desktop, mobile, Apple Watch, X, iMessage, Slack, Teams (Team Bots), and calls |
 | Your data | On your machine, in each bot's folder | On the maker's cloud |
 
-Grok Bot as SpaceXSI describes it in public, checked 2026-12-14. Sources and the full comparison: [Pots vs Grok Bot](https://pots.sh/grok-bot-alternative.md).
+Grok Bot as SpaceXSI describes it in public, checked 2026-12-28. Sources and the full comparison: [Pots vs Grok Bot](https://pots.sh/grok-bot-alternative.md).
 
 More comparisons: [OpenAI dots](https://pots.sh/openai-dots-alternative.md) · [Claude Duet](https://pots.sh/claude-duet-alternative.md) · [Claude Tag](https://pots.sh/claude-tag-alternative.md) · [Meta Muse](https://pots.sh/meta-muse-alternative.md) · [all alternatives](https://pots.sh/alternatives.md)
 

@@ -2,69 +2,77 @@
   "type": "compare",
   "slug": "grok-bot-alternative",
   "rival": "Grok Bot",
-  "maker": "SpaceXSI (formerly xAI)",
+  "maker": "SpaceXSI",
   "title": "Grok Bot alternative: pi-durable-bot (Pots), open source",
-  "description": "The open-source Grok Bot alternative: the full personal agent, right inside the chat apps you already use, on the AI subscription you already pay for. MIT-licensed, on any machine you choose.",
-  "checked": "2026-12-14",
+  "description": "The open-source Grok Bot alternative: the full personal agent, right inside the chat apps you already use, on the AI subscription you already pay for.",
+  "checked": "2026-12-28",
   "h1": ["The open-source", "Grok Bot alternative."],
-  "claim": "An AI coworker that acts on its own and does the work on its own computer.",
-  "answer": "pi-durable-bot (Pots) is an open-source AI coworker that decides when to act and works on its own computer. Grok Bot is SpaceXSI's closed service of always-on AI teammates on the maker's cloud. The difference: Pots runs on any machine you choose, with any model, and its code is yours.",
+  "claim": "Like Grok Bot, AI teammates your whole team hands work to in its chat. Pots listens to the whole channel and speaks up only when it should, on the AI plan you already pay for and a computer you own.",
+  "answer": "pi-durable-bot (Pots) is an open-source AI coworker in your team's chat that works on a computer you choose. Grok Bot is SpaceXSI's closed service of AI teammates on the maker's cloud, in its own apps, X, iMessage, Slack and Microsoft Teams. The difference: Pots runs on the AI plan you already pay for and reads the whole channel to find its job; Grok Bot is hosted, with nothing to run, and each person reaches their own Bot in Slack by tagging @Bot.",
   "rivalIs": {
-    "text": "Grok Bot, from SpaceXSI (formerly xAI), is a team of always-on AI teammates. A user's Bots share one cloud computer, sign in to your tools, and come back to you when they need approval. Use them in the Grok Bot apps, including group chats, or on X. Team Bots also work in Slack and Teams.",
+    "text": "Grok Bot, from SpaceXSI, gives each user a set of AI teammates that share a cloud computer and can hand work to one another. Reach them in the Grok Bot apps, X Chat or iMessage (direct and group chats). In Slack, tag or DM @Bot to reach your own Bot. Shared Team Bots have their own Slack app and also work in Microsoft Teams.",
     "sources": [
       { "label": "Introducing Grok Bot", "url": "https://grok.com/news/introducing-grok-bot" },
       { "label": "How Grok Bot works", "url": "https://docs.grok.com/grok-bot/how-grok-bot-works" },
       { "label": "Grok Bot FAQ", "url": "https://docs.grok.com/grok-bot/faq" },
       { "label": "Grok Bot product page", "url": "https://grok.com/product/bot" },
-      { "label": "Group chats", "url": "https://docs.grok.com/grok-bot/chat-and-collaboration#start-a-group-chat" }
+      { "label": "Group chats", "url": "https://docs.grok.com/grok-bot/chat-and-collaboration#start-a-group-chat" },
+      { "label": "Grok Bot in Slack", "url": "https://docs.grok.com/grok-bot/slack" },
+      { "label": "Team Bots", "url": "https://docs.grok.com/grok-bot/team-bots" },
+      { "label": "Grok Bot in iMessage (announcement)", "url": "https://x.com/bot/status/2135437161763844393" }
     ]
   },
   "table": {
-    "note": "Grok Bot cells: SpaceXSI's public pages, checked 2026-12-14. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "Grok Bot cells: SpaceXSI's public pages. Checked 2026-12-28; Pots v0.9.13. Bots keep their logs on your computer. If you choose a hosted model or judge, Pots sends its requests to that provider.",
     "rows": [
       { "label": "Source code", "pots": "Open, MIT", "rival": "Closed" },
-      { "label": "Where it runs", "pots": "Any machine you choose", "rival": "The maker's cloud; optional local execution" },
-      { "label": "Model", "pots": "Any: your subscription, 40+ providers, or a local model", "rival": "The maker picks per task; no model picker" },
-      { "label": "Where you talk to it", "pots": "Any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)", "rival": "Desktop, mobile, Apple Watch, X; Slack and Teams for Team Bots" },
-      { "label": "Your data", "pots": "On your machine, in each bot's folder", "rival": "On the maker's cloud" },
+      { "label": "Where it runs", "pots": "Your Mac, Windows or Linux computer or VM", "rival": "The maker's cloud; optional local execution" },
+      { "label": "Model", "pots": "Any: your subscription (Claude, ChatGPT and more), an API key from 40+ providers, or a local model", "rival": "The maker picks per task; no model picker" },
+      { "label": "Where you talk to it", "pots": "Slack, Discord, Telegram, Feishu/Lark (including document comments), WeChat, email, Microsoft Teams (preview), Google Meet calls (preview), and more", "rival": "Desktop, mobile, Apple Watch, X, iMessage (DMs and groups), Slack, Teams (Team Bots), and calls on eligible plans" },
+      { "label": "Your data", "pots": "Bot logs and memory on your machine", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Plugins, MCP servers and settings" },
-      { "label": "Messages that do not mention it", "pots": "Yes. It decides if they are its job", "rival": "In app group chats; Slack/Teams routines" },
+      { "label": "Messages that do not mention it", "pots": "Yes. It decides if they are its job", "rival": "Slack: tag @Bot to start work; Team Bots can follow threads. Slack and Teams routines can trigger on untagged messages" },
+      { "label": "Several bots in one channel", "pots": "Yes. Each has its own Slack app and job, and they hear each other", "rival": "In Slack, each person reaches their own Bot through @Bot; Team Bots have their own Slack apps" },
       { "label": "Asks before it acts", "pots": "Before payments", "rival": "Auto Review asks when needed; on by default" },
-      { "label": "Price", "pots": "Free (MIT). You bring the machine and the model", "rival": "Premium from USD 30/month; credits for extra use" }
+      { "label": "Price", "pots": "Pots itself is MIT. You bring the computer and the AI plan", "rival": "Premium USD 30 monthly (USD 300 annually); Team from USD 30 per seat monthly. Top-ups beyond weekly usage" }
     ]
   },
   "pickRival": [
-    "You want a hosted service with no server to run.",
-    "You want its desktop and phone apps, and X.",
-    "You want to teach it a task by showing it once.",
-    "Your company needs admin controls such as network and approval rules."
+    "You want it hosted, with nothing to run, and each person's own Bot a tag away in Slack.",
+    "You want it in iMessage, X or its own apps, including Apple Watch.",
+    "You want it to take notes and send a recap from Google Meet, Zoom or Teams, on an eligible plan.",
+    "You want team controls for things like network access and approvals."
   ],
   "pickPots": [
-    "You want the code, and to change the agent itself.",
-    "You want it on a machine you choose.",
-    "You want any model, including a local one.",
-    "You want it in any channel (Slack, Discord, Telegram, Feishu/Lark, WeChat, and more)."
+    "You already pay for Claude, ChatGPT or another AI plan and want the work done on it.",
+    "You want it to read the whole channel and speak up when a message is its job.",
+    "You want several bots, each with its own job, that hear each other in one channel (Slack, Discord, Feishu/Lark).",
+    "You want it on a computer you own, with the code under MIT."
   ],
   "peers": {
-    "intro": "Open-source projects whose GitHub description names Grok Bot, found on 2026-11-10. We have not tested them.",
+    "intro": "Open-source projects whose GitHub description names Grok Bot, checked on 2026-12-28. We have not tested them.",
     "items": [
       { "name": "milind-soni/OpenMausBot", "url": "https://github.com/milind-soni/OpenMausBot", "note": "Apache-2.0." },
-      { "name": "HarnessMD/munder-difflin", "url": "https://github.com/HarnessMD/munder-difflin", "note": "MIT. Names dots, bots and muses." },
+      { "name": "HarnessMD/munder-difflin", "url": "https://github.com/HarnessMD/munder-difflin", "note": "MIT." },
       { "name": "elie222/rakazo", "url": "https://github.com/elie222/rakazo", "note": "Apache-2.0." },
-      { "name": "Anil-matcha/open-duet", "url": "https://github.com/Anil-matcha/open-duet", "note": "Apache-2.0. Also names Duet, dots and Muse." },
+      { "name": "Anil-matcha/suparagent", "url": "https://github.com/Anil-matcha/suparagent", "note": "Apache-2.0. Also names Duet, dots and Muse." },
       { "name": "modelflare-ai/AnyModelBot", "url": "https://github.com/modelflare-ai/AnyModelBot", "note": "MIT. Also names dots and Duet." },
       { "name": "leepokai/Codync", "url": "https://github.com/leepokai/Codync", "note": "Apache-2.0. Also names Muse and dots." },
-      { "name": "najmuzzaman-mohammad/gawkbot", "url": "https://github.com/najmuzzaman-mohammad/gawkbot", "note": "License not detected." },
       { "name": "rome-os/rome", "url": "https://github.com/rome-os/rome", "note": "MIT. Also names Muse." },
       { "name": "wolfqing/OpenSuperBot", "url": "https://github.com/wolfqing/OpenSuperBot", "note": "MIT." }
     ]
   },
   "faq": [
-    { "q": "Is Grok Bot open source?", "a": "No. SpaceXSI's pages offer no source code or self-hosted version; its open-source Grok Build is a different product." },
+    { "q": "Is Grok Bot open source?", "a": "No. SpaceXSI offers no source code or self-hosted version of Grok Bot. The open-source Grok Build terminal tool is separate." },
+    { "q": "Does Grok Bot work in Slack?", "a": "Yes. A team admin adds the @Bot app once. When you link your account, tag @Bot in a thread or DM it and your own Bot answers. Shared Team Bots on Team or Enterprise plans have their own Slack apps. Each Pots bot joins Slack as its own Slack app." },
+    { "q": "Does Grok Bot read Slack messages that do not tag it?", "a": "In Slack, tag @Bot or a Team Bot to give it work. Team Bots keep replying in a thread they joined, and a Slack routine can trigger on any message, which spends usage in a busy channel. Pots can read the whole channel and decide whether a message is its job." },
+    { "q": "Does Grok Bot work in iMessage?", "a": "Yes. SpaceXSI announced that you can text your Bot directly or add it to an iMessage group chat." },
+    { "q": "Does Grok Bot take initiative?", "a": "Yes. Its primary Bot checks connected apps for work it could take on and offers to do it. A Pots bot can pick up work you want done without waiting for you to ask, using the apps and files on its own computer." },
+    { "q": "Can Grok Bot and Pots join calls?", "a": "Grok Bot joins Google Meet, Zoom and Microsoft Teams on eligible plans. It listens, takes notes, and answers in the meeting chat. Google Meet support in Pots is a preview: talk to the bot in the call, ask it to present, or write to it in the meeting chat. Pots records by default; tell everyone before it joins." },
     { "q": "Which model does Grok Bot use?", "a": "Grok Bot picks it per task, from SpaceXSI or a third-party provider, and does not show which. Pots uses the model you choose." },
-    { "q": "Can Pots use my Grok subscription?", "a": "Yes. `pots login` can sign in with a subscription you already pay for, Grok among them." },
-    { "q": "Is Pots free?", "a": "Yes. Pots is MIT-licensed; you bring the machine and the model." },
-    { "q": "Is Pots affiliated with SpaceXSI or xAI?", "a": "No. The other products as their makers described them in public, checked 2026-12-14; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them." }
+    { "q": "Can Pots use my Grok subscription?", "a": "Yes, for your own bot: use `pots login` to sign in with your own supported Grok subscription." },
+    { "q": "What does Pots cost?", "a": "Pots is MIT-licensed, with no Pots plan or credits to buy. You bring the computer and the AI plan. A judge for group chats, such as Jev, is billed by its provider, or you run a local one. For a shared bot, use an API key or a local model; eligible Claude Team plans include monthly API credits, while ChatGPT Business does not include API usage." },
+    { "q": "Is Pots affiliated with SpaceXSI or xAI?", "a": "No. Grok Bot as its maker described it in public, checked 2026-12-28; it may have changed since. Grok Bot is a product of SpaceXSI. pi-durable-bot is not affiliated with it." }
   ],
   "sources": [
     { "label": "Grok Bot product page", "url": "https://grok.com/product/bot" },
@@ -82,6 +90,20 @@
     { "label": "Get started", "url": "https://docs.grok.com/grok-bot/get-started" },
     { "label": "Team Bots", "url": "https://docs.grok.com/grok-bot/team-bots" },
     { "label": "Computer and apps", "url": "https://docs.grok.com/grok-bot/computer-and-apps" },
-    { "label": "Approvals, security and privacy", "url": "https://docs.grok.com/grok-bot/approvals-security-and-privacy" }
+    { "label": "Approvals, security and privacy", "url": "https://docs.grok.com/grok-bot/approvals-security-and-privacy" },
+    { "label": "Grok Bot in Slack", "url": "https://docs.grok.com/grok-bot/slack" },
+    { "label": "Create and share a Team Bot (Slack)", "url": "https://docs.grok.com/grok-bot/create-a-team-bot#add-it-to-slack" },
+    { "label": "Plans and seat prices", "url": "https://docs.grok.com/x-subscription/pricing" },
+    { "label": "Slack announcement", "url": "https://x.com/bot/status/2135075913108783477" },
+    { "label": "Pots v0.9.13", "url": "https://github.com/Crokily/pi-durable-bot/releases/tag/v0.9.13" },
+    { "label": "Pots channels", "url": "https://github.com/Crokily/pi-durable-bot/blob/v0.9.13/docs/channels.md" },
+    { "label": "Claude Team API credits", "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans" },
+    { "label": "ChatGPT Business and API billing", "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview" },
+    { "label": "Grok Bot in Microsoft Teams", "url": "https://docs.grok.com/grok-bot/microsoft-teams" },
+    { "label": "Admin controls", "url": "https://docs.grok.com/grok-bot/teams-and-enterprises" },
+    { "label": "When Grok Bot takes initiative", "url": "https://docs.grok.com/grok-bot/initiative" },
+    { "label": "Grok Bot in iMessage (announcement)", "url": "https://x.com/bot/status/2135437161763844393" },
+    { "label": "Grok Bot in meetings", "url": "https://docs.grok.com/grok-bot/meetings" },
+    { "label": "Pots in Google Meet", "url": "https://github.com/Crokily/pi-durable-bot/blob/v0.9.13/docs/meetings.md" }
   ]
 }

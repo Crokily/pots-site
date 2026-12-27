@@ -10,7 +10,8 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const RELEASE = process.argv.includes('--release');
 const SITE = 'https://pots.sh';
 const REPO = 'https://github.com/Crokily/pi-durable-bot';
-const LEGAL = 'The other products as their makers described them in public, checked 2026-12-14; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them.';
+// the not-affiliated line under each comparison page, with that page's check date
+const LEGAL = (checked) => `The other products as their makers described them in public, checked ${checked}; they may have changed since. Grok Bot, dots, Claude Duet, Claude Tag and Muse are products of SpaceXSI, OpenAI, Anthropic and Meta. pi-durable-bot is not affiliated with any of them.`;
 const RIVALS = [
   ['grok-bot-alternative', 'Grok Bot'], ['openai-dots-alternative', 'dots'], ['claude-duet-alternative', 'Claude Duet'],
   ['claude-tag-alternative', 'Claude Tag'], ['meta-muse-alternative', 'Muse'],
@@ -130,7 +131,7 @@ ${c.peers.items.length ? `
   <section><h2 class="pg-h2">Questions</h2><dl class="faq">${c.faq.map((f) => `<div><dt>${esc(f.q)}</dt><dd>${rich(f.a)}</dd></div>`).join('')}</dl></section>
 
   <section><h2 class="pg-h2">Sources</h2><p class="src">${links(c.sources)}</p>
-    <p class="pg-note" style="margin-top:14px">${esc(LEGAL)} Out of date? <a href="${REPO}/issues">Open an issue</a>.</p></section>
+    <p class="pg-note" style="margin-top:14px">${esc(LEGAL(c.checked))} Out of date? <a href="${REPO}/issues">Open an issue</a>.</p></section>
 
   ${end(c.slug)}
 </div>`;
@@ -180,7 +181,7 @@ ${c.faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
 ${c.sources.map((s) => `- [${s.label}](${s.url})`).join('\n')}
 
-${LEGAL}
+${LEGAL(c.checked)}
 
 ## Get started
 
@@ -212,7 +213,7 @@ Repository: ${REPO} · For AI agents: ${SITE}/agents.md
 function hub(c) {
   const body = `<section class="pg-hero"><div class="wrap">
     <span class="pots" data-pots data-greet data-cheer=".pg-hero .btn-ink"></span>
-    ${crumbs([`<span>Alternatives</span>`, `<span>Facts checked ${date(c.checked)}</span>`])}
+    ${crumbs([`<span>Alternatives</span>`, `<span>Last updated ${date(c.checked)}</span>`])}
     ${h1(c.h1)}
     <p class="pg-claim">${rich(c.claim)}</p>
     ${cta()}
@@ -238,7 +239,7 @@ ${COMPARES.map((k) => `      <tr><th scope="row"><a class="cmp-n" href="/${k.slu
 
 ${c.claim}
 
-Facts checked ${c.checked}.
+Last updated ${c.checked}.
 
 ${c.cards.map((k) => `- [Pots vs ${k.rival}](${SITE}/${k.slug}.md) (${k.maker}): ${k.line}`).join('\n')}
 
