@@ -1,4 +1,5 @@
-# Every hour, find the GitHub repositories with the topic `pots-plugin` and commit the new list for pots.sh/plugins.
+# Find the GitHub repositories with the topic `pots-plugin` and commit the new list for pots.sh/plugins.
+# A routine of the bot Probe starts this every 30 minutes: the page promises "within the hour", and GitHub runs the hourly schedule of many repositories only about every 6 hours.
 name: Plugins
 
 on:
