@@ -1,9 +1,23 @@
 {
- "at": "2026-12-27T06:38:44.076Z",
+ "at": "2026-12-27T11:43:30.840Z",
  "builds": [
-  "2026-12-27T06:38:44.076Z"
+  "2026-12-27T06:38:44.076Z",
+  "2026-12-27T11:43:30.840Z"
  ],
  "plugins": [
+  {
+   "id": 1479514141,
+   "repo": "Crokily/pi-agy",
+   "name": "pi-agy",
+   "by": "Crokily",
+   "url": "https://github.com/Crokily/pi-agy",
+   "text": "Run your Pots bots on Gemini with the Google AI Pro or Ultra plan you already pay for, through Google's own Antigravity CLI.",
+   "stars": 3,
+   "version": "v0.1.5",
+   "updated": "2026-12-26",
+   "commit": "f07300883653f3d766b270c8d209a08eb55090ea",
+   "image": null
+  },
   {
    "id": 1499418131,
    "repo": "hertz-hwang/herbotz",
