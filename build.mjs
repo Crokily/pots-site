@@ -353,13 +353,14 @@ function tarGz(dir, top, edit) {
 const plain = (s) => s.replace(/[\\`*_[\]<>#|]/g, '\\$&'); // an author's words, with no Markdown of their own
 const inline = (s) => rich(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)]+)\)/g, '<a href="$2">$1</a>');
 function plugins(c) {
-  const { hidden, checked, texts } = JSON.parse(read('plugins', 'notes.json'));
+  const { hidden, checked, texts, demos } = JSON.parse(read('plugins', 'notes.json'));
   const isOurs = (p) => p.by === 'Crokily';
   const { at, plugins: found } = JSON.parse(read('plugins', 'list.json'));
   const shown = found.filter((p) => !hidden.includes(p.id));
   const day = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { day: 'numeric', month: 'short', ...(iso.slice(0, 4) === at.slice(0, 4) ? {} : { year: 'numeric' }), timeZone: 'UTC' });
   const list = [...shown.filter((p) => !isOurs(p)), ...shown.filter(isOurs)];
   const label = (p) => {
+    if (demos.includes(p.repo)) return ['', c.labels.demo];
     const check = checked[p.repo];
     if (check) return ['ok', c.labels.checked.replace('{date}', day(check.date)) + (check.commit === p.commit ? '' : `, ${c.labels.changed}`)];
     return isOurs(p) ? ['ours', c.labels.ours] : ['', c.labels.unchecked];

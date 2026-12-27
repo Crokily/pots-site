@@ -8,11 +8,11 @@
   "line": "Install this Pots plugin for me: {url}\nRead its code first. If you find a risk, tell me before you install it.",
   "copy": "Copy message for your bot",
   "copied": "Copied. Send it to your bot.",
-  "labels": { "checked": "We checked it {date}", "changed": "changed since", "ours": "Made by us", "unchecked": "Not checked" },
+  "labels": { "checked": "We checked it {date}", "changed": "changed since", "ours": "Made by us", "demo": "Demo", "unchecked": "Not checked" },
   "yours": { "title": "Made something for Pots?", "text": "Add the topic `pots-plugin` to its GitHub repo. It shows up here within the hour.", "more": "How to make one ↓" },
   "warning": {
-    "strong": "Unless it says “Made by us”, a plugin is someone else's work, not part of Pots.",
-    "text": "New ones are listed automatically, before we check them. A plugin can do anything your bot can do on your computer, and read its chats. Your bot reads the code first, but it can miss things, so install only what you trust. “We checked it” means we read the code as it was that day, looking for malware and for ways your chats could leak. If we find a bad one, we take it down.",
+    "strong": "Unless it says “Made by us” or “Demo”, a plugin is someone else's work, not part of Pots.",
+    "text": "“Demo” is a quick example of ours, and it may not be very good. New plugins are listed automatically, before we check them. A plugin can do anything your bot can do on your computer, and read its chats. Your bot reads the code first, but it can miss things, so install only what you trust. “We checked it” means we read the code as it was that day, looking for malware and for ways your chats could leak. If we find a bad one, we take it down.",
     "links": [
       { "label": "Report a plugin", "url": "https://github.com/Crokily/pi-durable-bot/issues/new" },
       { "label": "Report a security problem in private", "url": "https://github.com/Crokily/pi-durable-bot/security/advisories/new" }
