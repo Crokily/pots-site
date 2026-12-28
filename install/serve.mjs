@@ -16,6 +16,7 @@ export const installer = (name) => async ({ request }) => {
     // Nothing of the request goes to GitHub: not its headers, not its query.
     const from = await fetch(LATEST + name, { headers: { 'user-agent': 'pots.sh' }, signal: AbortSignal.timeout(15_000) });
     if (!from.ok) throw new Error(`GitHub answered ${from.status}`);
+    if (from.headers.get('content-type')?.startsWith('text/html')) throw new Error('GitHub answered with a web page');
     script = await from.arrayBuffer(); // all of it before the first byte goes out: people pipe this into a shell
   } catch (error) {
     console.error(`${name}: ${error}`);

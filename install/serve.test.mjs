@@ -28,10 +28,11 @@ for (const name of ['install.sh', 'install.ps1']) {
     assert.deepEqual(calls, Array(2).fill([latest, { 'user-agent': 'pots.sh' }]));
   });
 
-  test(`${name}: 502 when GitHub fails or breaks off, 405 for other methods`, async (t) => {
+  test(`${name}: 502 when GitHub fails, breaks off or sends a web page, 405 for other methods`, async (t) => {
     t.mock.method(console, 'error', () => {});
     const brokenOff = () => new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array(3)); c.error(new Error('reset')); } }));
-    for (const github of [() => new Response('no', { status: 404 }), () => { throw new TypeError('no network'); }, brokenOff]) {
+    const webPage = () => new Response('<html>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    for (const github of [() => new Response('no', { status: 404 }), () => { throw new TypeError('no network'); }, brokenOff, webPage]) {
       globalThis.fetch = async () => github();
       const res = await ask(name);
       assert.equal(res.status, 502);
