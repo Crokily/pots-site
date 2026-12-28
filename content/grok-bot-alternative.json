@@ -23,12 +23,12 @@
     ]
   },
   "table": {
-    "note": "Grok Bot cells: SpaceXSI's public pages. Checked 2026-12-28; Pots v0.9.13. Bots keep their logs on your computer. If you choose a hosted model or judge, Pots sends its requests to that provider.",
+    "note": "Grok Bot cells: SpaceXSI's public pages. Checked 2026-12-28; Pots v0.9.14. Bots keep their logs on your computer. If you choose a hosted model or judge, Pots sends its requests to that provider.",
     "rows": [
       { "label": "Source code", "pots": "Open, MIT", "rival": "Closed" },
       { "label": "Where it runs", "pots": "Your Mac, Windows or Linux computer or VM", "rival": "The maker's cloud; optional local execution" },
       { "label": "Model", "pots": "Any: your subscription (Claude, ChatGPT and more), an API key from 40+ providers, or a local model", "rival": "The maker picks per task; no model picker" },
-      { "label": "Where you talk to it", "pots": "Slack, Discord, Telegram, Feishu/Lark (including document comments), WeChat, email, Microsoft Teams (preview), Google Meet calls (preview), and more", "rival": "Desktop, mobile, Apple Watch, X, iMessage (DMs and groups), Slack, Teams (Team Bots), and calls on eligible plans" },
+      { "label": "Where you talk to it", "pots": "Slack, Discord, Telegram, Feishu/Lark (including document comments), WeChat, email, Microsoft Teams (preview), iMessage (preview), Google Meet calls (preview), and more", "rival": "Desktop, mobile, Apple Watch, X, iMessage (DMs and groups), Slack, Teams (Team Bots), and calls on eligible plans" },
       { "label": "Your data", "pots": "Bot logs and memory on your machine", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Plugins, MCP servers and settings" },
       { "label": "Messages that do not mention it", "pots": "Yes. It decides if they are its job", "rival": "Slack: tag @Bot to start work; Team Bots can follow threads. Slack and Teams routines can trigger on untagged messages" },
@@ -39,7 +39,7 @@
   },
   "pickRival": [
     "You want it hosted, with nothing to run, and each person's own Bot a tag away in Slack.",
-    "You want it in iMessage, X or its own apps, including Apple Watch.",
+    "You want it on X, in iMessage group chats or in its own apps, including Apple Watch.",
     "You want it to take notes and send a recap from Google Meet, Zoom or Teams, on an eligible plan.",
     "You want team controls for things like network access and approvals."
   ],
@@ -66,7 +66,7 @@
     { "q": "Is Grok Bot open source?", "a": "No. SpaceXSI offers no source code or self-hosted version of Grok Bot. The open-source Grok Build terminal tool is separate." },
     { "q": "Does Grok Bot work in Slack?", "a": "Yes. A team admin adds the @Bot app once. When you link your account, tag @Bot in a thread or DM it and your own Bot answers. Shared Team Bots on Team or Enterprise plans have their own Slack apps. Each Pots bot joins Slack as its own Slack app." },
     { "q": "Does Grok Bot read Slack messages that do not tag it?", "a": "In Slack, tag @Bot or a Team Bot to give it work. Team Bots keep replying in a thread they joined, and a Slack routine can trigger on any message, which spends usage in a busy channel. Pots can read the whole channel and decide whether a message is its job." },
-    { "q": "Does Grok Bot work in iMessage?", "a": "Yes. SpaceXSI announced that you can text your Bot directly or add it to an iMessage group chat." },
+    { "q": "Does Grok Bot work in iMessage?", "a": "Yes. SpaceXSI announced that you can text your Bot directly or add it to an iMessage group chat. Pots is in iMessage as a preview: from any computer through a company called Photon, or through Messages on a Mac that it runs on." },
     { "q": "Does Grok Bot take initiative?", "a": "Yes. Its primary Bot checks connected apps for work it could take on and offers to do it. A Pots bot can pick up work you want done without waiting for you to ask, using the apps and files on its own computer." },
     { "q": "Can Grok Bot and Pots join calls?", "a": "Grok Bot joins Google Meet, Zoom and Microsoft Teams on eligible plans. It listens, takes notes, and answers in the meeting chat. Google Meet support in Pots is a preview: talk to the bot in the call, ask it to present, or write to it in the meeting chat. Pots records by default; tell everyone before it joins." },
     { "q": "Which model does Grok Bot use?", "a": "Grok Bot picks it per task, from SpaceXSI or a third-party provider, and does not show which. Pots uses the model you choose." },
@@ -95,8 +95,8 @@
     { "label": "Create and share a Team Bot (Slack)", "url": "https://docs.grok.com/grok-bot/create-a-team-bot#add-it-to-slack" },
     { "label": "Plans and seat prices", "url": "https://docs.grok.com/x-subscription/pricing" },
     { "label": "Slack announcement", "url": "https://x.com/bot/status/2135075913108783477" },
-    { "label": "Pots v0.9.13", "url": "https://github.com/Crokily/pi-durable-bot/releases/tag/v0.9.13" },
-    { "label": "Pots channels", "url": "https://github.com/Crokily/pi-durable-bot/blob/v0.9.13/docs/channels.md" },
+    { "label": "Pots v0.9.14", "url": "https://github.com/Crokily/pi-durable-bot/releases/tag/v0.9.14" },
+    { "label": "Pots channels", "url": "https://github.com/Crokily/pi-durable-bot/blob/v0.9.14/docs/channels.md" },
     { "label": "Claude Team API credits", "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans" },
     { "label": "ChatGPT Business and API billing", "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview" },
     { "label": "Grok Bot in Microsoft Teams", "url": "https://docs.grok.com/grok-bot/microsoft-teams" },
@@ -104,6 +104,6 @@
     { "label": "When Grok Bot takes initiative", "url": "https://docs.grok.com/grok-bot/initiative" },
     { "label": "Grok Bot in iMessage (announcement)", "url": "https://x.com/bot/status/2135437161763844393" },
     { "label": "Grok Bot in meetings", "url": "https://docs.grok.com/grok-bot/meetings" },
-    { "label": "Pots in Google Meet", "url": "https://github.com/Crokily/pi-durable-bot/blob/v0.9.13/docs/meetings.md" }
+    { "label": "Pots in Google Meet", "url": "https://github.com/Crokily/pi-durable-bot/blob/v0.9.14/docs/meetings.md" }
   ]
 }
