@@ -16,7 +16,7 @@ Setting up with Claude Code, Codex or Cursor? Point it to [/agents](https://pots
 
 ## Every channel. One inbox.
 
-Slack, Discord, Telegram, Feishu/Lark, WeChat, email, calendar. Every message lands in its inbox, also the ones that never mention it.
+Slack, Discord, Telegram, Feishu/Lark, WeChat, email and more. Every message lands in its inbox, also the ones that never mention it.
 
 ## Nobody tagged it. It decides what is its job.
 
