@@ -439,6 +439,9 @@
           <button class="ch-open" type="button" popovertarget="ch-whatsapp" aria-haspopup="dialog"><i class="ch-i ch-i--whatsapp" aria-hidden="true"></i><b>WhatsApp</b><em class="ch-tag ch-tag--pre">preview</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
         </li>
         <li class="ch">
+          <button class="ch-open" type="button" popovertarget="ch-imessage" aria-haspopup="dialog"><i class="ch-i ch-i--imessage" aria-hidden="true"></i><b>iMessage</b><em class="ch-tag ch-tag--pre">preview</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
+        </li>
+        <li class="ch">
           <button class="ch-open" type="button" popovertarget="ch-email" aria-haspopup="dialog"><i class="ch-i ch-i--email" aria-hidden="true"></i><b>Email</b><em class="ch-tag">own address</em><span class="ch-go" aria-hidden="true"></span><span class="vh">: what works there</span></button>
         </li>
         <li class="ch ch--next"><i class="ch-i ch-i--qq" aria-hidden="true"></i><b>QQ</b><em class="ch-tag">next</em></li>
@@ -537,6 +540,20 @@
         </dl>
         <p class="chp-p"><b>Setup</b> You make a Meta app for a business number that isn&#x27;t in the WhatsApp app, and give the bot its tokens. Meta sends each message to the bot&#x27;s public address, so its computer needs one that stays the same. Meta delivers the bot&#x27;s replies only once it has verified your business.</p>
         <p class="chp-p"><b>Good to know</b> It can reply only within 24 hours of the person&#x27;s last message. The first 1,000 replies a month are free; Meta charges for the rest.</p>
+        <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot/blob/main/docs/channels.md">Every app side by side</a>
+      </div>
+      <div class="chp" id="ch-imessage" popover role="dialog" aria-labelledby="ch-imessage-h">
+        <div class="chp-h"><i class="ch-i ch-i--imessage" aria-hidden="true"></i><h3 id="ch-imessage-h">iMessage</h3><em class="ch-tag ch-tag--pre">preview</em><button class="chp-x" type="button" popovertarget="ch-imessage" popovertargetaction="hide" aria-label="Close">×</button></div>
+        <p class="chp-sum">A preview, with two ways to connect: from any computer through Photon, a company whose Macs send and receive for the bot, or through Messages on a Mac that the bot runs on.</p>
+        <dl class="chp-rows">
+          <div><dt>Group chats</dt><dd><span class="mk mk--p">partly</span> Through Photon, each person has a DM of their own. On a Mac it can be in groups, but we have not tried one yet.</dd></div>
+          <div><dt>Your team</dt><dd><span class="mk mk--y">yes</span> Through Photon, the people you name: free for up to 25 phone numbers and email addresses. On a Mac, anyone who knows its address; you tell it whose messages may wake it.</dd></div>
+          <div><dt>Bots hear each other</dt><dd><span class="mk mk--n">no</span> For bots that work together, pick Slack, Discord or Feishu/Lark.</dd></div>
+          <div><dt>Buttons and forms</dt><dd><span class="mk mk--n">no</span> iMessage has none.</dd></div>
+          <div><dt>Missed messages</dt><dd><span class="mk mk--y">yes</span> It catches up on what came while it was off.</dd></div>
+        </dl>
+        <p class="chp-p"><b>Setup</b> Through Photon, you approve one link, and each person writes to the bot first. On a Mac, you need macOS 14 or newer and an Apple Account that nobody uses iMessage with, and you give two permissions at that Mac.</p>
+        <p class="chp-p"><b>Good to know</b> We have tried it from Messages on a Mac, not yet from an iPhone. Through Photon, your messages pass through that company. Apple doesn&#x27;t allow iMessage for commercial activities; for a business&#x27;s customers, use WhatsApp.</p>
         <a class="chp-more" href="https://github.com/Crokily/pi-durable-bot/blob/main/docs/channels.md">Every app side by side</a>
       </div>
       <div class="chp" id="ch-email" popover role="dialog" aria-labelledby="ch-email-h">
