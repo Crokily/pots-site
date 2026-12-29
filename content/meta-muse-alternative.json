@@ -20,12 +20,12 @@
     ]
   },
   "table": {
-    "note": "Muse cells: Meta's public pages. Checked 2026-12-28; Pots v0.9.13. Bots keep their logs on your computer. If you choose a hosted model or judge, Pots sends its requests to that provider.",
+    "note": "Muse cells: Meta's public pages. Checked 2026-12-28; Pots v0.9.14. Bots keep their logs on your computer. If you choose a hosted model or judge, Pots sends its requests to that provider.",
     "rows": [
       { "label": "Source code", "pots": "Open, MIT", "rival": "Closed" },
       { "label": "Where it runs", "pots": "Your Mac, Windows or Linux computer or VM", "rival": "The maker's cloud; the Mac app can use what you allow" },
       { "label": "Model", "pots": "Any: your subscription (Claude, ChatGPT and more), an API key from 40+ providers, or a local model", "rival": "Meta's Muse Spark" },
-      { "label": "Where you talk to it", "pots": "Slack, Discord, Telegram, Feishu/Lark (including document comments), WeChat, email, Microsoft Teams (preview), Google Meet calls (preview), and more", "rival": "The Muse app, WhatsApp, Instagram, Messenger, Facebook" },
+      { "label": "Where you talk to it", "pots": "Slack, Discord, Telegram, Feishu/Lark (including document comments), WeChat, email, Microsoft Teams (preview), iMessage (preview), Google Meet calls (preview), and more", "rival": "The Muse app, WhatsApp, Instagram, Messenger, Facebook" },
       { "label": "Your data", "pots": "Bot logs and memory on your machine", "rival": "On the maker's cloud" },
       { "label": "Change the agent itself", "pots": "Yes. It is your code", "rival": "No. Connectors and skills" },
       { "label": "Agents working together", "pots": "In your team's channel (Slack, Discord, Feishu/Lark): bots hear each other, and each decides if a message is its job", "rival": "Muse Network: two people's Muses, over a connection both approve, within each person's sharing rules" },
@@ -79,8 +79,8 @@
     { "label": "Muse in India (16 Dec 2026)", "url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/" },
     { "label": "Muse for small business", "url": "https://about.fb.com/news/2026/09/introducing-muse-small-business/" },
     { "label": "Muse in Singapore", "url": "https://about.fb.com/news/2026/10/muse-is-now-available-in-singapore-the-worlds-first-personal-ai-agent-built-for-everyone/" },
-    { "label": "Pots v0.9.13", "url": "https://github.com/Crokily/pi-durable-bot/releases/tag/v0.9.13" },
-    { "label": "Pots channels", "url": "https://github.com/Crokily/pi-durable-bot/blob/v0.9.13/docs/channels.md" },
+    { "label": "Pots v0.9.14", "url": "https://github.com/Crokily/pi-durable-bot/releases/tag/v0.9.14" },
+    { "label": "Pots channels", "url": "https://github.com/Crokily/pi-durable-bot/blob/v0.9.14/docs/channels.md" },
     { "label": "Claude Team API credits", "url": "https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans" },
     { "label": "ChatGPT Business and API billing", "url": "https://help.openai.com/en/articles/8792828-chatgpt-business-overview" },
     { "label": "Muse on Google Play", "url": "https://play.google.com/store/apps/details?id=com.facebook.aura&hl=en" }

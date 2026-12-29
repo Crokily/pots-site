@@ -940,6 +940,7 @@ html.pinned .stage.is-swap .step--decide .step-prop{transition:none}
 .ch-i--wechat{--i:url(/assets/apps/wechat.svg)}
 .ch-i--teams{--i:url(/assets/apps/teams.svg)}
 .ch-i--whatsapp{--i:url(/assets/apps/whatsapp.svg)}
+.ch-i--imessage{--i:url(/assets/apps/imessage.svg)}
 .ch-i--qq{--i:url(/assets/apps/qq.svg)}
 .ch-i--email{--i:url(/assets/apps/email.svg)}
 .chip[data-k="lark"] b{background:rgba(110,220,200,.28)}
@@ -968,7 +969,8 @@ html.pinned .stage.is-swap .step--decide .step-prop{transition:none}
 .ch--ask{background:transparent;box-shadow:none;border:1.5px dashed rgba(20,34,54,.3)}
 .ch-plus{font:400 30px/26px var(--display);opacity:.6;height:26px}
 .ch--ask a{font:500 12px/1 var(--mono);color:var(--muted);text-underline-offset:3px;margin-top:-4px}
-.ch-sit{display:grid;place-items:center}
+/* ten apps fill 2 and 5 columns; in 3 columns Pots sits in the gap */
+.ch-sit{display:none;place-items:center;grid-column:span 2}
 .ch-sit .pots{width:min(70%,104px);rotate:-5deg}
 .ch-sit .pots-pose{font-size:104px}
 .ch-foot{margin-top:26px;font-size:15px;color:var(--muted)}
@@ -981,7 +983,7 @@ html.pinned .stage.is-swap .step--decide .step-prop{transition:none}
 }
 @media (min-width:700px){
   .ch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .ch-sit{display:none}
+  .ch-sit{display:grid}
 }
 @media (min-width:1080px){
   .ch-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
@@ -989,7 +991,7 @@ html.pinned .stage.is-swap .step--decide .step-prop{transition:none}
   .ch-open,.ch--next,.ch--ask{padding:20px 20px 18px;gap:14px}
   .ch .ch-i{width:30px;height:30px}
   .ch-tag{top:18px;right:16px;font-size:11.5px}
-  .ch-sit{display:grid}
+  .ch-sit{display:none}
 }
 
 /* the card an app opens: centred glass on a computer, a sheet from the bottom on a phone */
