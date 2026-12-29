@@ -1,5 +1,5 @@
 # Find the GitHub repositories with the topic `pots-plugin` and commit the new list for pots.sh/plugins.
-# Then take the docs of pots.sh/docs from the Pots repository.
+# Then take the docs of pots.sh/docs, and the pictures of the READMEs, from the Pots repository.
 # A routine of the bot Probe starts this every 30 minutes: the page promises "within the hour", and GitHub runs the hourly schedule of many repositories only about every 6 hours.
 name: Plugins
 
@@ -50,7 +50,8 @@ jobs:
           sparse-checkout: |
             /docs/install.md
             /docs/handbook/
-            /docs/media/setup-*
+            /docs/media/*.webp
+            /docs/media/logo.png
 
       - name: Commit the docs, if they changed and the site still builds
         run: |
