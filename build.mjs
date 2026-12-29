@@ -32,7 +32,7 @@ const grab = (re) => { const m = home.match(re); if (!m) throw new Error('home p
 const toRoot = (html) => html.replace(/href="#top"/g, 'href="/"').replace(/href="#/g, 'href="/#');
 const HEADER = toRoot(grab(/<header class="hdr">[\s\S]*?<\/header>/));
 const FOOTER = toRoot(grab(/<footer class="foot">[\s\S]*?<\/footer>/));
-const FONTS = grab(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">[\s\S]*?rel="stylesheet">/);
+const FONTS = grab(/<link rel="preload" href="\/fonts\/[^>]*>/);
 
 // the no-coin notice for the Markdown twins: the same words as the notice at the top of each page's footer
 const NOCOIN_MD = '> **Heads up:** Pots has no coin, token or airdrop, and never will. Accounts impersonating Pots (such as @potsdotsh on X) are promoting a "$POTS" coin. It is not ours; please don\'t get scammed. Official accounts: [@PotsSh](https://x.com/PotsSh) and [@Crokily_](https://x.com/Crokily_).';
