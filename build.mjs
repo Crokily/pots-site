@@ -27,7 +27,7 @@ const links = (list) => list.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}
 const STAR = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 .9l2.1 4.4 4.8.6-3.5 3.3.9 4.8L8 11.7 3.7 14l.9-4.8L1.1 5.9l4.8-.6z"/></svg>';
 
 /* ── the home page is the source of the header and the footer ── */
-let home = read('static', 'index.html');
+const home = read('static', 'index.html');
 const grab = (re) => { const m = home.match(re); if (!m) throw new Error('home page: missing ' + re); return m[0]; };
 const toRoot = (html) => html.replace(/href="#top"/g, 'href="/"').replace(/href="#/g, 'href="/#');
 const HEADER = toRoot(grab(/<header class="hdr">[\s\S]*?<\/header>/));
@@ -504,12 +504,18 @@ ${p.intro.length ? `  <div class="doc-intro">${html(p.intro)}</div>\n` : ''}${p.
 rmSync(join(ROOT, 'dist'), { recursive: true, force: true });
 cpSync(join(ROOT, 'static'), join(ROOT, 'dist'), { recursive: true });
 
-// home: absolute social image, canonical, Markdown twin; noindex only in a local build
-home = home.replace(/<meta name="robots" content="noindex">\n?/, RELEASE ? '' : '<meta name="robots" content="noindex">\n')
-  .replace('<meta property="og:image" content="/assets/social-preview-v2.png">', `<meta property="og:image" content="${SITE}/assets/social-preview-v2.png">\n<meta property="og:url" content="${SITE}/">\n<link rel="canonical" href="${SITE}/">\n<link rel="alternate" type="text/markdown" href="${SITE}/index.md">`);
-out('index.html', home);
+// home, in English and in Chinese: absolute social image, canonical, the other language; noindex only in a local build
+const front = (html, path) => html.replace(/<meta name="robots" content="noindex">\n?/, RELEASE ? '' : '<meta name="robots" content="noindex">\n')
+  .replace('<meta property="og:image" content="/assets/social-preview-v2.png">', `<meta property="og:image" content="${SITE}/assets/social-preview-v2.png">
+<meta property="og:url" content="${SITE}${path}">
+<link rel="canonical" href="${SITE}${path}">
+<link rel="alternate" hreflang="en" href="${SITE}/">
+<link rel="alternate" hreflang="zh-CN" href="${SITE}/zh">
+<link rel="alternate" hreflang="x-default" href="${SITE}/">`);
+out('index.html', front(home, '/').replace('<link rel="alternate" hreflang="en"', `<link rel="alternate" type="text/markdown" href="${SITE}/index.md">\n$&`));
+out('zh.html', front(read('static', 'zh.html'), '/zh'));
 
-const paths = ['/'];
+const paths = ['/', '/zh'];
 const MAKE = { compare, hub, agents, card, plugins, docs };
 for (const c of CONTENT) {
   if (!MAKE[c.type]) throw new Error(c.slug + ': unknown type ' + c.type);
