@@ -46,6 +46,7 @@ To set it up, read https://pots.sh/agents first. You install Pots and make the b
 ## Pages
 
 - [Home](https://pots.sh/): what Pots does, the comparison, quick start. [Markdown](https://pots.sh/index.md)
+- [Home in Chinese (简体中文)](https://pots.sh/zh)
 - [For AI agents](https://pots.sh/agents): setup steps for an agent. [Markdown](https://pots.sh/agents.md)
 - [Install Pots](https://pots.sh/docs/install): for a person, on a Mac, a Windows PC, a rented server or in Docker. [Markdown](https://pots.sh/docs/install.md)
 - [Team handbook](https://pots.sh/docs/handbook): four workflows with the messages to send. [Markdown](https://pots.sh/docs/handbook.md)

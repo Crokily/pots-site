@@ -12,6 +12,9 @@
   var reduceQ = matchMedia('(prefers-reduced-motion: reduce)');
   var finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduce = reduceQ.matches;
+  var WORDS = root.lang === 'zh-CN'
+    ? { copyInstall: '复制安装命令：', copied: '已复制', play: '播放', pause: '暂停', soundOn: '开声音', soundOff: '关声音' }
+    : { copyInstall: 'Copy the install command: ', copied: 'copied', play: 'Play', pause: 'Pause', soundOn: 'Sound on', soundOff: 'Sound off' };
 
   /* ------------------------------------------------------------------ */
   /* The creature: the logo, rebuilt as inline SVG so it can move.       */
@@ -473,7 +476,7 @@
   /* the install line for this computer: PowerShell's on Windows */
   if (/Windows/.test(navigator.userAgent)) $$('[data-copy-win]').forEach(function (b) {
     b.dataset.copy = b.dataset.copyWin;
-    b.setAttribute('aria-label', 'Copy the install command: ' + b.dataset.copyWin);
+    b.setAttribute('aria-label', WORDS.copyInstall + b.dataset.copyWin);
     $('.cmd-t', b).innerHTML = '<span class="cmd-p" aria-hidden="true">&gt;</span> ' + b.dataset.copyWin.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   });
 
@@ -482,7 +485,7 @@
     var lab = $('.cmd-c', b) || b, old = lab.textContent, t = 0;
     b.addEventListener('click', function () {
       var text = b.dataset.copy;
-      function done() { b.classList.add('is-copied'); lab.textContent = 'copied'; clearTimeout(t); t = setTimeout(function () { b.classList.remove('is-copied'); lab.textContent = old; }, 1500); }
+      function done() { b.classList.add('is-copied'); lab.textContent = WORDS.copied; clearTimeout(t); t = setTimeout(function () { b.classList.remove('is-copied'); lab.textContent = old; }, 1500); }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
       else {
         var ta = d.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-99px;top:0;opacity:0';
@@ -536,7 +539,7 @@
     function sync(v) {
       var w = v.closest('.vframe'), b = w && $('[data-play] span', w);
       if (w) w.classList.toggle('is-paused', v.paused);
-      if (b) b.textContent = v.paused ? 'Play' : 'Pause';
+      if (b) b.textContent = v.paused ? WORDS.play : WORDS.pause;
     }
     function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () { sync(v); }); }
     vids.forEach(function (v) {
@@ -548,7 +551,7 @@
       if (snd) snd.addEventListener('click', function () {
         v.muted = !v.muted;
         snd.setAttribute('aria-pressed', v.muted ? 'false' : 'true');
-        $('span', snd).textContent = v.muted ? 'Sound on' : 'Sound off';
+        $('span', snd).textContent = v.muted ? WORDS.soundOn : WORDS.soundOff;
         if (!v.muted && v.paused) { v._held = false; go(v); }
       });
       sync(v);

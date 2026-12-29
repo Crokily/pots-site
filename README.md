@@ -12,6 +12,7 @@ node build.mjs --release  # the build to deploy
 ```
 
 - `static/`: the home page, styles, scripts and assets. The fonts (Geist and DM Mono, their Latin part, from Google Fonts) are in `static/fonts/`: a page that loads them from Google stays white where Google does not answer.
+- `static/zh.html`: the home page in Chinese, [pots.sh/zh](https://pots.sh/zh). It has the layout, `home.css` and `home.js` of `static/index.html`, and the words of `README.zh-CN.md` in the Pots repository. When a fact changes on the home page, change it here too.
 - `content/`: the text of the comparison pages, `/alternatives` and `/agents` (format in `content/SCHEMA.md`), the Markdown home page and `llms.txt`.
 - `build.mjs`: writes every page and its Markdown twin to `dist/`.
 - `card-kit/`: the weekly card kit that a Pots bot downloads when someone sends it `make my weekly card: pots.sh/card`. `build.mjs` serves its `SKILL.md` as `/card.md` and packs the folder as `/card-kit.tar.gz`; `card-kit-zh/` (the Chinese font, 2 MB) becomes `/card-kit-zh.tar.gz`, which a bot fetches only for a card in Chinese; the page is `content/card.json`. `CARD_BASE=http://127.0.0.1:8765/card node build.mjs` points the bot's links at a local server for a test.
