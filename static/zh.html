@@ -44,6 +44,7 @@
   }
   :root h1,:root h2,:root h3,:root .ch b{letter-spacing:-.01em;line-height:1.2;word-break:keep-all}
   .h-xl{font-size:clamp(34px,5.2vw,72px)}
+  .h-xxl{font-size:clamp(34px,5.2vw,80px)}
   p code{white-space:nowrap}
   html .hero{--hf:clamp(34px,10.3vw,42px)}
   html .hero h1.display{letter-spacing:-.02em;line-height:1.16}
@@ -54,6 +55,8 @@
   html .hero-sub{line-height:1.5;letter-spacing:0}
   .ch-sum{margin-top:8px;max-width:44em;font-size:15px;line-height:1.6;color:var(--muted)}
   div.ch-open{cursor:default}
+  .bubble{font-size:clamp(19px,2.4vw,34px);overflow-wrap:anywhere}
+  .chips .chip.is-job::after{content:"我来"}
   .foot-brand{align-content:start}
 </style>
 </head>
@@ -105,15 +108,15 @@
         <ul class="tags" aria-label="一句话">
           <li>MIT</li><li>任何模型</li><li>任何渠道</li><li>macOS、Linux、Windows</li>
         </ul>
-        <p class="hero-agent">想让 Claude Code、Codex 或 Cursor 帮你装？先让它读 <a href="/agents">/agents</a>。</p>
-        <p class="vh">Pots 周围飘着它读到的消息和邮件。大多数它都不出声。</p>
+        <p class="hero-agent">想让 Claude Code、Codex 或 Cursor 帮你装？先让它读 <a href="/agents">pots.sh/agents</a>。</p>
+        <p class="vh">Pots 周围飘着它读到的消息和邮件。大多数时候，它不出声。</p>
       </div>
 
       <ul class="chips" aria-hidden="true">
         <li class="chip" data-k="slack" data-job data-row="4"><b>Slack</b><span>Acme 又涨价了</span></li>
         <li class="chip" data-k="lark" data-row="0"><b>飞书</b><span>午饭吃什么？</span></li>
         <li class="chip" data-k="discord" data-row="2"><b>Discord</b><span>工单关了，谢谢</span></li>
-        <li class="chip" data-k="mail" data-row="1"><b>邮件</b><span>你 10 月的发票</span></li>
+        <li class="chip" data-k="mail" data-row="1"><b>邮件</b><span>10 月的发票</span></li>
         <li class="chip" data-k="wechat" data-job><b>微信</b><span>店铺网站打不开了？</span></li>
         <li class="chip" data-k="teams" data-row="3"><b>Teams</b><span>09:00 · 定价会</span></li>
         <li class="chip" data-k="tg" data-row="5"><b>Telegram</b><span>部署成功</span></li>
@@ -129,7 +132,7 @@
       <div class="step-copy">
         <p class="kicker"><span>01</span> 收件箱</p>
         <h2><span class="h-a">每条消息，</span> <span class="h-b">都进同一个<wbr>收件箱。</span></h2>
-        <p>它被拉进的每个地方：Slack、Discord、Telegram、飞书/Lark、微信、邮件。没提到它的消息也一样。</p>
+        <p>Slack、Discord、Telegram、飞书/Lark、微信、邮件，没提到它的消息也在里面。</p>
       </div>
       <div class="step-prop">
         <div class="decide" data-w="700" data-h="470">
@@ -138,7 +141,7 @@
             <p class="card-h"><span>它的收件箱</span><span>没有一条提到 Pots</span></p>
             <ol class="rows">
               <li class="row"><span class="chip" data-k="lark"><b>飞书</b><span>午饭吃什么？</span></span></li>
-              <li class="row"><span class="chip" data-k="mail"><b>邮件</b><span>你 10 月的发票</span></span></li>
+              <li class="row"><span class="chip" data-k="mail"><b>邮件</b><span>10 月的发票</span></span></li>
               <li class="row"><span class="chip" data-k="discord"><b>Discord</b><span>工单关了，谢谢</span></span></li>
               <li class="row"><span class="chip" data-k="teams"><b>Teams</b><span>09:00 · 定价会</span></span></li>
               <li class="row row--job"><span class="chip" data-k="slack"><b>Slack</b><span>Acme 又涨价了</span></span></li>
@@ -158,12 +161,12 @@
       <div class="step-prop">
         <div class="decide" data-w="700" data-h="470">
           <span class="pots anchor" data-pots data-pose="lean-r"></span>
-          <p class="say" data-t="1450">这件事归我。</p>
+          <p class="say" data-t="1450">这件事归我管。</p>
           <div class="card inbox is-filled">
             <p class="card-h"><span>它的收件箱</span><span>没有一条提到 Pots</span></p>
             <ol class="rows">
               <li class="row" data-t="150"><span class="chip" data-k="lark"><b>飞书</b><span>午饭吃什么？</span></span><em class="verdict">不出声</em></li>
-              <li class="row" data-t="400"><span class="chip" data-k="mail"><b>邮件</b><span>你 10 月的发票</span></span><em class="verdict">不出声</em></li>
+              <li class="row" data-t="400"><span class="chip" data-k="mail"><b>邮件</b><span>10 月的发票</span></span><em class="verdict">不出声</em></li>
               <li class="row" data-t="650"><span class="chip" data-k="discord"><b>Discord</b><span>工单关了，谢谢</span></span><em class="verdict">不出声</em></li>
               <li class="row" data-t="900"><span class="chip" data-k="teams"><b>Teams</b><span>09:00 · 定价会</span></span><em class="verdict">不出声</em></li>
               <li class="row row--job" data-t="1250"><span class="chip" data-k="slack"><b>Slack</b><span>Acme 又涨价了</span></span><em class="verdict">我来</em></li>
@@ -227,8 +230,8 @@
     <article class="step step--speak" data-step="4">
       <div class="step-copy">
         <p class="kicker"><span>04</span> 主动性</p>
-        <h2><span class="h-a">主动了解<wbr>你关心什么，</span> <span class="h-b">并为你去做。</span></h2>
-        <p>你就像聘用了一个助理。它就在你的电脑上，比云端的更直接，最懂你想要什么。</p>
+        <h2><span class="h-a">它会主动了解<wbr>你关心什么，</span> <span class="h-b">并为你去做。</span></h2>
+        <p>你就像聘用了一个助理。它就在你的电脑上，比云端的个人助理更主动、更有用。</p>
       </div>
       <div class="step-prop">
         <div class="speak" data-w="800" data-h="540">
@@ -236,15 +239,15 @@
             <p class="card-h"><span>Slack · #pricing</span><span>周一</span></p>
             <ul class="msgs">
               <li class="msg msg--other"><span class="av" aria-hidden="true">S</span><div><p class="who">Sam <time>09:12</time></p><p>Acme 又涨价了。</p></div></li>
-              <li class="msg msg--pots" data-t="700"><span class="pots av" data-pots></span><div><p class="who">Pots <time>09:40</time></p><p>Pro 从每人 $40 涨到 $49，Free 取消了。</p><p class="linkcard"><span>Acme 定价：改了什么</span><small>Pots 写的网页</small></p><p class="btns"><span class="mb mb--yes">批准</span><span class="mb">修改</span></p><p>下午 5 点我再看一次。</p></div></li>
-              <li class="msg msg--pots" data-t="3300"><span class="pots av" data-pots></span><div><p class="who">Pots <time>17:00</time></p><p>5 点了，没有新变化。Maya 批准了更新。</p></div></li>
+              <li class="msg msg--pots" data-t="700"><span class="pots av" data-pots></span><div><p class="who">Pots <time>09:40</time></p><p>Pro 从每人 $40 涨到 $49，Free 取消了。</p><p class="linkcard"><span>Acme 定价变化</span><small>Pots 写的网页</small></p><p class="btns"><span class="mb mb--yes">批准</span><span class="mb">修改</span></p><p>下午 5 点我再看一次。</p></div></li>
+              <li class="msg msg--pots" data-t="3300"><span class="pots av" data-pots></span><div><p class="who">Pots <time>17:00</time></p><p>5 点了，没有新变化。Maya 已批准更新对比表。</p></div></li>
             </ul>
           </div>
           <span class="pots anchor" data-pots data-pose="idle"></span>
           <div class="card page" data-t="1300">
             <p class="win-bar"><i></i><i></i><i></i><span class="url">它写的网页</span></p>
             <div class="page-b">
-              <p class="page-h">Acme 定价：改了什么</p>
+              <p class="page-h">Acme 定价变化</p>
               <dl class="diff">
                 <div><dt>Pro</dt><dd><s>$40</s> 每人 $49</dd></div>
                 <div><dt>Free</dt><dd>已取消</dd></div>
@@ -274,7 +277,7 @@
           <div class="card chat" data-t="150">
             <p class="card-h"><span>Slack · #pricing</span><span>周二</span></p>
             <ul class="msgs">
-              <li class="msg msg--other"><span class="av" aria-hidden="true">M</span><div><p class="who">Maya <time>10:12</time></p><p>Sam，价格更新写短一点，只写每人的价格。</p></div></li>
+              <li class="msg msg--other"><span class="av" aria-hidden="true">M</span><div><p class="who">Maya <time>10:12</time></p><p>Sam，价格变动的消息写短一点，只写每人的价格。</p></div></li>
               <li class="saved" data-t="1150">Pots 自己记下了 2 条。</li>
             </ul>
           </div>
@@ -302,7 +305,7 @@
       <div class="step-prop">
         <div class="survive" data-w="560" data-h="520">
           <div class="card journal" data-t="60">
-            <p class="card-h"><span>它的 journal</span><span>每一步都在磁盘上</span></p>
+            <p class="card-h"><span>它的 journal</span><span>每一步都记在磁盘上</span></p>
             <ol class="jr">
               <li data-t="140"><i class="j-ok"></i>读了 acme.example/pricing</li>
               <li data-t="220"><i class="j-ok"></i>跑了 compare-pricing.mjs</li>
@@ -335,7 +338,7 @@
     <div class="feat-copy">
       <p class="kicker"><span>07</span> 短片</p>
       <h2><span class="h-a">把事交给它。</span> <span class="h-b">用手机<wbr>说一声就行。</span></h2>
-      <p>操作你的电脑，帮你做各种以前离不开你的操作，只在不得不需要你的时候来麻烦你。已经有 30+ 家公司在用它。</p>
+      <p>它会操作你的电脑，帮你做各种以前离不开你的操作，只在不得不需要你的时候来麻烦你。已经有 30+ 家公司在用它。</p>
     </div>
     <figure class="feat-media">
       <div class="vframe is-paused">
@@ -358,7 +361,7 @@
     <div class="feat-copy">
       <p class="kicker"><span>08</span> 远程桌面页</p>
       <h2><span class="h-a">需要你的时候，</span> <span class="h-b">它发你一个链接。</span></h2>
-      <p>打开就是它的远程桌面页。做完这一步，点「完成」，剩下的它接着做。密码和 API key 走单独的一次性密码页。</p>
+      <p>比如发到你手机上的验证码：打开链接，直接在它的屏幕上操作，点「完成」，剩下的它接着做。密码走单独的一次性密码页。</p>
     </div>
     <figure class="feat-media">
       <div class="vframe is-paused">
@@ -431,7 +434,7 @@
       <li class="ch"><div class="ch-open"><i class="ch-i ch-i--teams" aria-hidden="true"></i><b>Microsoft Teams</b><em class="ch-tag ch-tag--pre">预览版</em></div></li>
       <li class="ch"><div class="ch-open"><i class="ch-i ch-i--whatsapp" aria-hidden="true"></i><b>WhatsApp</b><em class="ch-tag ch-tag--pre">预览版</em></div></li>
       <li class="ch"><div class="ch-open"><i class="ch-i ch-i--imessage" aria-hidden="true"></i><b>iMessage</b><em class="ch-tag ch-tag--pre">预览版</em></div></li>
-      <li class="ch"><div class="ch-open"><i class="ch-i ch-i--email" aria-hidden="true"></i><b>邮件</b><em class="ch-tag">自己的邮箱地址</em></div></li>
+      <li class="ch"><div class="ch-open"><i class="ch-i ch-i--email" aria-hidden="true"></i><b>邮件</b><em class="ch-tag">它自己的地址</em></div></li>
       <li class="ch ch--next"><i class="ch-i ch-i--qq" aria-hidden="true"></i><b>QQ</b><em class="ch-tag">下一个</em></li>
       <li class="ch-sit" aria-hidden="true"><span class="pots" data-pots data-pose="idle"></span></li>
     </ul>
@@ -455,7 +458,7 @@
       </div>
       <div class="ai-side">
         <div class="ai-box"><p class="ai-k ai-k--coral">或者 API key</p><b>40 多家服务商</b><span>或任何 OpenAI 兼容的接口</span></div>
-        <div class="ai-box"><p class="ai-k ai-k--green">或者本地模型</p><b>你自己机器上</b><span>Ollama、LM Studio、llama.cpp</span></div>
+        <div class="ai-box"><p class="ai-k ai-k--green">或者本地模型</p><b>在你自己的机器上</b><span>Ollama、LM Studio、llama.cpp</span></div>
       </div>
     </div>
   </div>
@@ -464,7 +467,7 @@
 <section class="sec compare" id="compare">
   <div class="wrap">
     <p class="kicker"><span>12</span> 对比</p>
-    <h2 class="h-xl"><span class="h-a">Pots 和</span> <span class="h-b">Grok Bot</span></h2>
+    <h2 class="h-xl"><span class="h-a">Grok Bot 闭源，</span> <span class="h-b">Pots 开源。</span></h2>
 
     <div class="vt-wrap vt-home"><span class="pots vt-pots" data-pots></span>
       <table class="vt"><caption class="vh">pi-durable-bot（Pots）和 Grok Bot 对比</caption>
@@ -473,11 +476,11 @@
           <tr><th scope="row">源代码</th><td class="c-pots" data-who="Pots">开源，MIT</td><td class="c-rival" data-who="Grok Bot">闭源</td></tr>
           <tr><th scope="row">在哪运行</th><td class="c-pots" data-who="Pots">你的服务器、你的虚拟机、你办公室里的电脑</td><td class="c-rival" data-who="Grok Bot">SpaceXSI 的云；你允许时也用你的电脑</td></tr>
           <tr><th scope="row">模型</th><td class="c-pots" data-who="Pots">任意：订阅登录、40 多家服务商，或本地模型</td><td class="c-rival" data-who="Grok Bot">SpaceXSI 按任务选，不能自己选</td></tr>
-          <tr><th scope="row">在哪跟它说话</th><td class="c-pots" data-who="Pots">Slack、Discord、Telegram、飞书和 Lark、个人微信、邮件等</td><td class="c-rival" data-who="Grok Bot">桌面和手机 app、Apple Watch、X、iMessage、Slack；团队 bot 还有 Teams；部分套餐有会议</td></tr>
+          <tr><th scope="row">在哪跟它说话</th><td class="c-pots" data-who="Pots">Slack、Discord、Telegram、飞书和 Lark、个人微信、邮件，还有 Microsoft Teams、WhatsApp、iMessage 和 Google Meet 会议（预览）</td><td class="c-rival" data-who="Grok Bot">桌面和手机 app、Apple Watch、X、iMessage、Slack；团队 bot 还有 Teams；部分套餐有会议</td></tr>
           <tr><th scope="row">你的数据</th><td class="c-pots" data-who="Pots">留在你的机器上，在每个 bot 的文件夹里</td><td class="c-rival" data-who="Grok Bot">发给 SpaceXSI</td></tr>
         </tbody>
       </table>
-      <p class="small">Grok Bot 的情况按厂商自己的公开页面，2026 年 12 月 28 日核对。<a href="/grok-bot-alternative">完整对比</a>（英文）</p>
+      <p class="small">Grok Bot 的情况按厂商自己的公开页面，2026 年 12 月 28 日核对。<a href="/grok-bot-alternative">完整对比</a>（英文）。你的数据：用云端模型时，请求会发给你选的服务商。</p>
     </div>
   </div>
 </section>
@@ -485,7 +488,7 @@
 <section class="sec start" id="start">
   <div class="wrap">
     <p class="kicker"><span>13</span> 安装</p>
-    <h2 class="h-xl"><span class="h-a">快速开始，</span> <span class="h-b">三步。</span></h2>
+    <h2 class="h-xl"><span class="h-a">快速开始，</span> <span class="h-b">只要三步。</span></h2>
     <ol class="qs">
       <li>
         <p class="qs-n">第 1 步</p>
@@ -503,7 +506,7 @@
       <li>
         <p class="qs-n">第 2 步</p>
         <h3>选 AI，起名字</h3>
-        <p>装好后，浏览器里会打开设置页，可以选中文。在服务器上，它给出一个带二维码的链接，用手机打开。</p>
+        <p>装好后，浏览器里会打开设置页，可以选中文。在服务器上，脚本会给出一个带二维码的链接，用手机打开。</p>
       </li>
       <li>
         <p class="qs-n">第 3 步</p>
@@ -512,9 +515,9 @@
       </li>
     </ol>
     <div class="qs-foot">
-      <p><b>已经有 Node.js 24 或更新版本？</b>用 <code>npm install -g pi-durable-bot</code>，再运行 <code>pots init</code>，效果一样。</p>
+      <p><b>macOS 或 Linux 上已经有 Node.js 24 或更新版本？</b>用 <code>npm install -g pi-durable-bot</code>，再运行 <code>pots init</code>，效果一样。</p>
       <p><b>有问题、卡住了？</b>来 <a href="https://discord.gg/xuEDHaRts3">Discord</a> 问，里面也有一个 Pots bot 在答。</p>
-      <p><b>想看详细的？</b><a href="https://github.com/Crokily/pi-durable-bot/blob/main/README.zh-CN.md">中文 README</a>，在 GitHub 上。<a href="/docs/install">安装指南</a>（英文）。</p>
+      <p><b>想看详细的？</b>看 GitHub 上的<a href="https://github.com/Crokily/pi-durable-bot/blob/main/README.zh-CN.md">中文 README</a>，或者<a href="/docs/install">安装指南</a>（英文）。</p>
       <p class="qs-warn"><span class="pots" data-pots data-eyes="narrow"></span><span>bot 对它所在的电脑有完全的控制权，没有审批这一步。请给它一台单独的电脑或虚拟机。</span></p>
     </div>
   </div>
@@ -524,10 +527,10 @@
   <div class="wrap agents-grid">
     <div class="agents-say">
       <span class="pots" data-pots data-eyes="wide"></span>
-      <p class="bubble">先让它读 <a href="/agents">/agents</a>。</p>
+      <p class="bubble">先让它读 <a href="/agents">pots.sh/agents</a>。</p>
     </div>
     <div class="agents-copy">
-      <p class="kicker"><span>14</span> 给 agent</p>
+      <p class="kicker"><span>14</span> 让 agent 装</p>
       <h2 class="h-l"><span class="h-a">想让 Claude Code、<wbr>Codex 或 Cursor</span> <span class="h-b">帮你装？</span></h2>
       <p>agent 会装好 Pots、建好 bot，你用 <code>pots login</code> 登录，bot 自己去连你的聊天软件。</p>
       <div class="handoff">
@@ -544,7 +547,7 @@
 <section class="sec close" id="star">
   <div class="close-tile">
     <div class="close-copy">
-      <h2 class="h-xxl"><span class="h-a">就在</span> <span class="h-b">你 chat 里。</span></h2>
+      <h2 class="h-xxl"><span class="h-a">就在<wbr>你 chat 里，</span> <span class="h-b">不需要装<wbr>新的 app。</span></h2>
       <p>觉得 Pots 有用的话，点个 star，能帮更多人找到它。</p>
       <p class="cta-row">
         <a class="btn btn-ink btn-big" href="https://github.com/Crokily/pi-durable-bot">
@@ -589,7 +592,7 @@
     </nav>
     <nav class="foot-col" aria-label="英文页面">
       <p class="foot-h">英文页面</p>
-      <a href="/" lang="en" hreflang="en">English</a>
+      <a href="/" hreflang="en">首页</a>
       <a href="/docs/install" hreflang="en">安装指南</a>
       <a href="/docs/handbook" hreflang="en">团队手册</a>
       <a href="/plugins" hreflang="en">插件</a>
