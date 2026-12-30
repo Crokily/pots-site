@@ -1,12 +1,26 @@
 {
- "at": "2026-12-27T21:13:01.873Z",
+ "at": "2026-12-30T14:56:17.419Z",
  "builds": [
   "2026-12-27T06:38:44.076Z",
   "2026-12-27T11:43:30.840Z",
   "2026-12-27T13:06:17.478Z",
-  "2026-12-27T21:13:01.873Z"
+  "2026-12-27T21:13:01.873Z",
+  "2026-12-30T14:56:17.419Z"
  ],
  "plugins": [
+  {
+   "id": 1514542893,
+   "repo": "Tortes/PotsDeck",
+   "name": "PotsDeck",
+   "by": "Tortes",
+   "url": "https://github.com/Tortes/PotsDeck",
+   "text": "Zero-dependency local Mission Control UI for Pots bots and local pi agents — live timeline, topology DAG, token telemetry, and opt-in child control.",
+   "stars": 0,
+   "version": null,
+   "updated": "2026-12-30",
+   "commit": "480fd1d85c237befa4a9f3673537c4acd241505f",
+   "image": "https://raw.githubusercontent.com/Tortes/PotsDeck/480fd1d85c237befa4a9f3673537c4acd241505f/docs/overview.png"
+  },
   {
    "id": 1513764353,
    "repo": "Crokily/pots-office",
