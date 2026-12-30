@@ -1,11 +1,24 @@
 {
-  "added": ["hertz-hwang/herbotz"],
+  "added": [
+    "hertz-hwang/herbotz"
+  ],
   "texts": {
     "hertz-hwang/herbotz": "A native Mac app for the bots on your Mac and your SSH servers. Talk to them, read their chats in other apps, and edit their settings and memory."
   },
   "checked": {
-    "hertz-hwang/herbotz": { "commit": "2730f39a796d462ebc792d9b7c8cf69b2599700f", "date": "2026-12-22" }
+    "hertz-hwang/herbotz": {
+      "commit": "2730f39a796d462ebc792d9b7c8cf69b2599700f",
+      "date": "2026-12-22"
+    },
+    "Tortes/PotsDeck": {
+      "commit": "480fd1d85c237befa4a9f3673537c4acd241505f",
+      "date": "2026-12-31"
+    }
   },
-  "demos": ["Crokily/pots-office"],
-  "hidden": [1494031366]
+  "demos": [
+    "Crokily/pots-office"
+  ],
+  "hidden": [
+    1494031366
+  ]
 }
