@@ -57,7 +57,7 @@ export function page(days, rows) {
       </table>` : '<p>No versions reported yesterday or today.</p>'}
     </section>
   </div>
-  <p class="note">Each Pots can send its version once per UTC day. We count these reports and keep only the day, version, and count.</p>
+  <p class="note">Each count is one Pots that ran that day, however many bots it runs. A Pots sends only its version number, once a day (UTC); we keep the day, the version and the count, and save no IP addresses. Pots 0.9.17 and older do not send it, and anyone can turn it off (<a href="https://github.com/Crokily/pi-durable-bot#daily-count">how</a>).</p>
 </main>
 </body>
 </html>`;

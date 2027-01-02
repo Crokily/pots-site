@@ -34,7 +34,7 @@
     ]
   },
   "table": {
-    "note": "dots cells: OpenAI's public pages, checked 2026-12-14. Your data: with a local model for the agent and the judge, nothing leaves your machine; with a hosted model, requests go to the provider you chose.",
+    "note": "dots cells: OpenAI's public pages, checked 2026-12-14. Your data: with a local model for the agent and the judge, no model request leaves your machine; with a hosted model, requests go to the provider you chose. Pots sends pots.sh only its version number, once a day.",
     "rows": [
       {
         "label": "Source code",
